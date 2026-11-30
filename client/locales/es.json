@@ -707,6 +707,8 @@
     "categoryName": "Nombre de categoría",
     "deleteCategory": "Eliminar categoría",
     "reorderCategory": "Reordenar esta categoría",
+    "moveCategoryUp": "Subir categoría",
+    "moveCategoryDown": "Bajar categoría",
     "addItem": "Añadir nuevo artículo",
     "addItemWithDetails": "Añadir con detalles",
     "settings": "Configuración",
