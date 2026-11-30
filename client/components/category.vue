@@ -8,6 +8,10 @@
                 <div v-if="isPackingMode" class="lpCategoryName lpPackCategoryName" role="heading" aria-level="3">{{ category.name || $t('misc.categoryName') }}</div>
                 <h3 v-else class="lpSrOnly">{{ category.name || $t('misc.categoryName') }}</h3>
                 <input v-if="!isPackingMode" v-focus-on-create="category._isNew" type="text" :value="category.name" :placeholder="$t('misc.categoryName')" class="lpCategoryName lpSilent" :aria-label="$t('misc.categoryName')" @input="updateCategoryName">
+                <span v-if="!isPackingMode" class="lpMoveCategory">
+                    <button type="button" class="lpMoveBtn lpMoveCategoryUp" :disabled="categoryIndex <= 0" :title="$t('misc.moveCategoryUp')" :aria-label="$t('misc.moveCategoryUp')" @click="moveCategory(-1)"><icon name="chevron-up" :size="12" /></button>
+                    <button type="button" class="lpMoveBtn lpMoveCategoryDown" :disabled="categoryIndex < 0 || categoryIndex >= categoryCount - 1" :title="$t('misc.moveCategoryDown')" :aria-label="$t('misc.moveCategoryDown')" @click="moveCategory(1)"><icon name="chevron-down" :size="12" /></button>
+                </span>
                 <span v-if="library.optionalFields['price']" class="lpPriceCell">{{ $t('public.price') }}</span>
                 <span class="lpWeightCell">{{ $t('public.weight') }} <span class="lpHeaderUnit">({{ library.itemUnit }})</span></span>
                 <span class="lpQtyCell">{{ $t('public.qty') }}</span>
@@ -109,6 +113,16 @@ export default {
         // The name a screen reader hears for this category: its own, or the field label when blank.
         categoryLabel() {
             return this.category.name || this.$t('misc.categoryName');
+        },
+        categoryIds() {
+            const list = this.$store.getters.activeList;
+            return list ? list.categoryIds : [];
+        },
+        categoryIndex() {
+            return this.categoryIds.indexOf(this.category.id);
+        },
+        categoryCount() {
+            return this.categoryIds.length;
         },
         itemContainers() {
             return this.category.categoryItems
@@ -221,6 +235,12 @@ export default {
                 if (input) input.focus();
             });
         },
+        moveCategory(step) {
+            const before = this.categoryIndex;
+            const after = before + step;
+            if (before < 0 || after < 0 || after >= this.categoryCount) return;
+            this.$store.commit('reorderCategory', { list: this.$store.getters.activeList, before, after });
+        },
         updateCategoryName(evt) {
             this.$store.commit('updateCategoryName', { id: this.category.id, name: evt.target.value });
         },
@@ -239,6 +259,56 @@ export default {
 
 <style lang="scss">
 @import "../css/_globals";
+
+.lpMoveCategory {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+}
+
+.lpMoveBtn {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    border-radius: $radius-md;
+    line-height: 0;
+    opacity: 0;
+    padding: $space-4;
+    transition: opacity 80ms ease-out, background-color 80ms ease-out;
+
+    &:hover:not(:disabled) {
+        background: $color-border;
+        opacity: 1;
+    }
+
+    &:active:not(:disabled) {
+        transform: scale(0.9);
+    }
+
+    &:disabled {
+        cursor: default;
+        visibility: hidden;
+    }
+
+    &:focus-visible {
+        opacity: 1;
+        outline: 2px solid $color-accent;
+        outline-offset: 1px;
+    }
+}
+
+.lpItemsHeader:hover .lpMoveBtn,
+.lpItemsHeader:focus-within .lpMoveBtn {
+    opacity: 0.75;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .lpMoveBtn {
+        opacity: 0.75;
+        padding: $space-10 $space-8;
+    }
+}
 
 .lpQtySubtotal {
     padding-right: $space-24;

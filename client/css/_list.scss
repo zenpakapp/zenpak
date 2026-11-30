@@ -504,11 +504,22 @@ input.lpCategoryName { /* specificity */
 }
 
 .lp-list-leave-active {
-    animation: lpSlideDown $transitionDuration ease-in reverse;
+    // Exit is crisper than the entrance (120ms vs 200ms): the removal reads as immediate.
+    animation: lpSlideDown 120ms ease-in reverse;
+}
+
+// Fluid functionalism, a small dose: a category moved by the up/down buttons glides to its new
+// place (160ms, critically damped, no bounce) instead of jumping.
+.lp-list-move {
+    transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 // Reduced motion: rows and categories fade in and out, they do not travel.
 @media (prefers-reduced-motion: reduce) {
+    .lp-list-move {
+        transition: none;
+    }
+
     .lpCategory,
     .lp-list-enter-active,
     .lp-list-leave-active {
