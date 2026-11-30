@@ -150,12 +150,12 @@ $dropdown: 40;
 // Above everything: the drag mirror, the fixed footer, the sign-out cover.
 $aboveAll: 1000;
 
-$transitionDurationFast: 0.1s;
-$transitionDuration: 0.2s;
+$transitionDurationFast: 0.08s;
+$transitionDuration: 0.16s;
 $transitionDurationSlow: 0.4s;
 
 // Dialog and overlay fade in and out.
-$transitionDurationDialog: 0.25s;
+$transitionDurationDialog: 0.24s;
 
 // Looping loaders.
 $loopDurationSpinner: 0.6s;
