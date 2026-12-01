@@ -329,7 +329,8 @@ export default {
     border-radius: $radius-md;
     line-height: 0;
     opacity: 0;
-    padding: $space-4;
+    // 12px icon + 2 x 6px = a 24px target (WCAG 2.5.8).
+    padding: $space-6;
     transition: opacity 80ms ease-out, background-color 80ms ease-out;
 
     &:hover:not(:disabled) {

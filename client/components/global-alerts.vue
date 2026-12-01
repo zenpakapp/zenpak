@@ -26,9 +26,13 @@
     box-shadow: $shadow-popover;
     color: $color-on-solid;
     top: auto;
+    // A confirmation is short: it takes a corner of the screen, not half of it, so it stops
+    // covering the categories under it (the phone layout below still spans the screen).
+    width: min(420px, 50%);
 
     .lpGlobalAlert {
         border-bottom-color: rgba($paper, 0.25);
+        padding: $space-12 $space-16;
     }
 
     .lpGlobalAlertDismiss {
