@@ -1,10 +1,12 @@
 @import "globals";
 
 .lpItem {
-    &:hover,
     &.ui-sortable-helper {
         background: $color-surface;
+    }
 
+    &:hover,
+    &.ui-sortable-helper {
         .lpRemove,
         .lpWorn,
         .lpConsumable,
@@ -21,6 +23,11 @@
     input,
     select {
         padding: $space-4;
+    }
+
+    // The row is now tinted on hover: the white fields on it keep small corners, not pills.
+    .lpSilent {
+        border-radius: $radius-sm;
     }
 }
 

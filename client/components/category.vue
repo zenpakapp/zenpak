@@ -1,6 +1,6 @@
 <template>
     <li :id="category.id" class="lpCategory" :class="{ lpCategorySuggestionsOpen: showSuggestions }" :data-category-id="category.id">
-        <ul class="lpItems lpDataTable" :data-category-id="category.id">
+        <ul class="lpItems lpDataTable" :data-category-id="category.id" @mousemove="onItemsHover" @mouseleave="hideHighlight">
             <li class="lpHeader lpItemsHeader" :class="{ lpHeaderPacking: isPackingMode }">
                 <span class="lpHandleCell">
                     <div v-if="!isPackingMode" class="lpHandle lpCategoryHandle" :title="$t('misc.reorderCategory')" @touchmove.prevent />
@@ -73,6 +73,7 @@
                 <span class="lpRemoveCell" />
             </li>
         </ul>
+        <span v-if="!isPackingMode" class="lpFluidHighlight" :class="{ lpFluidHighlightOn: highlight.on, lpFluidHighlightSnap: highlight.snap }" :style="{ height: highlight.height + 'px', transform: 'translateY(' + highlight.top + 'px)' }" aria-hidden="true" />
     </li>
 </template>
 
@@ -104,6 +105,7 @@ export default {
             suggestions: [],
             showSuggestions: false,
             showInput: false,
+            highlight: { on: false, snap: false, top: 0, height: 0 },
         };
     },
     computed: {
@@ -235,6 +237,28 @@ export default {
                 if (input) input.focus();
             });
         },
+        // Fluid hover: one highlight per category glides to the item row under the pointer.
+        // It sits outside the <ul> so the drag-and-drop row indexes stay untouched.
+        onItemsHover(evt) {
+            if (this.isPackingMode || document.body.classList.contains('gu-unselectable')) {
+                this.hideHighlight();
+                return;
+            }
+            const row = evt.target.closest && evt.target.closest('.lpItem');
+            if (!row || !this.$el.contains(row)) {
+                this.hideHighlight();
+                return;
+            }
+            const base = this.$el.getBoundingClientRect();
+            const box = row.getBoundingClientRect();
+            const top = box.top - base.top;
+            if (this.highlight.on && this.highlight.top === top && this.highlight.height === box.height) return;
+            // From hidden, the highlight appears in place (fade) instead of sliding in.
+            this.highlight = { on: true, snap: !this.highlight.on, top, height: box.height };
+        },
+        hideHighlight() {
+            if (this.highlight.on) this.highlight = { ...this.highlight, on: false };
+        },
         moveCategory(step) {
             const before = this.categoryIndex;
             const after = before + step;
@@ -259,6 +283,37 @@ export default {
 
 <style lang="scss">
 @import "../css/_globals";
+
+.lpCategory {
+    position: relative;
+}
+
+.lpFluidHighlight {
+    background: color-mix(in sRGB, $color-accent 5%, transparent);
+    border-radius: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: transform 80ms ease-out, height 80ms ease-out, opacity 80ms ease-out;
+    z-index: -1;
+}
+
+.lpFluidHighlightOn {
+    opacity: 1;
+}
+
+.lpFluidHighlightSnap {
+    transition: opacity 80ms ease-out;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .lpFluidHighlight {
+        transition: none;
+    }
+}
 
 .lpMoveCategory {
     align-items: center;
