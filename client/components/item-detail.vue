@@ -141,7 +141,9 @@ export default {
     flex-direction: column;
     max-height: 90dvh;
     overflow: hidden;
-    padding: 0;
+    // The scrolling .itemDetail sits 12px inside the rounded frame, so its scrollbar (any browser)
+    // starts and ends clear of the corners instead of being cut by them.
+    padding: $radius-lg 0;
     width: min(480px, 92vw);
 
     &::before {
