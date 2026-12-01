@@ -1,6 +1,30 @@
 <style lang="scss">
 @import "../css/_globals";
 
+// The dialog's scrollbar stays clear of the rounded corners: its track is inset 20px top and bottom,
+// so the thumb is shorter and never runs under the header. Chromium and Safari draw it through the
+// webkit pseudo-elements (the standard properties would switch them off); Firefox shows its own bar.
+.lpModal {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+
+    &::-webkit-scrollbar {
+        width: 12px;
+    }
+
+    &::-webkit-scrollbar-track-piece {
+        background: transparent;
+        margin: $space-20 0;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: color-mix(in sRGB, $color-text 28%, transparent);
+        background-clip: padding-box;
+        border: 4px solid transparent;
+        border-radius: $radius-pill;
+    }
+}
+
 .lpModal {
     background: $color-surface-elevated;
     border: 1px solid $color-border;

@@ -4,3 +4,34 @@
 @import "_list";
 @import "_print";
 @import "_sprite";
+
+// Scrollbars, from Fluid Functionalism: thin, present but out of the way. Native scrolling stays
+// (touch, keyboard, wheel). Browsers that ignore these properties keep their own bar.
+:root {
+    scrollbar-color: color-mix(in sRGB, $color-text 28%, transparent) transparent;
+    scrollbar-width: thin;
+}
+
+// Scroll fade: the edge of a scrolling area dissolves only where more content waits beyond it.
+// Driven by the scroll position (no JS); without scroll-driven animations nothing fades.
+@property --lp-fade-top {
+    inherits: false;
+    initial-value: 0px;
+    syntax: "<length>";
+}
+
+@property --lp-fade-bottom {
+    inherits: false;
+    initial-value: 0px;
+    syntax: "<length>";
+}
+
+@keyframes lpFadeTop {
+    from { --lp-fade-top: 0px; }
+    to { --lp-fade-top: 24px; }
+}
+
+@keyframes lpFadeBottom {
+    from { --lp-fade-bottom: 24px; }
+    to { --lp-fade-bottom: 0px; }
+}

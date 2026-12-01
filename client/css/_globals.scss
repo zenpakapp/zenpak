@@ -194,6 +194,16 @@ $loopDurationSweep: 1.4s;
 // Hover of an icon-only button. Closing, clearing or dismissing something: a neutral tile.
 // Deleting something the user made: the danger colour. The accent green is never a hover, it marks
 // what is selected or primary. Keyboard focus looks like the hover.
+// A scrolling area fades at the edge that has more content beyond it (see lighterpack.scss).
+@mixin scroll-fade {
+    @supports (animation-timeline: scroll()) {
+        animation: lpFadeTop linear both, lpFadeBottom linear both;
+        animation-range: 0 24px, calc(100% - 24px) 100%;
+        animation-timeline: scroll(self), scroll(self);
+        mask-image: linear-gradient(to bottom, transparent, #000 var(--lp-fade-top), #000 calc(100% - var(--lp-fade-bottom)), transparent);
+    }
+}
+
 @mixin icon-hover-neutral {
     &:hover,
     &:focus-visible {
