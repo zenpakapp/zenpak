@@ -552,24 +552,6 @@
     }
 }
 
-.lpCommunityFilterReset {
-    background: $color-control-muted;
-    border: 1px solid transparent;
-    border-radius: $radius-md;
-    color: $color-text-muted;
-    cursor: pointer;
-    font-size: $fontSize-sm;
-    font-weight: $fontWeight-medium;
-    grid-column: 1 / -1;
-    justify-self: end;
-    min-height: 36px;
-    padding: 0 $space-12;
-
-    &:hover {
-        color: $color-text;
-    }
-}
-
 .lpCommunityDiscoverLayout {
     align-items: start;
     display: grid;

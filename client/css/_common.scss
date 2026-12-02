@@ -1,5 +1,57 @@
 @import "globals";
 
+// Filter chips: one click to filter, shared by Discover and the public profiles.
+.lpFilterChips {
+    display: flex;
+    flex-wrap: wrap;
+    // Wide gap between groups (gear level, seasons, duration, type), tight gap inside one.
+    gap: $space-8 $space-20;
+    margin-bottom: $space-12;
+}
+
+.lpFilterChipGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-6;
+}
+
+.lpFilterChip {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-pill;
+    color: $color-text-muted;
+    cursor: pointer;
+    font-size: $fontSize-xs;
+    min-height: 24px;
+    padding: $space-4 $space-10;
+    transition: background $transitionDurationFast ease, color $transitionDurationFast ease;
+
+    &:hover {
+        color: $color-text;
+    }
+
+    &.lpFilterChipOn {
+        background: $color-accent;
+        border-color: $color-accent;
+        color: $color-on-solid;
+    }
+}
+
+.lpFilterReset {
+    background: transparent;
+    border: 0;
+    color: $color-text-muted;
+    cursor: pointer;
+    font-size: $fontSize-xs;
+    min-height: 24px;
+    padding: $space-4 $space-8;
+    text-decoration: underline;
+
+    &:hover {
+        color: $color-text;
+    }
+}
+
 // The native check boxes and radio buttons take the accent, not the system blue.
 input[type="checkbox"],
 input[type="radio"] {

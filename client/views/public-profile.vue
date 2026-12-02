@@ -103,17 +103,22 @@
                     :aria-label="$t('public.filterLists')"
                     :placeholder="$t('public.filterLists')"
                 >
-                <div v-if="lists.length > filterMinLists && availableTags.length" class="lpPublicFilterChips">
-                    <button
-                        v-for="tag in availableTags"
-                        :key="tag.key"
-                        type="button"
-                        class="lpPublicFilterChip"
-                        :class="{ lpPublicFilterChipOn: activeTags.includes(tag.key) }"
-                        :aria-pressed="activeTags.includes(tag.key)"
-                        @click="toggleTag(tag.key)"
-                    >
-                        {{ tag.label }}
+                <div v-if="lists.length > filterMinLists && availableTags.length" class="lpFilterChips">
+                    <div v-for="group in availableTagGroups" :key="group.id" class="lpFilterChipGroup">
+                        <button
+                            v-for="tag in group.tags"
+                            :key="tag.key"
+                            type="button"
+                            class="lpFilterChip"
+                            :class="{ lpFilterChipOn: activeTags.includes(tag.key) }"
+                            :aria-pressed="activeTags.includes(tag.key)"
+                            @click="toggleTag(tag.key)"
+                        >
+                            {{ tag.label }}
+                        </button>
+                    </div>
+                    <button v-if="activeTags.length || listFilter.trim()" type="button" class="lpFilterReset" @click="resetListFilters">
+                        {{ $t('community.filterReset') }}
                     </button>
                 </div>
                 <p v-if="!filteredLists.length" class="lpPublicNoMatch">
@@ -263,8 +268,22 @@ export default {
                 .filter((option) => this.lists.some((list) => this.hasTag(list, `${field}:${option.value}`)))
                 .map((option) => ({
                     key: `${field}:${option.value}`,
+                    // The gear level (3 or 4 seasons) is its own group, apart from the seasons.
+                    group: option.group === 'gearLevel' ? 'gearLevel' : field,
                     label: this.$t(option.shortI18nKey || option.i18nKey),
                 })));
+        },
+        availableTagGroups() {
+            const groups = [];
+            this.availableTags.forEach((tag) => {
+                let group = groups.find((entry) => entry.id === tag.group);
+                if (!group) {
+                    group = { id: tag.group, tags: [] };
+                    groups.push(group);
+                }
+                group.tags.push(tag);
+            });
+            return groups;
         },
         safeLinks() {
             if (!this.profile || !Array.isArray(this.profile.links)) return [];
@@ -335,6 +354,10 @@ export default {
         hasTag(list, key) {
             const [field, value] = key.split(':');
             return Array.isArray(list[field]) && list[field].includes(value);
+        },
+        resetListFilters() {
+            this.listFilter = '';
+            this.activeTags = [];
         },
         toggleTag(key) {
             this.activeTags = this.activeTags.includes(key)

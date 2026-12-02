@@ -98,6 +98,25 @@
                 </button>
             </div>
 
+            <div class="lpFilterChips">
+                <div v-for="group in filterChipGroups" :key="group.id" class="lpFilterChipGroup">
+                    <button
+                        v-for="chip in group.chips"
+                        :key="chip.field + chip.value"
+                        type="button"
+                        class="lpFilterChip"
+                        :class="{ lpFilterChipOn: chip.on }"
+                        :aria-pressed="chip.on"
+                        @click="toggleFilterChip(chip)"
+                    >
+                        {{ chip.label }}
+                    </button>
+                </div>
+                <button v-if="activeFilterCount" type="button" class="lpFilterReset" @click="resetDiscoverFilters">
+                    {{ $t('community.filterReset') }}
+                </button>
+            </div>
+
             <div v-show="showDiscoverFilters" id="discover-filters" class="lpCommunityFilters">
                 <input
                     v-model="filterDestination"
@@ -108,24 +127,6 @@
                     :placeholder="$t('list.destination')"
                     @input="onFilterInput"
                 >
-                <lp-select
-                    :value="filterSeason"
-                    :options="seasonOptions"
-                    :aria-label="$t('community.ariaFilterSeason')"
-                    @change="val => { filterSeason = val; applyDiscoverFilters(); }"
-                />
-                <lp-select
-                    :value="filterDuration"
-                    :options="durationOptions"
-                    :aria-label="$t('community.ariaFilterDuration')"
-                    @change="val => { filterDuration = val; applyDiscoverFilters(); }"
-                />
-                <lp-select
-                    :value="filterType"
-                    :options="listTypeOptions"
-                    :aria-label="$t('community.ariaFilterType')"
-                    @change="val => { filterType = val; applyDiscoverFilters(); }"
-                />
                 <input
                     v-model="filterMinWeight"
                     type="number"
@@ -148,9 +149,6 @@
                     :title="$t('community.ariaMaxWeight')"
                     @input="onFilterInput"
                 >
-                <button v-if="activeFilterCount" type="button" class="lpCommunityFilterReset" @click="resetDiscoverFilters">
-                    {{ $t('community.filterReset') }}
-                </button>
             </div>
 
             <p v-if="discoverLoading && discoverLists.length === 0" class="lpCommunityEmpty">
@@ -347,12 +345,11 @@ import { FIELD_LIMITS } from '../services/field-limits';
 import { fetchJson } from '../utils/utils';
 import { formatRelativeTime } from '../utils/relative-time';
 import { tierLabel } from '../services/tier-labels';
-import LpSelect from '../components/lp-select.vue';
 import Icon from '../components/icon.vue';
 import PersonAvatar from '../components/person-avatar.vue';
 import ListCardTags from '../components/list-card-tags.vue';
 import {
-    LIST_TYPE_VALUES, DURATION_VALUES, SEASON_VALUES, toI18nOptions,
+    LIST_TYPE_VALUES, DURATION_VALUES, SEASON_VALUES, toI18nOptions, valuesInGroup,
 } from '../data/list-type-options';
 
 const CommunityModeration = defineAsyncComponent(() => import(/* webpackChunkName: "community-moderation" */ '../components/community-moderation.vue'));
@@ -361,7 +358,7 @@ const CommunityPeople = defineAsyncComponent(() => import(/* webpackChunkName: "
 export default {
     name: 'CommunityView',
     components: {
-        CommunityModeration, CommunityPeople, Icon, ListCardTags, LpSelect, PersonAvatar,
+        CommunityModeration, CommunityPeople, Icon, ListCardTags, PersonAvatar,
     },
     setup() {
         useTheme();
@@ -436,23 +433,25 @@ export default {
         };
     },
     computed: {
-        seasonOptions() {
-            return [
-                { value: '', label: this.$t('community.filterSeasonAny') },
-                ...toI18nOptions(SEASON_VALUES, (key) => this.$t(key)),
+        // One chip per season, duration and list type. Each group takes one value at a time (the
+        // server filters on one), and a second click on the active chip clears it.
+        // The gear level (3 or 4 seasons) and the seasons share one filter value but are two
+        // groups on screen, so "3 seasons" is not read as one more season.
+        filterChipGroups() {
+            const groups = [
+                { id: 'gearLevel', field: 'season', current: this.filterSeason, values: valuesInGroup(SEASON_VALUES, 'gearLevel') },
+                { id: 'season', field: 'season', current: this.filterSeason, values: valuesInGroup(SEASON_VALUES, 'season') },
+                { id: 'duration', field: 'duration', current: this.filterDuration, values: DURATION_VALUES },
+                { id: 'type', field: 'type', current: this.filterType, values: LIST_TYPE_VALUES },
             ];
-        },
-        durationOptions() {
-            return [
-                { value: '', label: this.$t('community.filterDurationAny') },
-                ...toI18nOptions(DURATION_VALUES, (key) => this.$t(key)),
-            ];
-        },
-        listTypeOptions() {
-            return [
-                { value: '', label: this.$t('community.filterTypeAny') },
-                ...toI18nOptions(LIST_TYPE_VALUES, (key) => this.$t(key)),
-            ];
+            return groups.map(({
+                id, field, current, values,
+            }) => ({
+                id,
+                chips: toI18nOptions(values, (key) => this.$t(key)).map(({ value, label }) => ({
+                    field, value, label, on: current === value,
+                })),
+            }));
         },
         canSeeFeed() {
             return Boolean(this.$store.state.loggedIn);
@@ -497,6 +496,13 @@ export default {
         onFilterInput() {
             clearTimeout(this.filterTimeout);
             this.filterTimeout = setTimeout(this.applyDiscoverFilters, DEBOUNCE_MS);
+        },
+        toggleFilterChip({ field, value, on }) {
+            const next = on ? '' : value;
+            if (field === 'season') this.filterSeason = next;
+            else if (field === 'duration') this.filterDuration = next;
+            else this.filterType = next;
+            this.applyDiscoverFilters();
         },
         applyDiscoverFilters() {
             this.setDiscoverFilters({

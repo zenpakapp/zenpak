@@ -238,35 +238,6 @@
     }
 }
 
-.lpPublicFilterChips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-6;
-    margin-bottom: $space-12;
-}
-
-.lpPublicFilterChip {
-    background: $color-surface;
-    border: 1px solid $color-border;
-    border-radius: $radius-pill;
-    color: $color-text-muted;
-    cursor: pointer;
-    font-size: $fontSize-xs;
-    min-height: 24px;
-    padding: $space-4 $space-10;
-    transition: background $transitionDurationFast ease, color $transitionDurationFast ease;
-
-    &:hover {
-        color: $color-text;
-    }
-
-    &.lpPublicFilterChipOn {
-        background: $color-accent;
-        border-color: $color-accent;
-        color: $color-on-solid;
-    }
-}
-
 .lpPublicNoMatch {
     color: $color-text-muted;
     font-size: $fontSize-sm;
