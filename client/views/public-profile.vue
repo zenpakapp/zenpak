@@ -95,8 +95,32 @@
                 <h2 id="public-lists-heading" class="lpPublicListsHeader">
                     {{ $t('public.publicLists') }}
                 </h2>
+                <input
+                    v-if="lists.length > filterMinLists"
+                    v-model="listFilter"
+                    type="search"
+                    class="lpPublicListSearch"
+                    :aria-label="$t('public.filterLists')"
+                    :placeholder="$t('public.filterLists')"
+                >
+                <div v-if="lists.length > filterMinLists && availableTags.length" class="lpPublicFilterChips">
+                    <button
+                        v-for="tag in availableTags"
+                        :key="tag.key"
+                        type="button"
+                        class="lpPublicFilterChip"
+                        :class="{ lpPublicFilterChipOn: activeTags.includes(tag.key) }"
+                        :aria-pressed="activeTags.includes(tag.key)"
+                        @click="toggleTag(tag.key)"
+                    >
+                        {{ tag.label }}
+                    </button>
+                </div>
+                <p v-if="!filteredLists.length" class="lpPublicNoMatch">
+                    {{ $t('public.noListMatch') }}
+                </p>
                 <article
-                    v-for="list in lists"
+                    v-for="list in filteredLists"
                     :key="list.externalId"
                     class="lpPublicListCard"
                 >
@@ -165,6 +189,16 @@ import Icon from '../components/icon.vue';
 import ListCardTags from '../components/list-card-tags.vue';
 import ThemeToggle from '../components/theme-toggle.vue';
 import { SPONSORED_REL, USER_LINK_REL } from '../utils/linkify';
+import {
+    SEASON_VALUES, DURATION_VALUES, LIST_TYPE_VALUES, LEGACY_LIST_TYPE_VALUES,
+} from '../data/list-type-options';
+
+// Same tag fields the cards show: the filter matches the translated label a visitor reads.
+const TAG_FIELDS = [
+    { field: 'seasons', options: SEASON_VALUES },
+    { field: 'durations', options: DURATION_VALUES },
+    { field: 'listTypes', options: [...LIST_TYPE_VALUES, ...LEGACY_LIST_TYPE_VALUES] },
+];
 
 export default {
     name: 'PublicProfile',
@@ -203,6 +237,10 @@ export default {
             profileUsername: '',
             entitlements: null,
             lists: [],
+            listFilter: '',
+            activeTags: [],
+            // Below this many lists a filter field is noise, so the field stays hidden.
+            filterMinLists: 4,
             affiliateDisclosure: null,
             creatorCodes: [],
             followerCount: 0,
@@ -213,6 +251,20 @@ export default {
     computed: {
         canonicalBase() {
             return window.location.origin;
+        },
+        filteredLists() {
+            const query = this.listFilter.trim().toLowerCase();
+            return this.lists.filter((list) => (!query || this.searchText(list).includes(query))
+                && this.activeTags.every((key) => this.hasTag(list, key)));
+        },
+        // Tags that at least one list carries, so every chip leads to a result.
+        availableTags() {
+            return TAG_FIELDS.flatMap(({ field, options }) => options
+                .filter((option) => this.lists.some((list) => this.hasTag(list, `${field}:${option.value}`)))
+                .map((option) => ({
+                    key: `${field}:${option.value}`,
+                    label: this.$t(option.shortI18nKey || option.i18nKey),
+                })));
         },
         safeLinks() {
             if (!this.profile || !Array.isArray(this.profile.links)) return [];
@@ -280,6 +332,22 @@ export default {
             });
     },
     methods: {
+        hasTag(list, key) {
+            const [field, value] = key.split(':');
+            return Array.isArray(list[field]) && list[field].includes(value);
+        },
+        toggleTag(key) {
+            this.activeTags = this.activeTags.includes(key)
+                ? this.activeTags.filter((entry) => entry !== key)
+                : [...this.activeTags, key];
+        },
+        searchText(list) {
+            const tagLabels = TAG_FIELDS.flatMap(({ field, options }) => (Array.isArray(list[field]) ? list[field] : []).map((value) => {
+                const option = options.find((entry) => entry.value === value);
+                return option ? `${this.$t(option.i18nKey)} ${this.$t(option.shortI18nKey || option.i18nKey)}` : value;
+            }));
+            return [list.name, list.description, list.destination, ...tagLabels].filter(Boolean).join(' ').toLowerCase();
+        },
         tierLabel,
         timeAgo(date) {
             return formatRelativeTime(date, this.$i18n.locale, (...args) => this.$t(...args));

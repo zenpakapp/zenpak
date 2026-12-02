@@ -289,6 +289,8 @@
     "loading": "Chargement...",
     "publicLists": "Listes publiques",
     "noPublicLists": "Aucune liste publique pour l'instant.",
+    "filterLists": "Filtrer ces listes…",
+    "noListMatch": "Aucune liste ne correspond à cette recherche.",
     "listNotFound": "Liste introuvable.",
     "unableToLoad": "Impossible de charger cette liste.",
     "listUnavailableTitle": "Liste inaccessible",

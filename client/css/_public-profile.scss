@@ -217,6 +217,61 @@
     margin: 0 0 $space-10;
 }
 
+.lpPublicListSearch {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    box-sizing: border-box;
+    color: $color-text;
+    font-size: $fontSize-sm;
+    margin-bottom: $space-12;
+    padding: $space-8 $space-12;
+    width: 100%;
+
+    &:focus {
+        border-color: $color-accent;
+        outline: none;
+    }
+
+    &::placeholder {
+        color: $color-text-muted;
+    }
+}
+
+.lpPublicFilterChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-6;
+    margin-bottom: $space-12;
+}
+
+.lpPublicFilterChip {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-pill;
+    color: $color-text-muted;
+    cursor: pointer;
+    font-size: $fontSize-xs;
+    min-height: 24px;
+    padding: $space-4 $space-10;
+    transition: background $transitionDurationFast ease, color $transitionDurationFast ease;
+
+    &:hover {
+        color: $color-text;
+    }
+
+    &.lpPublicFilterChipOn {
+        background: $color-accent;
+        border-color: $color-accent;
+        color: $color-on-solid;
+    }
+}
+
+.lpPublicNoMatch {
+    color: $color-text-muted;
+    font-size: $fontSize-sm;
+}
+
 .lpPublicListCard {
     background: $color-surface;
     border: 1px solid $color-border;
