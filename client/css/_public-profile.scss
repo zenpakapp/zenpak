@@ -279,7 +279,7 @@
     color: $color-text-muted;
     display: -webkit-box;
     font-size: $fontSize-sm;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 4;
     line-height: 1.5;
     // About 630px: a readable line on the 1040px page, not the whole card.
     max-width: 90ch;

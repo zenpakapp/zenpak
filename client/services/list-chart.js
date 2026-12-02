@@ -22,10 +22,32 @@ function extractCategories(processedData) {
     return Object.values(processedData.points);
 }
 
+function luma({ r, g, b }) {
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+}
+
+// On a dark page the deep slices (navy, plum, olive) melt into the background: lift them toward
+// white until they stand out, and leave the light theme untouched.
+function liftOnDark(rgb) {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim();
+    const hex = bg.replace(/^#([\da-f])([\da-f])([\da-f])$/i, '#$1$1$2$2$3$3');
+    const bgRgb = colorUtils.hexToRgb(hex);
+    if (!bgRgb || luma(bgRgb) > 0.3) return rgb;
+    const MIN_LUMA = 0.3;
+    const current = luma(rgb);
+    if (current >= MIN_LUMA) return rgb;
+    const t = (MIN_LUMA - current) / (1 - current);
+    return {
+        r: Math.round(rgb.r + (255 - rgb.r) * t),
+        g: Math.round(rgb.g + (255 - rgb.g) * t),
+        b: Math.round(rgb.b + (255 - rgb.b) * t),
+    };
+}
+
 function buildDataset(categories) {
     return {
         data: categories.map((c) => c.total),
-        backgroundColor: categories.map((c, i) => colorUtils.rgbToString(c.color || colorUtils.getColor(i))),
+        backgroundColor: categories.map((c, i) => colorUtils.rgbToString(liftOnDark(c.color || colorUtils.getColor(i)))),
         ...donutDatasetStyle(),
     };
 }
