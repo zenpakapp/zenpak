@@ -460,12 +460,19 @@
 .lpCommunityDiscoverSearch {
     display: grid;
     gap: $space-8;
-    grid-template-columns: minmax(0, 1fr) auto;
+    // One row: the search field narrows to make room for place, min kg and max kg.
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 0.7fr);
 
     .lpCommunitySearchInput {
         min-height: $control-height-md;
         min-width: 0;
     }
+}
+
+// On desktop the wrapper steps aside so place and weights are items of the row itself, and the
+// toggle has nothing to fold. The phone block below brings both back.
+.lpCommunityMoreFilters {
+    display: contents;
 }
 
 .lpCommunityFilterToggle {
@@ -475,7 +482,7 @@
     border-radius: $radius-md;
     color: $color-text;
     cursor: pointer;
-    display: inline-flex;
+    display: none;
     font-size: $fontSize-sm;
     font-weight: $fontWeight-medium;
     gap: $space-6;
@@ -522,17 +529,6 @@
     }
 }
 
-.lpCommunityFilters {
-    background: var(--color-control-muted);
-    border: 1px solid $color-border;
-    border-radius: $radius-lg;
-    display: grid;
-    gap: $space-8;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-bottom: $space-18;
-    padding: $space-12;
-}
-
 .lpCommunityFilterInput {
     background: $color-surface;
     border: 1px solid $color-border;
@@ -540,8 +536,8 @@
     box-sizing: border-box;
     color: $color-text;
     font-family: $font-family-base;
-    font-size: $fontSize-base;
-    height: 40px; // as tall as the selects of lp-select
+    font-size: $fontSize-sm;
+    min-height: $control-height-md;
     min-width: 0;
     padding: 0 $space-10;
     width: 100%;
@@ -737,8 +733,37 @@
         justify-content: flex-start;
     }
 
-    .lpCommunityFilters {
+    // On a phone the search shares its line with a "Filters" button. Chips, place and weights
+    // fold away until it is opened, so the first list is not pushed down the screen.
+    .lpCommunityDiscoverSearch {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .lpCommunityFilterToggle {
+        display: inline-flex;
+    }
+
+    .lpCommunityMoreFilters {
+        display: none;
+        gap: $space-8;
+        grid-column: 1 / -1;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        &.lpFiltersOpen {
+            display: grid;
+        }
+
+        .lpCommunityFilterDestination {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .lpCommunityChips {
+        display: none;
+
+        &.lpFiltersOpen {
+            display: flex;
+        }
     }
 }
 

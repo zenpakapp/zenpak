@@ -25,15 +25,12 @@ test("destination tag is a 24px button with a pin and the filter fields share on
 
   await page.getByRole("button", { name: /^Filters/ }).click();
   const heights = await page
-    .locator(".lpCommunityFilters")
-    .locator(
-      ".lpCommunityFilterInput, .lpSelectTrigger, button.lpSelect, .lpSelect",
-    )
+    .locator(".lpCommunityDiscoverSearch input")
     .evaluateAll((els) =>
       els
         .map((el) => Math.round(el.getBoundingClientRect().height))
         .filter((h) => h > 0),
     );
-  expect(heights.length).toBeGreaterThan(2);
+  expect(heights.length).toBe(4);
   expect(new Set(heights).size).toBe(1);
 });

@@ -96,33 +96,13 @@
                     <span v-if="activeFilterCount" class="lpCommunityFilterCount">{{ activeFilterCount }}</span>
                     <icon :name="showDiscoverFilters ? 'chevron-up' : 'chevron-down'" :size="14" />
                 </button>
-            </div>
-
-            <div class="lpFilterChips">
-                <div v-for="group in filterChipGroups" :key="group.id" class="lpFilterChipGroup">
-                    <button
-                        v-for="chip in group.chips"
-                        :key="chip.field + chip.value"
-                        type="button"
-                        class="lpFilterChip"
-                        :class="{ lpFilterChipOn: chip.on }"
-                        :aria-pressed="chip.on"
-                        @click="toggleFilterChip(chip)"
-                    >
-                        {{ chip.label }}
-                    </button>
-                </div>
-                <button v-if="activeFilterCount" type="button" class="lpFilterReset" @click="resetDiscoverFilters">
-                    {{ $t('community.filterReset') }}
-                </button>
-            </div>
-
-            <div v-show="showDiscoverFilters" id="discover-filters" class="lpCommunityFilters">
+                <div id="discover-filters" class="lpCommunityMoreFilters" :class="{ lpFiltersOpen: showDiscoverFilters }">
                 <input
+                    ref="discoverDestination"
                     v-model="filterDestination"
                     type="text"
                     :maxlength="limits.destination"
-                    class="lpCommunityFilterInput"
+                    class="lpCommunityFilterInput lpCommunityFilterDestination"
                     :aria-label="$t('list.destination')"
                     :placeholder="$t('list.destination')"
                     @input="onFilterInput"
@@ -149,6 +129,26 @@
                     :title="$t('community.ariaMaxWeight')"
                     @input="onFilterInput"
                 >
+                </div>
+            </div>
+
+            <div class="lpFilterChips lpCommunityChips" :class="{ lpFiltersOpen: showDiscoverFilters }">
+                <div v-for="group in filterChipGroups" :key="group.id" class="lpFilterChipGroup">
+                    <button
+                        v-for="chip in group.chips"
+                        :key="chip.field + chip.value"
+                        type="button"
+                        class="lpFilterChip"
+                        :class="{ lpFilterChipOn: chip.on }"
+                        :aria-pressed="chip.on"
+                        @click="toggleFilterChip(chip)"
+                    >
+                        {{ chip.label }}
+                    </button>
+                </div>
+                <button v-if="activeFilterCount" type="button" class="lpFilterReset" @click="resetDiscoverFilters">
+                    {{ $t('community.filterReset') }}
+                </button>
             </div>
 
             <p v-if="discoverLoading && discoverLists.length === 0" class="lpCommunityEmpty">
@@ -420,10 +420,11 @@ export default {
             searchTimeout: null,
             filterTimeout: null,
             limits: FIELD_LIMITS,
-            showDiscoverFilters: false,
             filterSeason: '',
             filterType: '',
             filterDuration: '',
+            // Phone only: the filters fold away so the first list shows without a long scroll.
+            showDiscoverFilters: false,
             filterDestination: '',
             filterMinWeight: '',
             filterMaxWeight: '',
@@ -517,7 +518,8 @@ export default {
         filterByDestination(destination) {
             clearTimeout(this.filterTimeout);
             this.filterDestination = destination;
-            this.$refs.discoverFiltersToggle.focus();
+            this.showDiscoverFilters = true;
+            this.$nextTick(() => this.$refs.discoverDestination.focus());
             this.applyDiscoverFilters();
         },
         resetDiscoverFilters() {

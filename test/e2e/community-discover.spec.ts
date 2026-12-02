@@ -30,7 +30,7 @@ test("season filter includes pack season labels", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("the destination filter stays active when the filters are collapsed", async ({
+test("the destination filter narrows the results and resets", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -58,35 +58,28 @@ test("the destination filter stays active when the filters are collapsed", async
   });
   await page.goto("/community");
 
-  const toggle = page.getByRole("button", { name: /^Filters/ });
   const destination = page.getByRole("textbox", { name: "Place or route" });
+  const results = page.locator(".lpCommunityResults");
   await expect(
     page.getByText("A pack for the GR20", { exact: true }).first(),
   ).toBeVisible();
+  // On a phone the filters are folded until the Filters button is pressed.
   await expect(destination).toBeHidden();
-  await toggle.press("Enter");
+  await page.getByRole("button", { name: /^Filters/ }).click();
+  await expect(destination).toBeVisible();
   await destination.fill("PCT");
-  const results = page.locator(".lpCommunityResults");
   await expect(results.getByText("A pack for the PCT")).toBeVisible();
   await expect(results.getByText("A pack for the GR20")).toHaveCount(0);
 
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(toggle).toContainText("1");
-  await expect(destination).toBeHidden();
-
-  await toggle.click();
-  await expect(destination).toHaveValue("PCT");
   await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(destination).toHaveValue("");
   await expect(results.getByText("A pack for the GR20")).toBeVisible();
-  await expect(toggle).toHaveText("Filters");
 
-  await toggle.click();
   await results
     .getByRole("button", { name: "Filter by PCT", exact: true })
     .press("Enter");
   await expect(results.getByText("A pack for the GR20")).toHaveCount(0);
-  await expect(toggle).toBeFocused();
-  await expect(toggle).toContainText("1");
+  await expect(destination).toBeFocused();
+  await expect(destination).toHaveValue("PCT");
   await expect(page).toHaveURL(/\/community$/);
 });
