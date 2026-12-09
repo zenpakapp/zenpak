@@ -274,7 +274,7 @@ router.post('/forgotPassword', forgotLimiter, (req, res) => {
             const deployUrl = (config.has('deployUrl') && config.get('deployUrl')) || 'https://zenpak.app';
             const resetUrl = `${deployUrl}/reset-password?token=${token}`;
 
-            const textBody = `Hi ${username},\n\nEven the best hikers lose the trail sometimes. Here's your link to find your way back — it expires in 1 hour:\n\n${resetUrl}\n\nDidn't request this? Just ignore this email — your password won't change.\n\nThe ZenPak team`;
+            const textBody = `Hi ${username},\n\nIt happens on every adventure. Here's your link to set a new password — it expires in 1 hour:\n\n${resetUrl}\n\nDidn't request this? Just ignore this email — your password won't change.\n\nThe ZenPak team`;
 
             const htmlBody = `<!DOCTYPE html>
 <html>
@@ -282,10 +282,10 @@ router.post('/forgotPassword', forgotLimiter, (req, res) => {
   <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 0;">
     <tr><td align="center">
       <table width="520" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
-        <tr><td style="font-size:22px;font-weight:700;color:#1a1a1a;padding-bottom:8px;">Lost on the trail?</td></tr>
-        <tr><td style="font-size:15px;color:#444;padding-bottom:24px;">Hey <strong>${username}</strong>,<br><br>Even the best hikers lose the trail sometimes. Click below to find your way back — the link expires in <strong>1 hour</strong>.</td></tr>
+        <tr><td style="font-size:22px;font-weight:700;color:#1a1a1a;padding-bottom:8px;">Lost your bearings?</td></tr>
+        <tr><td style="font-size:15px;color:#444;padding-bottom:24px;">Hey <strong>${username}</strong>,<br><br>It happens on every adventure. Click below to set a new password — the link expires in <strong>1 hour</strong>.</td></tr>
         <tr><td align="center" style="padding-bottom:28px;">
-          <a href="${resetUrl}" style="display:inline-block;background:#2d6a4f;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:6px;">Get back on track →</a>
+          <a href="${resetUrl}" style="display:inline-block;background:#2d6a4f;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:6px;">Find your way back →</a>
         </td></tr>
         <tr><td style="font-size:13px;color:#888;border-top:1px solid #eee;padding-top:20px;">Didn't request this? Just ignore this email — your password won't change.<br><br>Or copy this link: <a href="${resetUrl}" style="color:#2d6a4f;word-break:break-all;">${resetUrl}</a></td></tr>
         <tr><td style="font-size:13px;color:#aaa;padding-top:20px;">The ZenPak team · <a href="https://zenpak.app" style="color:#aaa;">zenpak.app</a></td></tr>
@@ -371,7 +371,7 @@ router.post('/forgotUsername', forgotLimiter, (req, res) => {
 
         const signinUrl = 'https://zenpak.app/welcome';
 
-        const textBody = `Hi,\n\nFound it. Here's the trail marker you were looking for:\n\n  ${username}\n\nHead back: ${signinUrl}\n\nIf you need help, reply to this email.\n\nThe ZenPak team`;
+        const textBody = `Hi,\n\nFound it. Here's the username tied to this email:\n\n  ${username}\n\nSign in: ${signinUrl}\n\nIf you need help, reply to this email.\n\nThe ZenPak team`;
 
         const htmlBody = `<!DOCTYPE html>
 <html>
@@ -379,13 +379,13 @@ router.post('/forgotUsername', forgotLimiter, (req, res) => {
   <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 0;">
     <tr><td align="center">
       <table width="520" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
-        <tr><td style="font-size:22px;font-weight:700;color:#1a1a1a;padding-bottom:8px;">Found your trail marker</td></tr>
+        <tr><td style="font-size:22px;font-weight:700;color:#1a1a1a;padding-bottom:8px;">Found it in the side pocket</td></tr>
         <tr><td style="font-size:15px;color:#444;padding-bottom:24px;">Here's the username tied to this email:</td></tr>
         <tr><td align="center" style="padding-bottom:28px;">
           <div style="display:inline-block;background:#f0f4f1;border:1px solid #d0e0d8;border-radius:6px;padding:14px 32px;font-size:20px;font-weight:700;color:#2d6a4f;letter-spacing:.5px;">${username}</div>
         </td></tr>
         <tr><td align="center" style="padding-bottom:28px;">
-          <a href="${signinUrl}" style="display:inline-block;background:#2d6a4f;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:6px;">Back to the trail →</a>
+          <a href="${signinUrl}" style="display:inline-block;background:#2d6a4f;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:6px;">Back to your pack →</a>
         </td></tr>
         <tr><td style="font-size:13px;color:#888;border-top:1px solid #eee;padding-top:20px;">Didn't request this? Just ignore this email.</td></tr>
         <tr><td style="font-size:13px;color:#aaa;padding-top:20px;">The ZenPak team · <a href="https://zenpak.app" style="color:#aaa;">zenpak.app</a></td></tr>
