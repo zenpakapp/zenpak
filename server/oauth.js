@@ -32,6 +32,10 @@ if (oauthEnabled) {
                 const email = profile.emails && profile.emails[0] ? canonicalEmail(profile.emails[0].value) : null;
                 const googleId = profile.id;
                 const avatarUrl = profile.photos && profile.photos[0] ? profile.photos[0].value : undefined;
+                const googleVerifiedEmail = !!email && (
+                    (profile._json && profile._json.email_verified === true)
+                    || (profile.emails[0].verified === true)
+                );
 
                 const byGoogleId = await db.users.findOne({ googleId });
                 if (byGoogleId) return done(null, byGoogleId);
@@ -56,6 +60,7 @@ if (oauthEnabled) {
                     username: tempUsername,
                     googleId,
                     email: email || undefined,
+                    emailVerified: googleVerifiedEmail,
                     token: '',
                     needsUsername: true,
                     suggestedUsername,
