@@ -185,6 +185,7 @@ export default {
                     }
                     this.saving = false;
                     trackEvent('signup');
+                    try { sessionStorage.setItem('verifyEmailJustSent', '1'); } catch (e) { /* the banner falls back to its default text */ }
                     this.$store.commit('pushGlobalAlert', { message: this.$t('auth.welcomeCheckEmail') });
                     const redirect = this.$route.query.redirect;
                     push(redirect && redirect.startsWith('/') ? redirect : '/');

@@ -107,7 +107,7 @@
             <div v-if="isSignedIn && emailVerified === false && !verifyBannerDismissed" class="lpVerifyBanner">
                 <span v-if="verifyResendSent">{{ $t('dash.verificationEmailSent') }}</span>
                 <template v-else>
-                    <span>{{ $t('dash.verifyEmailPrompt') }}</span>
+                    <span>{{ $t(verifyJustSent ? 'dash.verifyEmailJustSent' : 'dash.verifyEmailPrompt') }}</span>
                     <button class="lpVerifyBannerBtn" @click="resendVerification">
                         {{ $t('dash.resendEmail') }}
                     </button>
@@ -280,6 +280,7 @@ export default {
             sidebarMediaQuery: null,
             showGuideUpgrade: false,
             verifyResendSent: false,
+            verifyJustSent: (() => { try { return sessionStorage.getItem('verifyEmailJustSent') === '1'; } catch (e) { return false; } })(),
             verifyResendError: null,
             verifyBannerDismissed: !!localStorage.getItem('verifyBannerDismissed'),
             loadingPrivateLibrary: false,

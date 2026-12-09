@@ -830,6 +830,7 @@
     "sourceListInfoHidden": "Infos der Quellliste für diese Kopie ausgeblendet. Hauptlinks bleiben erhalten.",
     "verificationEmailSent": "Verifizierungs-E-Mail gesendet! Überprüfe deinen Posteingang.",
     "verifyEmailPrompt": "Verifiziere deine E-Mail, um Listen öffentlich zu teilen.",
+    "verifyEmailJustSent": "Wir haben dir gerade eine Bestätigungs-E-Mail geschickt. Klicke auf den Link, um Listen öffentlich zu teilen.",
     "resendEmail": "E-Mail erneut senden",
     "thankYouZenPak": "Danke, dass du ZenPak unterstützt!",
     "planNowActive": "Dein {plan}-Plan ist jetzt aktiv.",
