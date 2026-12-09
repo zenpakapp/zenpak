@@ -522,13 +522,8 @@ router.get('/users', async (req, res) => {
                             { 'library.publicProfile.displayName': { $regex: q, $options: 'i' } },
                         ],
                         banned: { $ne: true },
-                        // Link-only profiles are found by their exact username only, not by browsing.
-                        $and: [{
-                            $or: [
-                                { 'library.publicProfile.visibility': { $in: ['discoverable', 'indexable'] } },
-                                { 'library.publicProfile.visibility': 'shareable', username: rawQ.toLowerCase() },
-                            ],
-                        }],
+                        // Link-only profiles are never listed, not even by exact username.
+                        'library.publicProfile.visibility': { $in: ['discoverable', 'indexable'] },
                     },
                 },
                 { $addFields: { _rank: RANK, _latestList: LATEST_LIST } },

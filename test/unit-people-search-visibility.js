@@ -1,5 +1,5 @@
 /**
- * Unit test: the People search finds link-only (shareable) profiles by exact username only, and
+ * Unit test: the People search never lists link-only (shareable) profiles, and
  * shows a bio only for Kin and Wayfarer accounts, as the public profile page does.
  * Run with: node test/unit-people-search-visibility.js
  */
@@ -48,18 +48,12 @@ function people(q) {
 (async () => {
     await people('Zen.Pak');
     const match = pipelines[0].find((stage) => stage.$match).$match;
-    const [clause] = match.$and;
     assert.deepStrictEqual(
-        clause.$or[0],
-        { 'library.publicProfile.visibility': { $in: ['discoverable', 'indexable'] } },
-        'discoverable and indexable profiles match the search',
+        match['library.publicProfile.visibility'],
+        { $in: ['discoverable', 'indexable'] },
+        'only discoverable and indexable profiles match the search',
     );
-    assert.deepStrictEqual(
-        clause.$or[1],
-        { 'library.publicProfile.visibility': 'shareable', username: 'zen.pak' },
-        'a link-only profile matches only on the exact username',
-    );
-    assert.ok(!JSON.stringify(match).includes('"shareable","discoverable"'), 'shareable is not in the broad visibility list');
+    assert.ok(!JSON.stringify(match).includes('shareable'), 'a link-only profile is not found, even by exact username');
 
     const project = pipelines[0].find((stage) => stage.$project).$project;
     assert.deepStrictEqual(project.bio.$cond[0], { $in: [{ $ifNull: ['$library.entitlements.plan', 'free'] }, ['supporter', 'creator']] }, 'the bio is read only for Kin and Wayfarer accounts');
