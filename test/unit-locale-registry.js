@@ -14,6 +14,7 @@ const {
     LOCALES, SUPPORTED_LOCALES, DEFAULT_LOCALE, normalizeLocale,
 } = require('../shared/locales.js');
 const { TEXTS } = require('../server/moderation-notice-texts.js');
+const { TEXTS: ACCOUNT_TEXTS } = require('../server/account-email-texts.js');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -42,6 +43,7 @@ const missing = [];
 const clientReference = new Set(flatten(readJson(`client/locales/${DEFAULT_LOCALE}.json`)));
 const serverReference = new Set(flatten(readJson(`server/locales/${DEFAULT_LOCALE}.json`)));
 const noticeReference = Object.keys(TEXTS[DEFAULT_LOCALE] || {}).sort().join(',');
+const accountReference = flatten(ACCOUNT_TEXTS[DEFAULT_LOCALE] || {}).sort().join(',');
 for (const { code } of LOCALES) {
     const clientFile = `client/locales/${code}.json`;
     const serverFile = `server/locales/${code}.json`;
@@ -59,6 +61,8 @@ for (const { code } of LOCALES) {
     }
     if (!TEXTS[code]) missing.push(`server/moderation-notice-texts.js: a "${code}" block (moderation emails)`);
     else if (Object.keys(TEXTS[code]).sort().join(',') !== noticeReference) missing.push(`server/moderation-notice-texts.js: "${code}" does not have the same notices as "${DEFAULT_LOCALE}"`);
+    if (!ACCOUNT_TEXTS[code]) missing.push(`server/account-email-texts.js: a "${code}" block (account emails)`);
+    else if (flatten(ACCOUNT_TEXTS[code]).sort().join(',') !== accountReference) missing.push(`server/account-email-texts.js: "${code}" does not have the same texts as "${DEFAULT_LOCALE}"`);
 }
 assert.deepStrictEqual(missing, [], `A language in shared/locales.js is incomplete:\n${missing.join('\n')}`);
 

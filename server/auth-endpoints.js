@@ -22,6 +22,7 @@ const {
 const db = require('./db.js');
 const { writeFields } = require('./user-field-writes.js');
 const { normalizeLanguage } = require('./user-language.js');
+const { accountEmail } = require('./account-emails.js');
 const { pinServerOwnedFields } = require('./library-server-fields.js');
 const dataTypes = require('../client/dataTypes.js');
 
@@ -29,40 +30,6 @@ const Library = dataTypes.Library;
 const secureCookie = (config.get('deployUrl') || '').startsWith('https');
 
 const router = express.Router();
-
-function verificationEmail({ username, verifyUrl }) {
-    const title = 'Verify your ZenPak email';
-    const text = `Hi ${username},
-
-Confirm this email address to publish your gear lists and protect your ZenPak account:
-
-${verifyUrl}
-
-If you didn't create a ZenPak account, ignore this email.
-
-The ZenPak team`;
-    const html = `<!DOCTYPE html>
-<html>
-<body style="margin:0;padding:0;background:#f5f5f5;font-family:sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 0;">
-    <tr><td align="center">
-      <table width="520" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
-        <tr><td style="font-size:22px;font-weight:700;color:#1a1a1a;padding-bottom:8px;">Verify your email</td></tr>
-        <tr><td style="font-size:15px;color:#444;padding-bottom:24px;">Confirm this address to publish your gear lists and protect your ZenPak account.</td></tr>
-        <tr><td align="center" style="padding-bottom:28px;">
-          <a href="${verifyUrl}" style="display:inline-block;background:#2d6a4f;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:6px;">Verify my email →</a>
-        </td></tr>
-        <tr><td style="font-size:13px;color:#666;padding-bottom:20px;">If the button does not work, copy this link:<br><a href="${verifyUrl}" style="color:#2d6a4f;word-break:break-all;">${verifyUrl}</a></td></tr>
-        <tr><td style="font-size:13px;color:#888;border-top:1px solid #eee;padding-top:20px;">Didn't create a ZenPak account? Ignore this email.</td></tr>
-        <tr><td style="font-size:13px;color:#aaa;padding-top:20px;">The ZenPak team · <a href="https://zenpak.app" style="color:#aaa;">zenpak.app</a></td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
-
-    return { subject: title, text, html };
-}
 
 function isSessionRestoreSignin(req) {
     return req.method === 'POST'
@@ -207,7 +174,7 @@ router.post('/register', authLimiter, (req, res) => {
 
                             const deployUrl = (config.has('deployUrl') && config.get('deployUrl')) || 'https://zenpak.app';
                             const verifyUrl = `${deployUrl}/verify-email?token=${emailVerifyToken}`;
-                            const emailMessage = verificationEmail({ username, verifyUrl });
+                            const emailMessage = accountEmail('verify', { language: normalizeLanguage(req.body.language), username, url: verifyUrl });
                             sendMail({
                                 from: 'ZenPak <noreply@zenpak.app>',
                                 to: email,
@@ -274,34 +241,15 @@ router.post('/forgotPassword', forgotLimiter, (req, res) => {
             const deployUrl = (config.has('deployUrl') && config.get('deployUrl')) || 'https://zenpak.app';
             const resetUrl = `${deployUrl}/reset-password?token=${token}`;
 
-            const textBody = `Hi ${username},\n\nIt happens on every adventure. Here's your link to set a new password — it expires in 1 hour:\n\n${resetUrl}\n\nDidn't request this? Just ignore this email — your password won't change.\n\nThe ZenPak team`;
-
-            const htmlBody = `<!DOCTYPE html>
-<html>
-<body style="margin:0;padding:0;background:#f5f5f5;font-family:sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 0;">
-    <tr><td align="center">
-      <table width="520" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
-        <tr><td style="font-size:22px;font-weight:700;color:#1a1a1a;padding-bottom:8px;">Lost your bearings?</td></tr>
-        <tr><td style="font-size:15px;color:#444;padding-bottom:24px;">Hey <strong>${username}</strong>,<br><br>It happens on every adventure. Click below to set a new password — the link expires in <strong>1 hour</strong>.</td></tr>
-        <tr><td align="center" style="padding-bottom:28px;">
-          <a href="${resetUrl}" style="display:inline-block;background:#2d6a4f;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:6px;">Find your way back →</a>
-        </td></tr>
-        <tr><td style="font-size:13px;color:#888;border-top:1px solid #eee;padding-top:20px;">Didn't request this? Just ignore this email — your password won't change.<br><br>Or copy this link: <a href="${resetUrl}" style="color:#2d6a4f;word-break:break-all;">${resetUrl}</a></td></tr>
-        <tr><td style="font-size:13px;color:#aaa;padding-top:20px;">The ZenPak team · <a href="https://zenpak.app" style="color:#aaa;">zenpak.app</a></td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+            const emailMessage = accountEmail('reset', { language: user.language, username, url: resetUrl });
 
             sendMail({
                 from: 'ZenPak <noreply@zenpak.app>',
                 to: user.email,
                 'h:Reply-To': 'ZenPak <support@zenpak.app>',
-                subject: 'Reset your ZenPak password',
-                text: textBody,
-                html: htmlBody,
+                subject: emailMessage.subject,
+                text: emailMessage.text,
+                html: emailMessage.html,
             }).catch((e) => logWithRequest(req, e));
 
             return res.status(200).json({ message: 'A reset link has been sent to your email.' });
@@ -371,37 +319,15 @@ router.post('/forgotUsername', forgotLimiter, (req, res) => {
 
         const signinUrl = 'https://zenpak.app/welcome';
 
-        const textBody = `Hi,\n\nFound it. Here's the username tied to this email:\n\n  ${username}\n\nSign in: ${signinUrl}\n\nIf you need help, reply to this email.\n\nThe ZenPak team`;
-
-        const htmlBody = `<!DOCTYPE html>
-<html>
-<body style="margin:0;padding:0;background:#f5f5f5;font-family:sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 0;">
-    <tr><td align="center">
-      <table width="520" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;padding:40px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
-        <tr><td style="font-size:22px;font-weight:700;color:#1a1a1a;padding-bottom:8px;">Found it in the side pocket</td></tr>
-        <tr><td style="font-size:15px;color:#444;padding-bottom:24px;">Here's the username tied to this email:</td></tr>
-        <tr><td align="center" style="padding-bottom:28px;">
-          <div style="display:inline-block;background:#f0f4f1;border:1px solid #d0e0d8;border-radius:6px;padding:14px 32px;font-size:20px;font-weight:700;color:#2d6a4f;letter-spacing:.5px;">${username}</div>
-        </td></tr>
-        <tr><td align="center" style="padding-bottom:28px;">
-          <a href="${signinUrl}" style="display:inline-block;background:#2d6a4f;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:6px;">Back to your pack →</a>
-        </td></tr>
-        <tr><td style="font-size:13px;color:#888;border-top:1px solid #eee;padding-top:20px;">Didn't request this? Just ignore this email.</td></tr>
-        <tr><td style="font-size:13px;color:#aaa;padding-top:20px;">The ZenPak team · <a href="https://zenpak.app" style="color:#aaa;">zenpak.app</a></td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+        const emailMessage = accountEmail('username', { language: user.language, username, url: signinUrl });
 
         const mailOptions = {
             from: 'ZenPak <noreply@zenpak.app>',
             to: email,
             'h:Reply-To': 'ZenPak <support@zenpak.app>',
-            subject: 'Your ZenPak username',
-            text: textBody,
-            html: htmlBody,
+            subject: emailMessage.subject,
+            text: emailMessage.text,
+            html: emailMessage.html,
         };
 
         logWithRequest(req, { message: 'Attempting to send username', email, username });
@@ -460,7 +386,7 @@ router.post('/resendVerification', forgotLimiter, (req, res) => {
 
         const deployUrl = (config.has('deployUrl') && config.get('deployUrl')) || 'https://zenpak.app';
         const verifyUrl = `${deployUrl}/verify-email?token=${emailVerifyToken}`;
-        const emailMessage = verificationEmail({ username: user.username, verifyUrl });
+        const emailMessage = accountEmail('verify', { language: user.language, username: user.username, url: verifyUrl });
         sendMail({
             from: 'ZenPak <noreply@zenpak.app>',
             to: user.email,
