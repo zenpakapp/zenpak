@@ -191,6 +191,12 @@ export default {
             return window.location.origin;
         },
     },
+    watch: {
+        // The library can arrive after this view is created (full reload after Google sign-up).
+        '$store.state.library'(library) {
+            if (library && this.$route?.query?.onboarding === '1') this.showOnboarding = true;
+        },
+    },
     created() {
         const query = this.$route?.query || {};
         if (query.setup === 'username') return;

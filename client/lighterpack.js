@@ -118,7 +118,10 @@ const initLighterPack = function () {
 
 initLighterPack();
 
-const initAction = isPublicPath(window.location.pathname) || isUnknownRoute(window.location.pathname)
+// The onboarding after Google sign-up lands on a public path but needs the library loaded.
+const wantsOnboarding = new URLSearchParams(window.location.search).get('onboarding') === '1';
+
+const initAction = !wantsOnboarding && (isPublicPath(window.location.pathname) || isUnknownRoute(window.location.pathname))
     ? 'initPublic'
     : 'init';
 
