@@ -97,7 +97,9 @@ router.post('/imageUpload', (req, res) => {
         uploadImage(authedReq, authedRes, {
             maxBytes: 5 * 1024 * 1024,
             folder: 'zenpak/items',
-            transformation: 'w_800,f_auto,q_auto',
+            // Applied before storage: shrink large photos only, never enlarge. No f_auto here, the format
+            // is chosen per browser at delivery.
+            transformation: 'c_limit,w_800,q_auto',
             onStored: async (stored) => authedRes.json({ data: { id: stored.public_id, url: stored.secure_url } }),
         });
     });
@@ -170,7 +172,7 @@ router.post('/api/profile/avatar', (req, res) => {
         return uploadImage(req, res, {
             maxBytes: AVATAR_MAX_BYTES,
             folder: 'zenpak/avatars',
-            transformation: 'w_200,h_200,c_fill,g_face,q_auto,f_auto',
+            transformation: 'c_fill,g_face,h_200,w_200,q_auto',
             onStored: async (stored) => {
                 if (!user.library) user.library = {};
                 if (!user.library.publicProfile) user.library.publicProfile = {};

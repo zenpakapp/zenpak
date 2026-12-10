@@ -102,7 +102,7 @@ function sendAvatar(base, { bytes = png, type = 'image/png' } = {}) {
     assert.strictEqual(url, 'https://api.cloudinary.com/v1_1/demo-cloud/image/upload');
     assert.strictEqual(fields.api_key, 'demo-key');
     assert.strictEqual(fields.folder, 'zenpak/avatars');
-    assert.strictEqual(fields.transformation, 'w_200,h_200,c_fill,g_face,q_auto,f_auto', 'a 200 px square, centred on a face');
+    assert.strictEqual(fields.transformation, 'c_fill,g_face,h_200,w_200,q_auto', 'a 200 px square, centred on a face, without f_auto');
     assert.ok(fields.file.startsWith('file:'), 'the image itself is sent');
 
     // The host recomputes this signature: the signed fields, sorted, followed by the secret.
@@ -137,6 +137,17 @@ function sendAvatar(base, { bytes = png, type = 'image/png' } = {}) {
     response = await realFetch(`${base}/api/profile/avatar`, { method: 'DELETE' });
     assert.strictEqual(response.status, 200);
     assert.strictEqual(user.library.publicProfile.avatarUrl, '');
+
+    // An item photo: large ones shrink to 800 px wide, small ones are not enlarged, no f_auto at upload.
+    hostCalls.length = 0;
+    hostAnswer = { status: 200, body: { secure_url: 'https://res.cloudinary.com/demo-cloud/image/upload/v1/zenpak/items/i.png' } };
+    const itemForm = new FormData();
+    itemForm.append('image', new Blob([png], { type: 'image/png' }), 'item.png');
+    response = await realFetch(`${base}/imageUpload`, { method: 'POST', body: itemForm });
+    assert.strictEqual(response.status, 200, 'an item photo is stored');
+    assert.strictEqual(hostCalls.length, 1);
+    assert.strictEqual(hostCalls[0].fields.folder, 'zenpak/items');
+    assert.strictEqual(hostCalls[0].fields.transformation, 'c_limit,w_800,q_auto');
 
     server.close();
     console.log('unit-avatar-upload OK');
