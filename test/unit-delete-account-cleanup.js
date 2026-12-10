@@ -15,7 +15,7 @@ const { stubServerModule } = require('./fixtures/list-versions-fixtures.js');
 const calls = [];
 const destroyed = [];
 const collection = (name) => ({ deleteMany(filter) { calls.push([name, filter]); return Promise.resolve(); } });
-const photo = 'https://res.cloudinary.com/demo/image/upload/v1/lighterpack/avatars/eve.png';
+const photo = 'https://res.cloudinary.com/demo/image/upload/v1/zenpak/avatars/eve.png';
 const account = {
     _id: new ObjectId(),
     username: 'eve',

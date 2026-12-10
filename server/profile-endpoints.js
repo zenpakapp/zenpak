@@ -96,7 +96,7 @@ router.post('/imageUpload', (req, res) => {
     authenticateUser(req, res, (authedReq, authedRes) => {
         uploadImage(authedReq, authedRes, {
             maxBytes: 5 * 1024 * 1024,
-            folder: 'lighterpack',
+            folder: 'zenpak/items',
             transformation: 'w_800,f_auto,q_auto',
             onStored: async (stored) => authedRes.json({ data: { id: stored.public_id, url: stored.secure_url } }),
         });
@@ -169,7 +169,7 @@ router.post('/api/profile/avatar', (req, res) => {
         }
         return uploadImage(req, res, {
             maxBytes: AVATAR_MAX_BYTES,
-            folder: 'lighterpack/avatars',
+            folder: 'zenpak/avatars',
             transformation: 'w_200,h_200,c_fill,g_face,q_auto,f_auto',
             onStored: async (stored) => {
                 if (!user.library) user.library = {};

@@ -21,8 +21,8 @@ function run() {
     const category = state.library.getCategoryById(state.library.getListById(state.library.defaultListId).categoryIds[0]);
     const item = state.library.newItem({ category });
 
-    mutations.updateItemImageUrl(state, { imageUrl: 'https://res.cloudinary.com/demo/image/upload/lighterpack/abc123.jpg', item });
-    assert('updateItemImageUrl sets imageUrl', item.imageUrl === 'https://res.cloudinary.com/demo/image/upload/lighterpack/abc123.jpg');
+    mutations.updateItemImageUrl(state, { imageUrl: 'https://res.cloudinary.com/demo/image/upload/zenpak/items/abc123.jpg', item });
+    assert('updateItemImageUrl sets imageUrl', item.imageUrl === 'https://res.cloudinary.com/demo/image/upload/zenpak/items/abc123.jpg');
     assert('updateItemImageUrl does not touch legacy image field', item.image === '');
 
     mutations.removeItemImage(state, item);

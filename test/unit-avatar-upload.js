@@ -43,7 +43,7 @@ stubServerModule('public-list-projections.js', {
 
 // The image host: records what it is sent, and answers as the test says.
 const hostCalls = [];
-let hostAnswer = { status: 200, body: { secure_url: 'https://res.cloudinary.com/demo-cloud/image/upload/v1/lighterpack/avatars/abc.png' } };
+let hostAnswer = { status: 200, body: { secure_url: 'https://res.cloudinary.com/demo-cloud/image/upload/v1/zenpak/avatars/abc.png' } };
 const realFetch = global.fetch;
 global.fetch = async (url, options) => {
     if (!String(url).includes('api.cloudinary.com')) return realFetch(url, options);
@@ -101,7 +101,7 @@ function sendAvatar(base, { bytes = png, type = 'image/png' } = {}) {
     const { url, fields } = hostCalls[0];
     assert.strictEqual(url, 'https://api.cloudinary.com/v1_1/demo-cloud/image/upload');
     assert.strictEqual(fields.api_key, 'demo-key');
-    assert.strictEqual(fields.folder, 'lighterpack/avatars');
+    assert.strictEqual(fields.folder, 'zenpak/avatars');
     assert.strictEqual(fields.transformation, 'w_200,h_200,c_fill,g_face,q_auto,f_auto', 'a 200 px square, centred on a face');
     assert.ok(fields.file.startsWith('file:'), 'the image itself is sent');
 
@@ -119,7 +119,7 @@ function sendAvatar(base, { bytes = png, type = 'image/png' } = {}) {
     body = await response.json();
     assert.strictEqual(response.status, 422);
     assert.strictEqual(body.code, 'invalid-image');
-    assert.strictEqual(user.library.publicProfile.avatarUrl, 'https://res.cloudinary.com/demo-cloud/image/upload/v1/lighterpack/avatars/abc.png');
+    assert.strictEqual(user.library.publicProfile.avatarUrl, 'https://res.cloudinary.com/demo-cloud/image/upload/v1/zenpak/avatars/abc.png');
 
     hostAnswer = { status: 500, body: { error: { message: 'boom' } } };
     response = await sendAvatar(base);

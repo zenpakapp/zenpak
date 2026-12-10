@@ -2,10 +2,10 @@ const crypto = require('crypto');
 const config = require('config');
 
 // Only an image this app stored is ever destroyed, and the folder is checked: a Google photo or a
-// foreign address is left alone. A profile photo goes to the avatar folder, an item photo directly
-// to the app folder.
-const AVATAR_FOLDER = 'lighterpack/avatars/';
-const ITEM_FOLDER = 'lighterpack/';
+// foreign address is left alone. A profile photo goes to the avatar folder, an item photo to the
+// item folder.
+const AVATAR_FOLDER = 'zenpak/avatars/';
+const ITEM_FOLDER = 'zenpak/items/';
 
 function cloudName() {
     return config.has('cloudinaryCloudName') ? config.get('cloudinaryCloudName') : '';
@@ -24,7 +24,7 @@ function publicIdInFolder(url, name, folder) {
 
     const prefix = `/${name}/image/upload/`;
     if (!parsed.pathname.startsWith(prefix)) return '';
-    // .../upload/v1792351260/lighterpack/avatars/abc123.png  ->  lighterpack/avatars/abc123
+    // .../upload/v1792351260/zenpak/avatars/abc123.png  ->  zenpak/avatars/abc123
     const rest = parsed.pathname.slice(prefix.length).replace(/^v\d+\//, '');
     const withoutExtension = rest.replace(/\.[A-Za-z0-9]+$/, '');
     if (!withoutExtension.startsWith(folder)) return '';

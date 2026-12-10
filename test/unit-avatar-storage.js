@@ -18,16 +18,16 @@ const assert = require('assert');
 const crypto = require('crypto');
 const { avatarPublicId, destroyAvatar } = require('../server/avatar-storage.js');
 
-const OURS = 'https://res.cloudinary.com/demo-cloud/image/upload/v1792351260/lighterpack/avatars/y1qftjux.png';
+const OURS = 'https://res.cloudinary.com/demo-cloud/image/upload/v1792351260/zenpak/avatars/y1qftjux.png';
 
 // Which images may be destroyed.
-assert.strictEqual(avatarPublicId(OURS, 'demo-cloud'), 'lighterpack/avatars/y1qftjux');
-assert.strictEqual(avatarPublicId(OURS.replace('/v1792351260', ''), 'demo-cloud'), 'lighterpack/avatars/y1qftjux', 'without a version');
-assert.strictEqual(avatarPublicId('https://res.cloudinary.com/demo-cloud/image/upload/v1/lighterpack/item-photo.png', 'demo-cloud'), '', 'an item image is left alone');
-assert.strictEqual(avatarPublicId('https://res.cloudinary.com/other-cloud/image/upload/v1/lighterpack/avatars/a.png', 'demo-cloud'), '', 'another account at the host');
+assert.strictEqual(avatarPublicId(OURS, 'demo-cloud'), 'zenpak/avatars/y1qftjux');
+assert.strictEqual(avatarPublicId(OURS.replace('/v1792351260', ''), 'demo-cloud'), 'zenpak/avatars/y1qftjux', 'without a version');
+assert.strictEqual(avatarPublicId('https://res.cloudinary.com/demo-cloud/image/upload/v1/zenpak/items/item-photo.png', 'demo-cloud'), '', 'an item image is left alone');
+assert.strictEqual(avatarPublicId('https://res.cloudinary.com/other-cloud/image/upload/v1/zenpak/avatars/a.png', 'demo-cloud'), '', 'another account at the host');
 assert.strictEqual(avatarPublicId('https://lh3.googleusercontent.com/a/photo=s96-c', 'demo-cloud'), '', 'a Google photo');
-assert.strictEqual(avatarPublicId('http://res.cloudinary.com/demo-cloud/image/upload/v1/lighterpack/avatars/a.png', 'demo-cloud'), '', 'not https');
-assert.strictEqual(avatarPublicId('https://res.cloudinary.com/demo-cloud/image/upload/v1/lighterpack/avatars/../../secret.png', 'demo-cloud'), '', 'no path tricks');
+assert.strictEqual(avatarPublicId('http://res.cloudinary.com/demo-cloud/image/upload/v1/zenpak/avatars/a.png', 'demo-cloud'), '', 'not https');
+assert.strictEqual(avatarPublicId('https://res.cloudinary.com/demo-cloud/image/upload/v1/zenpak/avatars/../../secret.png', 'demo-cloud'), '', 'no path tricks');
 assert.strictEqual(avatarPublicId('', 'demo-cloud'), '');
 assert.strictEqual(avatarPublicId(undefined, 'demo-cloud'), '');
 
@@ -47,7 +47,7 @@ global.fetch = async (url, options) => {
     assert.strictEqual(requests.length, 1);
     const { url, fields } = requests[0];
     assert.strictEqual(url, 'https://api.cloudinary.com/v1_1/demo-cloud/image/destroy');
-    assert.strictEqual(fields.public_id, 'lighterpack/avatars/y1qftjux');
+    assert.strictEqual(fields.public_id, 'zenpak/avatars/y1qftjux');
     const expected = crypto.createHash('sha1')
         .update(`public_id=${fields.public_id}&timestamp=${fields.timestamp}demo-secret`)
         .digest('hex');

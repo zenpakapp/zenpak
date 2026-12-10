@@ -21,7 +21,7 @@ router.post('/saveLibrary', (req, res) => {
 function saveLibrary(req, res, user) {
     if (typeof req.body.syncToken === 'undefined') {
         logWithRequest(req, { message: 'Missing syncToken', username: user.username });
-        return res.status(400).send('Please refresh this page to upgrade to the latest version of LighterPack.');
+        return res.status(400).send('Please refresh this page to upgrade to the latest version of ZenPak.');
     }
     if (!req.body.username || !req.body.data) {
         logWithRequest(req, { message: 'bad save: missing username or data', username: user.username });

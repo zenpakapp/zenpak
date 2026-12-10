@@ -14,7 +14,7 @@ stubServerModule('db.js', { publicListStats: { findOne: () => Promise.resolve(nu
 const { buildPublicList } = require('../server/public-sharing.js');
 const { buildPublicListProjection, projectionToDiscoverItem } = require('../server/public-list-projections.js');
 
-const PHOTO = 'https://res.cloudinary.com/demo/image/upload/v1/lighterpack/avatars/me.png';
+const PHOTO = 'https://res.cloudinary.com/demo/image/upload/v1/zenpak/avatars/me.png';
 const owner = buildOwnerUser();
 const list = owner.library.lists[0];
 owner.library.publicProfile = { displayName: 'Alice', avatarUrl: PHOTO, visibility: 'discoverable' };

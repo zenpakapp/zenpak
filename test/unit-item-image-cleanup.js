@@ -19,7 +19,7 @@ const assert = require('assert');
 const { ObjectId } = require('mongodb');
 const { stubServerModule } = require('./fixtures/list-versions-fixtures.js');
 
-const base = 'https://res.cloudinary.com/demo-cloud/image/upload/v1/lighterpack';
+const base = 'https://res.cloudinary.com/demo-cloud/image/upload/v1/zenpak/items';
 const owner = new ObjectId();
 const queries = [];
 let sharedInLibrary = [];
@@ -75,12 +75,12 @@ const user = {
 (async () => {
     sharedInLibrary = [`${base}/copied.jpg`];
     sharedInVersion = [`${base}/versioned.jpg`];
-    refuse = 'lighterpack/broken';
+    refuse = 'zenpak/items/broken';
     const errors = [];
 
     const count = await eraseUnsharedItemImages(user, (err) => errors.push(err.message));
 
-    assert.deepStrictEqual(requests, ['lighterpack/alone', 'lighterpack/broken', 'lighterpack/after'], 'only unshared item photos, once each');
+    assert.deepStrictEqual(requests, ['zenpak/items/alone', 'zenpak/items/broken', 'zenpak/items/after'], 'only unshared item photos, once each');
     assert.strictEqual(count, 2, 'two destroyed, the failing one is not counted');
     assert.strictEqual(errors.length, 1, 'the refusal is reported');
     assert.ok(/nope/.test(errors[0]));
