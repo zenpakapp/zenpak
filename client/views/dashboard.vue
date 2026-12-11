@@ -472,9 +472,19 @@ export default {
             }
 
             this.isLoaded = true;
-            // The plan picked on the pricing page, unless the account already has it.
+            // The plan picked on the pricing page: its window, or a note when the account already has it.
             const tier = takePendingUpgrade();
-            if (tier && !this.isGuide && !(tier === 'trail' && this.isTrail)) this.pendingUpgrade = tier;
+            if (tier) {
+                if (this.isGuide || (tier === 'trail' && this.isTrail)) {
+                    this.$store.commit('pushGlobalAlert', {
+                        key: 'guide.upgrade.alreadyHave',
+                        params: { tier: planTierLabel(this.$store.state.library.entitlements.plan) },
+                        type: 'info',
+                    });
+                } else {
+                    this.pendingUpgrade = tier;
+                }
+            }
             this.sidebarFrame = requestAnimationFrame(() => {
                 this.sidebarReady = true;
                 this.sidebarFrame = null;

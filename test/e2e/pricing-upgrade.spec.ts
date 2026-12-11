@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-import { registerUser } from "./auth-utils";
+import { grantPlan, registerUser } from "./auth-utils";
 import { testRoot } from "./utils";
 
 // The paid plan buttons of the pricing page lead to the plan's upgrade window in the editor. A visitor
@@ -35,4 +35,17 @@ test("a signed-in free account opens the Wayfarer window from the pricing page",
   await page.getByRole("link", { name: "Become Wayfarer" }).click();
   await expect(page.locator(".lpUpgradeModal")).toBeVisible();
   await expect(page.locator(".lpUpgradeTier")).toHaveText(/Wayfarer/);
+});
+
+test("an account that already has the plan gets a note instead of the window", async ({ page }) => {
+  const stamp = Date.now();
+  const username = `upg${stamp}`;
+  await registerUser(page, username, "testtest", `${username}@lighterpack.com`);
+  await page.waitForURL((url) => url.pathname === "/");
+  await grantPlan(username, "creator");
+
+  await page.goto("/pricing");
+  await page.getByRole("link", { name: "Become Kin" }).click();
+  await expect(page.locator(".lpGlobalAlerts")).toContainText("You already have Wayfarer.");
+  await expect(page.locator(".lpUpgradeModal")).toHaveCount(0);
 });

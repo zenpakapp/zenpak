@@ -499,6 +499,7 @@
       "annual": "Annual",
       "annualSave": "−35%",
       "becomeButton": "Become a {tier}",
+      "alreadyHave": "You already have {tier}.",
       "interested": "I'm interested",
       "cancel": "Cancel",
       "yourEmail": "Your email",
