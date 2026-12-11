@@ -498,7 +498,7 @@
       "monthly": "Mensuel",
       "annual": "Annuel",
       "annualSave": "−35%",
-      "becomeButton": "Devenir un {tier}",
+      "becomeButton": "Devenir {tier}",
       "alreadyHave": "Vous êtes déjà {tier}.",
       "interested": "Je suis intéressé",
       "cancel": "Annuler",

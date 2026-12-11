@@ -46,6 +46,6 @@ test("an account that already has the plan gets a note instead of the window", a
 
   await page.goto("/pricing");
   await page.getByRole("link", { name: "Become Kin" }).click();
-  await expect(page.locator(".lpGlobalAlerts")).toContainText("You're already a Wayfarer.");
+  await expect(page.locator(".lpGlobalAlerts")).toContainText("You're already Wayfarer.");
   await expect(page.locator(".lpUpgradeModal")).toHaveCount(0);
 });
