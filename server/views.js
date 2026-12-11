@@ -3,6 +3,7 @@ const fs = require('fs');
 const express = require('express');
 
 const { SUPPORTED_LOCALES, DEFAULT_LOCALE } = require('../shared/locales.js');
+const { pageLanguage, loadFrenchPages, composeFrench } = require('./static-pages.js');
 
 const serverLocales = {};
 SUPPORTED_LOCALES.forEach((lang) => {
@@ -81,6 +82,7 @@ let privacyTemplate = '';
 let termsTemplate = '';
 let legalTemplate = '';
 let pricingTemplate = '';
+const frenchPages = loadFrenchPages(path.join(__dirname, '../templates/fr'));
 
 const vueRoutes = [ /* TODO - get this from same data source as Vue */
     { path: '/' },
@@ -155,21 +157,23 @@ for (let i = 0; i < vueRoutes.length; i++) {
     });
 }
 
-router.get('/privacy', (req, res) => {
-    res.send(privacyTemplate || '<h1>Privacy Policy</h1><p>Loading...</p>');
-});
+// English or French by ?lang or the browser; the answer changes with the header, so caches must know.
+function staticPage(name, getTemplate, loading) {
+    return (req, res) => {
+        res.set('Vary', 'Accept-Language');
+        const english = getTemplate();
+        if (english && frenchPages[name] && pageLanguage(req) === 'fr') {
+            res.send(composeFrench(english, frenchPages[name]));
+            return;
+        }
+        res.send(english || loading);
+    };
+}
 
-router.get('/terms', (req, res) => {
-    res.send(termsTemplate || '<h1>Terms of Service</h1><p>Loading...</p>');
-});
-
-router.get('/legal', (req, res) => {
-    res.send(legalTemplate || '<h1>Legal Notice</h1><p>Loading...</p>');
-});
-
-router.get('/pricing', (req, res) => {
-    res.send(pricingTemplate || '<h1>Plans</h1><p>Loading...</p>');
-});
+router.get('/privacy', staticPage('privacy', () => privacyTemplate, '<h1>Privacy Policy</h1><p>Loading...</p>'));
+router.get('/terms', staticPage('terms', () => termsTemplate, '<h1>Terms of Service</h1><p>Loading...</p>'));
+router.get('/legal', staticPage('legal', () => legalTemplate, '<h1>Legal Notice</h1><p>Loading...</p>'));
+router.get('/pricing', staticPage('pricing', () => pricingTemplate, '<h1>Plans</h1><p>Loading...</p>'));
 
 router.get('/r/:id', (req, res) => {
     const id = req.params.id;
