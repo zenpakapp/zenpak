@@ -3,6 +3,9 @@ import { test, expect } from "@playwright/test";
 import { grantPlan, registerUser } from "./auth-utils";
 import { testRoot } from "./utils";
 
+// These tests sign users up and read their first screen: run in order, they stay stable under load.
+test.describe.configure({ mode: "serial" });
+
 // The paid plan buttons of the pricing page lead to the plan's upgrade window in the editor. A visitor
 // who is not signed in signs up or in first, and the window opens when the editor does.
 
