@@ -421,7 +421,8 @@ export default {
             this.profileSaved = false;
             this.profileError = null;
             this.displayNameReserved = false;
-            if (isReservedDisplayName(this.draftProfile.displayName)) {
+            const savedName = (this.storeProfile && this.storeProfile.displayName) || '';
+            if (this.draftProfile.displayName !== savedName && isReservedDisplayName(this.draftProfile.displayName)) {
                 this.profileSaving = false;
                 this.displayNameReserved = true;
                 this.profileError = this.$t('auth.displayNameReserved');

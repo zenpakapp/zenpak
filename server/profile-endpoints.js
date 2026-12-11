@@ -118,7 +118,8 @@ router.put('/api/profile', (req, res) => {
 
         if (typeof req.body.displayName === 'string') {
             const displayName = req.body.displayName.slice(0, 100).trim();
-            if (isReservedDisplayName(displayName)) {
+            // A reserved name can only be set in the database. The account that has it keeps it.
+            if (displayName !== p.displayName && isReservedDisplayName(displayName)) {
                 return res.status(400).json({ message: 'This display name is reserved for the ZenPak team.' });
             }
             change('displayName', displayName);
