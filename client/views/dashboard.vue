@@ -144,6 +144,7 @@
             <list />
 
             <upgrade-prompt v-if="showGuideUpgrade" tier="guide" feature="creatorInsights" mode="modal" :open="showGuideUpgrade" @close="showGuideUpgrade = false" />
+            <upgrade-prompt v-if="pendingUpgrade" :tier="pendingUpgrade" mode="modal" :open="true" @close="pendingUpgrade = null" />
 
             <div v-if="isSignedIn && !isGuide" class="lpSupportZone">
                 <upgrade-prompt v-if="isTrail" tier="guide" feature="creatorInsights" mode="inline" />
@@ -200,6 +201,7 @@ import sidebar from '../components/sidebar.vue';
 import listSettings from '../components/list-settings.vue';
 import list from '../components/list.vue';
 import { push } from '../services/navigation';
+import { takePendingUpgrade } from '../utils/pending-upgrade';
 import { isBase } from '../services/entitlements';
 import { planLabel as planTierLabel } from '../services/tier-labels';
 import themeToggle from '../components/theme-toggle.vue';
@@ -279,6 +281,7 @@ export default {
             sidebarFrame: null,
             sidebarMediaQuery: null,
             showGuideUpgrade: false,
+            pendingUpgrade: null,
             verifyResendSent: false,
             verifyJustSent: (() => { try { return sessionStorage.getItem('verifyEmailJustSent') === '1'; } catch (e) { return false; } })(),
             verifyResendError: null,
@@ -469,6 +472,9 @@ export default {
             }
 
             this.isLoaded = true;
+            // The plan picked on the pricing page, unless the account already has it.
+            const tier = takePendingUpgrade();
+            if (tier && !this.isGuide && !(tier === 'trail' && this.isTrail)) this.pendingUpgrade = tier;
             this.sidebarFrame = requestAnimationFrame(() => {
                 this.sidebarReady = true;
                 this.sidebarFrame = null;

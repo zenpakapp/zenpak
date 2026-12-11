@@ -1,5 +1,6 @@
 import { createApp, h } from 'vue';
 import { installAnalyticsFilter } from './utils/analytics';
+import { rememberUpgradeFromUrl } from './utils/pending-upgrade';
 import { createRouter, createWebHistory, RouterView } from 'vue-router';
 
 import routes from './routes';
@@ -116,6 +117,7 @@ const initLighterPack = function () {
         });
 };
 
+rememberUpgradeFromUrl(window.location.search);
 initLighterPack();
 
 // The onboarding after Google sign-up lands on a public path but needs the library loaded.
