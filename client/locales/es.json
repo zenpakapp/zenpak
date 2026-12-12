@@ -86,13 +86,13 @@
     "textRegister": "Guarda tus listas en línea, sincroniza en todos tus dispositivos y empieza en minutos.",
     "titleSignin": "Iniciar sesión",
     "textSignin": "Vuelve directamente a tus listas.",
-    "faqTitle": "Preguntas",
-    "faq1Q": "¿Ya usas LighterPack?",
-    "faq1A": "ZenPak continúa donde LighterPack se quedó. Mantiene el espíritu simple de las listas de equipo públicas y añade una biblioteca de equipo reutilizable, perfiles públicos, descubrimiento comunitario, modo empaque y desarrollo activo continuo.",
-    "faq2Q": "¿Es realmente gratis?",
-    "faq2A": "Sí. El núcleo se mantiene gratuito y de código abierto, incluido el autoalojamiento. Kin es un plan de soporte simple para la app alojada, y Wayfarer es la capa creativa con enlaces de afiliados, códigos promocionales e insights.",
+    "faqTitle": "Preguntas frecuentes",
+    "faq1Q": "¿Qué es ZenPak?",
+    "faq1A": "Prepara tu equipo para una ruta de senderismo de un día, un fin de semana de bikepacking o un viaje de varios días. Reutiliza el equipo en distintas listas, comprueba el peso total y marca lo que ya has guardado. Comparte tus listas en tu perfil público y descubre las de otras personas. ZenPak es de código abierto y seguimos desarrollándolo.",
+    "faq2Q": "¿Qué puedo hacer gratis?",
+    "faq2A": "Puedes crear tantas listas como quieras, reutilizar tu equipo y compartir tus listas. Las suscripciones son opcionales y dan acceso a opciones de perfil y herramientas para creadores.",
     "faq3Q": "¿Puedo importar mis listas existentes?",
-    "faq3A": "Sí. Exporta tu CSV desde lighterpack.com u otra herramienta de lista de equipo basada en hojas de cálculo, luego impórtala en ZenPak. Las listas, artículos, pesos y notas se transfieren limpiamente para que puedas migrar sin reconstruir todo a mano."
+    "faq3A": "Sí. Si tu aplicación permite exportar tus listas en formato CSV, puedes importar los archivos en ZenPak. Si usas LighterPack, basta con pegar el enlace de tu lista pública."
   },
   "list": {
     "destination": "Lugar o ruta",

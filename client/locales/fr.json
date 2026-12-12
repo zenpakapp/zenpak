@@ -86,13 +86,13 @@
     "textRegister": "Sauvegardez vos listes en ligne, synchronisez sur tous vos appareils et démarrez en quelques minutes.",
     "titleSignin": "Se connecter",
     "textSignin": "Reprenez vos listes là où vous les avez laissées.",
-    "faqTitle": "Questions",
-    "faq1Q": "Vous utilisez déjà LighterPack ?",
-    "faq1A": "ZenPak prend le relais de LighterPack. Il conserve l'esprit simple des listes publiques d'équipement, puis ajoute une bibliothèque d'équipement réutilisable, des profils publics, la découverte communautaire, le mode préparation et un développement actif continu.",
-    "faq2Q": "Est-ce vraiment gratuit ?",
-    "faq2A": "Oui. Le cœur reste gratuit et open-source, y compris l'auto-hébergement. Kin est un plan de soutien simple pour l'application hébergée, et Wayfarer est la couche créateur avec des liens d'affiliation, des codes promo et des insights.",
+    "faqTitle": "Questions fréquentes",
+    "faq1Q": "ZenPak, qu’est-ce que c’est ?",
+    "faq1A": "Préparez votre matériel pour une randonnée à la journée, un week-end en bikepacking ou un voyage de plusieurs jours. Réutilisez votre équipement d’une liste à l’autre, vérifiez le poids total et cochez ce que vous avez préparé. Partagez vos listes sur votre profil public et découvrez celles des autres. ZenPak est open source et nous continuons à le développer.",
+    "faq2Q": "Que puis-je faire gratuitement ?",
+    "faq2A": "Vous pouvez créer autant de listes que vous le souhaitez, réutiliser votre matériel et partager vos listes. Les abonnements sont facultatifs et donnent accès à des options de profil et à des outils pour les créateurs.",
     "faq3Q": "Puis-je importer mes listes existantes ?",
-    "faq3A": "Oui. Exportez votre CSV depuis lighterpack.com ou un autre outil de liste d'équipement basé sur tableur, puis importez-le dans ZenPak. Les listes, articles, poids et notes sont transférés proprement, sans avoir à tout reconstruire à la main."
+    "faq3A": "Oui. Si votre application permet d’exporter vos listes au format CSV, vous pouvez importer le fichier dans ZenPak. Si vous utilisez LighterPack, il suffit de coller le lien de votre liste publique."
   },
   "list": {
     "destination": "Lieu ou itinéraire",

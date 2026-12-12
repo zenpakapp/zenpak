@@ -86,13 +86,13 @@
     "textRegister": "Save your lists online, sync across devices, and get started in minutes.",
     "titleSignin": "Sign in",
     "textSignin": "Jump back into your lists right away.",
-    "faqTitle": "Questions",
-    "faq1Q": "Already using LighterPack?",
-    "faq1A": "ZenPak picks up where LighterPack left off. It keeps the simple public gear-list spirit, then adds a reusable gear library, public profiles, community discovery, packing mode, and active ongoing development.",
-    "faq2Q": "Is it really free?",
-    "faq2A": "Yes. The core stays free and open-source, including self-hosting. Kin is a simple support plan for the hosted app, and Wayfarer is the creator layer with affiliate links, promo codes, and insights.",
+    "faqTitle": "Frequently asked questions",
+    "faq1Q": "What is ZenPak?",
+    "faq1A": "Get your gear ready for a day hike, a bikepacking weekend, or a trip lasting several days. Reuse gear across lists, check the total weight, and tick off items as you pack. Share lists on your public profile and see what others are packing. ZenPak is open source, and we’re still developing it.",
+    "faq2Q": "What can I do for free?",
+    "faq2A": "You can create as many lists as you like, reuse your gear, and share your lists. Optional subscriptions add profile features and tools for creators.",
     "faq3Q": "Can I import my existing lists?",
-    "faq3A": "Yes. Export your CSV from lighterpack.com or another spreadsheet-based gear list tool, then import it into ZenPak. Lists, items, weights, and notes come across cleanly, so you can move without rebuilding everything by hand."
+    "faq3A": "Yes. If your app can export your lists as CSV files, you can import them into ZenPak. If you use LighterPack, just paste the link to your public list."
   },
   "list": {
     "destination": "Place or route",

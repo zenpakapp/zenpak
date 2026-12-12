@@ -86,13 +86,13 @@
     "textRegister": "Speichere deine Listen online, synchronisiere auf allen Geräten und starte in wenigen Minuten.",
     "titleSignin": "Anmelden",
     "textSignin": "Direkt zu deinen Listen zurückkehren.",
-    "faqTitle": "Fragen",
-    "faq1Q": "Nutzt du bereits LighterPack?",
-    "faq1A": "ZenPak knüpft dort an, wo LighterPack aufgehört hat. Es behält den einfachen Geist öffentlicher Ausrüstungslisten bei und fügt eine wiederverwendbare Ausrüstungsbibliothek, öffentliche Profile, Community-Entdeckung, Packmodus und aktive Weiterentwicklung hinzu.",
-    "faq2Q": "Ist es wirklich kostenlos?",
-    "faq2A": "Ja. Der Kern bleibt kostenlos und Open-Source, einschließlich Selbst-Hosting. Kin ist ein einfacher Support-Plan für die gehostete App, und Wayfarer ist die Creator-Schicht mit Affiliate-Links, Promo-Codes und Insights.",
+    "faqTitle": "Häufige Fragen",
+    "faq1Q": "Was ist ZenPak?",
+    "faq1A": "Stell deine Ausrüstung für eine Tageswanderung, ein Bikepacking-Wochenende oder eine mehrtägige Reise zusammen. Verwende deine Ausrüstung in mehreren Listen, prüfe das Gesamtgewicht und hake beim Packen ab, was schon im Gepäck ist. Teile deine Listen auf deinem öffentlichen Profil und entdecke die Listen anderer. ZenPak ist Open Source und wird von uns weiterentwickelt.",
+    "faq2Q": "Was kann ich kostenlos nutzen?",
+    "faq2A": "Du kannst beliebig viele Listen erstellen, deine Ausrüstung wiederverwenden und deine Listen teilen. Optionale Abos bieten zusätzliche Profilfunktionen und Werkzeuge für Creator.",
     "faq3Q": "Kann ich meine bestehenden Listen importieren?",
-    "faq3A": "Ja. Exportiere deine CSV von lighterpack.com oder einem anderen tabellenbasierten Ausrüstungslistentool und importiere sie in ZenPak. Listen, Gegenstände, Gewichte und Notizen werden sauber übertragen, sodass du wechseln kannst, ohne alles von Hand neu aufzubauen."
+    "faq3A": "Ja. Wenn deine App Listen als CSV exportieren kann, kannst du die Dateien in ZenPak importieren. Bei LighterPack fügst du einfach den Link zu deiner öffentlichen Liste ein."
   },
   "list": {
     "destination": "Ort oder Route",
