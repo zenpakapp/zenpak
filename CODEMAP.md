@@ -124,7 +124,7 @@ Public community projections
 
 Languages are declared once in `shared/locales.js` (code + name written in itself). The client loader, language picker, hreflang links, account language and server messages all read it.
 
-**Adding a language** (`xx`): add it to `shared/locales.js`, then run `node test/unit-locale-registry.js`: it names every file still missing.
+**Adding a language** (`xx`): add it to `shared/locales.js`, then run `node test/unit-locale-registry.js`: it names every file still missing (including the three welcome screenshots, `public/images/screenshot-{gear,list,community}-xx.png`).
 1. `client/locales/xx.json` (same keys as `en.json`, `unit-i18n-hardcoded.js` checks it), `server/locales/xx.json`
 2. a `xx` block in `server/moderation-notice-texts.js`
 3. not checked by a test: packing phrases `client/data/packing-phrases.xx.js` plus its entry in `PACKING_PHRASES` (`list.vue`, falls back to English), content of the 8 templates, legal pages (`templates/privacy.mustache`, `terms.mustache`, English only today), native review

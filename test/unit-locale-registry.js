@@ -64,6 +64,12 @@ for (const { code } of LOCALES) {
     if (!ACCOUNT_TEXTS[code]) missing.push(`server/account-email-texts.js: a "${code}" block (account emails)`);
     else if (flatten(ACCOUNT_TEXTS[code]).sort().join(',') !== accountReference) missing.push(`server/account-email-texts.js: "${code}" does not have the same texts as "${DEFAULT_LOCALE}"`);
 }
+for (const code of SUPPORTED_LOCALES) {
+    ['gear', 'list', 'community'].forEach((tab) => {
+        const file = `public/images/screenshot-${tab}-${code}.png`;
+        if (!fs.existsSync(path.join(ROOT, file))) missing.push(`${file} (welcome page screenshot)`);
+    });
+}
 assert.deepStrictEqual(missing, [], `A language in shared/locales.js is incomplete:\n${missing.join('\n')}`);
 
 // No second copy of the list: the registry is the only place that names the languages.

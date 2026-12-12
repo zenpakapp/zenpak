@@ -34,6 +34,10 @@
 </template>
 
 <script>
+import { DEFAULT_LOCALE, normalizeLocale } from '../../shared/locales';
+
+// One screenshot per language and tab (public/images/screenshot-<tab>-<language>.png);
+// test/unit-locale-registry.js fails when a language has no set of its own.
 export default {
     name: 'WelcomeProof',
     data() {
@@ -42,11 +46,15 @@ export default {
         };
     },
     computed: {
+        shotLanguage() {
+            return normalizeLocale(this.$i18n.locale) || DEFAULT_LOCALE;
+        },
         tabs() {
+            const shot = (id) => `/images/screenshot-${id}-${this.shotLanguage}.png`;
             return [
-                { id: 'gear', label: this.$t('misc.proofTabGearLibrary'), src: '/images/screenshot-gear.png' },
-                { id: 'list', label: this.$t('misc.proofTabPackList'), src: '/images/screenshot-list.png' },
-                { id: 'community', label: this.$t('misc.proofTabCommunity'), src: '/images/screenshot-community.png' },
+                { id: 'gear', label: this.$t('misc.proofTabGearLibrary'), src: shot('gear') },
+                { id: 'list', label: this.$t('misc.proofTabPackList'), src: shot('list') },
+                { id: 'community', label: this.$t('misc.proofTabCommunity'), src: shot('community') },
             ];
         },
         activeTabData() {
