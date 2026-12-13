@@ -15,7 +15,7 @@ export async function getSharedUser(page) {
 }
 
 export async function registerUser(page, username, password, email) {
-    await page.goto(testRoot);
+    await page.goto(new URL('/welcome', testRoot).href);
 
     await page.fill('.lpRegister input[name="username"]', username);
     await page.fill('.lpRegister input[name="email"]', email);

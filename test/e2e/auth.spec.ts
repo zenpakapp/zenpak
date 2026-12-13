@@ -140,7 +140,6 @@ test.describe("User Authentication Tests", () => {
     // Register, sign in and change the password each hash with bcryptjs on the server's one thread.
     // Under the suite's parallel workers that can pass the default 30 s.
     test.setTimeout(60000);
-    await page.goto(testRoot);
 
     // Workers that start in the same millisecond must not share a name, or the register call fails.
     const now = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
