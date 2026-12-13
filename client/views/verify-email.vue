@@ -72,7 +72,7 @@
 <script>
 import modal from '../components/modal.vue';
 import blackoutFooter from '../components/blackout-footer.vue';
-import { fetchJson } from '../utils/utils.js';
+import { fetchJson } from '../utils/utils';
 
 export default {
     name: 'VerifyEmail',

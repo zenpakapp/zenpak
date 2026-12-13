@@ -1,5 +1,5 @@
 // client/composables/useGearMatcher.js
-import { gearCategoryLabel } from '../data/gear-categories.js';
+import { gearCategoryLabel } from '../data/gear-categories';
 
 function normalizeStr(str) {
     return (str || '').toLowerCase().trim().replace(/\s+/g, ' ');

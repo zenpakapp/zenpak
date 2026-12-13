@@ -103,9 +103,9 @@
 <script>
 import { FEEDBACK_MS } from '../services/timings';
 import modal from './modal.vue';
-import { fetchJson } from '../utils/utils.js';
+import { fetchJson } from '../utils/utils';
 import { trackEvent } from '../utils/analytics';
-import { tierLabel as sharedTierLabel } from '../services/tier-labels.js';
+import { tierLabel as sharedTierLabel } from '../services/tier-labels';
 
 const TRAIL_BENEFITS_KEYS = [
     'guide.upgrade.trailBenefit1',

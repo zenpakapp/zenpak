@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import { hasFeature, FEATURES } from '../services/entitlements.js';
+import { hasFeature, FEATURES } from '../services/entitlements';
 
 export default {
     name: 'CreatorLinks',
