@@ -66,13 +66,13 @@ List.prototype.renderChart = function (type, linkParent) {
 
     if (typeof linkParent === 'undefined') linkParent = true;
 
-    for (const i in this.categoryIds) {
-        const category = this.library.getCategoryById(this.categoryIds[i]);
+    Object.values(this.categoryIds).forEach((categoryId) => {
+        const category = this.library.getCategoryById(categoryId);
         if (category) {
             totalBase += category.subtotalBaseWeight;
             total += category[weightField];
         }
-    }
+    });
 
     if (!total) return false;
 
@@ -80,8 +80,8 @@ List.prototype.renderChart = function (type, linkParent) {
         return `${name}: ${weightUtils.MgToWeight(valueMg, unit)} ${unit}`;
     };
 
-    for (const i in this.categoryIds) {
-        const category = this.library.getCategoryById(this.categoryIds[i]);
+    Object.entries(this.categoryIds).forEach(([i, categoryId]) => {
+        const category = this.library.getCategoryById(categoryId);
         if (category) {
             const points = {};
 
@@ -91,7 +91,7 @@ List.prototype.renderChart = function (type, linkParent) {
             category.displayColor = colorUtils.rgbToString(tempColor);
             const tempCategory = {};
 
-            for (const j in category.categoryItems) {
+            Object.keys(category.categoryItems).forEach((j) => {
                 const item = category.getExtendedItemByIndex(j);
                 let value = item.weight * item.qty;
                 if (!value) value = 0;
@@ -104,7 +104,7 @@ List.prototype.renderChart = function (type, linkParent) {
                 };
                 if (linkParent) tempItem.parent = tempCategory;
                 points[j] = tempItem;
-            }
+            });
             const percent = categoryTotal / total;
             const basePercent = totalBase ? category.subtotalBaseWeight / totalBase : 0;
             const tempCategoryData = {
@@ -114,7 +114,7 @@ List.prototype.renderChart = function (type, linkParent) {
             assignIn(tempCategory, tempCategoryData);
             chartData.points[i] = tempCategory;
         }
-    }
+    });
     chartData.total = total;
 
     return chartData;
@@ -131,8 +131,8 @@ List.prototype.calculateTotals = function () {
     let totalQty = 0;
     const out = { categories: [] };
 
-    for (const i in this.categoryIds) {
-        const category = this.library.getCategoryById(this.categoryIds[i]);
+    Object.values(this.categoryIds).forEach((categoryId) => {
+        const category = this.library.getCategoryById(categoryId);
 
         if (category) {
             category.calculateSubtotal();
@@ -150,7 +150,7 @@ List.prototype.calculateTotals = function () {
 
             out.categories.push(category);
         }
-    }
+    });
 
     this.totalWeight = totalWeight;
     this.totalWornWeight = totalWornWeight;

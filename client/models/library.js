@@ -90,14 +90,14 @@ Library.prototype.removeItem = function (id) {
         return false;
     }
 
-    for (const list of this.lists) {
-        for (const categoryId of list.categoryIds) {
+    this.lists.forEach((list) => {
+        list.categoryIds.forEach((categoryId) => {
             const category = this.getCategoryById(categoryId);
             if (category) {
                 category.removeItem(id);
             }
-        }
-    }
+        });
+    });
 
     this.items.splice(this.items.indexOf(item), 1);
     delete this.idMap[id];
@@ -185,12 +185,8 @@ Library.prototype.removeList = function (id, { removeUnusedItems = false } = {})
     }
 
     if (this.defaultListId == id) {
-        let newId = -1;
-        for (const i in this.lists) {
-            newId = this.lists[i].id;
-            break;
-        }
-        this.defaultListId = newId;
+        const [firstKey] = Object.keys(this.lists);
+        this.defaultListId = firstKey === undefined ? -1 : this.lists[firstKey].id;
     }
 };
 
@@ -202,16 +198,14 @@ Library.prototype.copyList = function (id) {
 
     copiedList.destination = oldList.destination;
     copiedList.name = `Copy of ${oldList.name}`;
-    for (const i in oldList.categoryIds) {
-        const oldCategory = this.getCategoryById(oldList.categoryIds[i]);
+    Object.values(oldList.categoryIds).forEach((categoryId) => {
+        const oldCategory = this.getCategoryById(categoryId);
         const copiedCategory = this.newCategory({ list: copiedList });
 
         copiedCategory.name = oldCategory.name;
 
-        for (const j in oldCategory.categoryItems) {
-            copiedCategory.addItem(oldCategory.categoryItems[j]);
-        }
-    }
+        Object.values(oldCategory.categoryItems).forEach((categoryItem) => copiedCategory.addItem(categoryItem));
+    });
 
     return copiedList;
 };
@@ -240,47 +234,28 @@ Library.prototype.getItemsInCurrentList = function () {
     for (let i = 0; i < list.categoryIds.length; i++) {
         const category = this.getCategoryById(list.categoryIds[i]);
         if (category) {
-            for (const j in category.categoryItems) {
-                const categoryItem = category.categoryItems[j];
-                out.push(categoryItem.itemId);
-            }
+            Object.values(category.categoryItems).forEach((categoryItem) => out.push(categoryItem.itemId));
         }
     }
     return out;
 };
 
 Library.prototype.findCategoryWithItemById = function (itemId, listId) {
+    const containsItem = (category) => category && category.getCategoryItemById(itemId);
     if (listId) {
         const list = this.getListById(listId);
-        for (const i in list.categoryIds) {
-            const category = this.getCategoryById(list.categoryIds[i]);
-            if (category) {
-                for (const j in category.categoryItems) {
-                    const categoryItem = category.categoryItems[j];
-                    if (categoryItem.itemId == itemId) return category;
-                }
-            }
+        const categoryIds = Object.values(list.categoryIds);
+        for (let i = 0; i < categoryIds.length; i++) {
+            const category = this.getCategoryById(categoryIds[i]);
+            if (containsItem(category)) return category;
         }
     } else {
-        for (const i in this.categories) {
-            const category = this.categories[i];
-            if (category) {
-                for (const j in category.categoryItems) {
-                    const categoryItem = category.categoryItems[j];
-                    if (categoryItem.itemId == itemId) return category;
-                }
-            }
-        }
+        return Object.values(this.categories).find(containsItem);
     }
 };
 
 Library.prototype.findListWithCategoryById = function (id) {
-    for (const i in this.lists) {
-        const list = this.lists[i];
-        for (const j in list.categoryIds) {
-            if (list.categoryIds[j] == id) return list;
-        }
-    }
+    return Object.values(this.lists).find((list) => Object.values(list.categoryIds).some((categoryId) => categoryId == id));
 };
 
 Library.prototype.nextSequence = function () {
@@ -303,20 +278,9 @@ Library.prototype.save = function () {
     out.creator = this.creator;
     out.insights = this.insights;
 
-    out.items = [];
-    for (const i in this.items) {
-        out.items.push(this.items[i].save());
-    }
-
-    out.categories = [];
-    for (const i in this.categories) {
-        out.categories.push(this.categories[i].save());
-    }
-
-    out.lists = [];
-    for (const i in this.lists) {
-        out.lists.push(this.lists[i].save());
-    }
+    out.items = Object.values(this.items).map((item) => item.save());
+    out.categories = Object.values(this.categories).map((category) => category.save());
+    out.lists = Object.values(this.lists).map((list) => list.save());
 
     return out;
 };
@@ -349,31 +313,31 @@ Library.prototype.load = function (serializedLibrary) {
         assignIn(this.insights, serializedLibrary.insights);
     }
 
-    for (const i in serializedLibrary.items) {
-        const temp = new Item({ id: serializedLibrary.items[i].id });
-        temp.load(serializedLibrary.items[i]);
+    Object.values(serializedLibrary.items ?? []).forEach((item) => {
+        const temp = new Item({ id: item.id });
+        temp.load(item);
         // One-shot migration: item.category is now a gear type from GEAR_CATEGORIES.
         // Normalize free-text values to the enum by fuzzy matching; drop the rest.
         temp.category = resolveGearCategory(temp.category);
         this.items.push(temp);
         this.idMap[temp.id] = temp;
-    }
+    });
 
     this.categories = [];
-    for (const i in serializedLibrary.categories) {
-        const temp = new Category({ id: serializedLibrary.categories[i].id, library: this });
-        temp.load(serializedLibrary.categories[i]);
+    Object.values(serializedLibrary.categories ?? []).forEach((category) => {
+        const temp = new Category({ id: category.id, library: this });
+        temp.load(category);
         this.categories.push(temp);
         this.idMap[temp.id] = temp;
-    }
+    });
 
     this.lists = [];
-    for (const i in serializedLibrary.lists) {
-        const temp = new List({ id: serializedLibrary.lists[i].id, library: this });
-        temp.load(serializedLibrary.lists[i]);
+    Object.values(serializedLibrary.lists ?? []).forEach((list) => {
+        const temp = new List({ id: list.id, library: this });
+        temp.load(list);
         this.lists.push(temp);
         this.idMap[temp.id] = temp;
-    }
+    });
 
     if (serializedLibrary.showSidebar !== undefined) this.showSidebar = serializedLibrary.showSidebar;
     if (serializedLibrary.totalUnit) this.totalUnit = serializedLibrary.totalUnit;
@@ -477,9 +441,8 @@ Library.prototype.fixDuplicateIds = function (serializedLibrary) {
         foundIds[list.id].push({ type: 'list', list });
     });
 
-    for (const id in foundIds) {
-        if (foundIds[id].length > 1) {
-            const duplicateSet = foundIds[id];
+    Object.values(foundIds).forEach((duplicateSet) => {
+        if (duplicateSet.length > 1) {
             duplicateSet.forEach((duplicate, index) => {
                 if (index === 0) {
                     return;
@@ -493,7 +456,7 @@ Library.prototype.fixDuplicateIds = function (serializedLibrary) {
                 }
             });
         }
-    }
+    });
 };
 
 Library.prototype.updateListId = function (serializedLibrary, list, newId) {

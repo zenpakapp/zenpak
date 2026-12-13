@@ -11,14 +11,14 @@ function parseTextList(input) {
     let category = 'General';
     const items = [];
 
-    for (const raw of input.split('\n')) {
+    input.split('\n').forEach((raw) => {
         const line = raw.trim();
-        if (!line) continue;
+        if (!line) return;
 
         // Category header: -PACKING or -SLEEPING etc.
         if (/^-[A-Z]/.test(line)) {
             category = line.slice(1).trim();
-            continue;
+            return;
         }
 
         // Item line: *Name - URL or *Name
@@ -59,7 +59,7 @@ function parseTextList(input) {
                 consumable: false,
             });
         }
-    }
+    });
 
     return items;
 }

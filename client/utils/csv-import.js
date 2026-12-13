@@ -97,14 +97,14 @@ function parseImportCsv(input, name) {
     let listDescription = '';
     const contentLines = [];
 
-    for (const line of lines) {
+    lines.forEach((line) => {
         const descMatch = line.match(/^#\s*List description:\s*(.*)$/i);
         if (descMatch) {
             listDescription = descMatch[1].trim();
         } else if (!line.startsWith('#')) {
             contentLines.push(line);
         }
-    }
+    });
 
     const csv = parseCsvRows(contentLines.join('\n'));
     const firstRow = csv[0] || [];
