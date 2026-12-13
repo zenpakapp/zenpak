@@ -143,22 +143,23 @@ async function syncUserPublicLists(user) {
     const projectedExternalIds = [];
 
     for (const list of lists) {
-        if (!list.externalId) continue;
-        const version = isDiscoverableVisibility(list.visibility)
-            ? await getLatestOwnedVersion(user, list.externalId)
-            : null;
-        if (!version) {
-            await db.publicLists.deleteOne({ externalId: list.externalId, ownerId: new ObjectId(user._id) });
-            continue;
+        if (list.externalId) {
+            const version = isDiscoverableVisibility(list.visibility)
+                ? await getLatestOwnedVersion(user, list.externalId)
+                : null;
+            if (version) {
+                const stats = await getListStats(list.externalId);
+                const projection = buildPublicListProjection(user, list, stats, version);
+                await db.publicLists.updateOne(
+                    { externalId: list.externalId },
+                    { $set: projection },
+                    { upsert: true },
+                );
+                projectedExternalIds.push(list.externalId);
+            } else {
+                await db.publicLists.deleteOne({ externalId: list.externalId, ownerId: new ObjectId(user._id) });
+            }
         }
-        const stats = await getListStats(list.externalId);
-        const projection = buildPublicListProjection(user, list, stats, version);
-        await db.publicLists.updateOne(
-            { externalId: list.externalId },
-            { $set: projection },
-            { upsert: true },
-        );
-        projectedExternalIds.push(list.externalId);
     }
 
     await db.publicLists.deleteMany({

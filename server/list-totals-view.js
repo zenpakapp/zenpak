@@ -9,8 +9,8 @@ const renderListTotals = function (list, totalsTemplate, unitSelectTemplate, uni
     list.calculateTotals();
     const out = { categories: [] };
 
-    for (const i in list.categoryIds) {
-        const category = list.library.getCategoryById(list.categoryIds[i]);
+    for (const categoryId of Object.values(list.categoryIds || {})) {
+        const category = list.library.getCategoryById(categoryId);
 
         if (category) {
             category.subtotalWeightDisplay = weightUtils.MgToWeight(category.subtotalWeight, unit);

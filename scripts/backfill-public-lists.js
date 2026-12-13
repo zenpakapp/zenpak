@@ -70,25 +70,24 @@ async function run() {
         const insights = library.insights || {};
 
         for (const list of lists) {
-            if (!list.externalId) continue;
+            if (list.externalId) {
+                if (isDiscoverableVisibility(list.visibility)) {
+                    await upsertLegacyStats(list.externalId, insights);
+                    await backfillLegacyViewers(list.externalId, insights);
 
-            if (!isDiscoverableVisibility(list.visibility)) {
-                await db.publicLists.deleteOne({ externalId: list.externalId });
-                continue;
+                    const stats = await db.publicListStats.findOne({ externalId: list.externalId }) || {};
+                    const projection = buildPublicListProjection(user, list, stats);
+                    await db.publicLists.updateOne(
+                        { externalId: list.externalId },
+                        { $set: projection },
+                        { upsert: true },
+                    );
+                    activeExternalIds.push(list.externalId);
+                    listsProjected++;
+                } else {
+                    await db.publicLists.deleteOne({ externalId: list.externalId });
+                }
             }
-
-            await upsertLegacyStats(list.externalId, insights);
-            await backfillLegacyViewers(list.externalId, insights);
-
-            const stats = await db.publicListStats.findOne({ externalId: list.externalId }) || {};
-            const projection = buildPublicListProjection(user, list, stats);
-            await db.publicLists.updateOne(
-                { externalId: list.externalId },
-                { $set: projection },
-                { upsert: true },
-            );
-            activeExternalIds.push(list.externalId);
-            listsProjected++;
         }
     }
 
