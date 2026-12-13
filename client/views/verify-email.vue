@@ -1,35 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-#verifyEmail {
-    max-width: 400px;
-    text-align: center;
-
-    h2 {
-        text-align: center;
-    }
-}
-
-.lpVerifyIcon {
-    font-size: 40px; // font-size-exempt: a decorative glyph or hero size
-    line-height: 1;
-    margin-bottom: $space-12;
-}
-
-.lpVerifyMessage {
-    color: $color-text-muted;
-    font-size: $fontSize-base;
-    line-height: 1.6;
-    margin: 0 0 $space-24;
-}
-
-.lpVerifyError {
-    color: $color-danger;
-    font-size: $fontSize-base;
-    margin-top: $space-12;
-}
-</style>
-
 <template>
     <div id="verifyEmailContainer">
         <modal id="verifyEmail" :shown="true" :blackout="true" @hide="$router.push('/welcome')">
@@ -150,3 +118,35 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+#verifyEmail {
+    max-width: 400px;
+    text-align: center;
+
+    h2 {
+        text-align: center;
+    }
+}
+
+.lpVerifyIcon {
+    font-size: 40px; // font-size-exempt: a decorative glyph or hero size
+    line-height: 1;
+    margin-bottom: $space-12;
+}
+
+.lpVerifyMessage {
+    color: $color-text-muted;
+    font-size: $fontSize-base;
+    line-height: 1.6;
+    margin: 0 0 $space-24;
+}
+
+.lpVerifyError {
+    color: $color-danger;
+    font-size: $fontSize-base;
+    margin-top: $space-12;
+}
+</style>

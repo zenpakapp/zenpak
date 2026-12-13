@@ -1,3 +1,13 @@
+<template>
+    <div class="lpSpinner" />
+</template>
+
+<script>
+export default {
+    name: 'Spinner',
+};
+</script>
+
 <style lang="scss">
 @import "../css/_globals";
 
@@ -46,13 +56,3 @@ $spinnerSize: 18px;
     }
 }
 </style>
-
-<template>
-    <div class="lpSpinner" />
-</template>
-
-<script>
-export default {
-    name: 'Spinner',
-};
-</script>

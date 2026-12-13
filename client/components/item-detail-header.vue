@@ -1,3 +1,55 @@
+<template>
+    <div class="itemDetailHeader">
+        <img v-if="thumbnailImage" class="itemDetailThumb" :src="thumbnailImage" :alt="name" @click="onThumbClick">
+        <div v-else class="itemDetailThumbPlaceholder" :aria-label="$t('item.noImage')">
+            <zenpak-gear-icon />
+        </div>
+        <div class="itemDetailHeaderInfo">
+            <div class="itemDetailName" :title="name || null">
+                {{ name || $t('gearroom.unnamedItem') }}
+            </div>
+            <div v-if="brand" class="itemDetailBrand">
+                {{ brand }}
+            </div>
+            <span v-if="category" class="itemDetailCategoryBadge itemDetailCategoryBadgeClickable" role="button" tabindex="0" @click="$emit('click-category')" @keydown.enter="$emit('click-category')" @keydown.space.prevent="$emit('click-category')">{{ category }}</span>
+            <button v-else-if="showAddCategory" class="itemDetailAddCategoryInline" @click="$emit('click-category')">
+                {{ $t('item.addType') }}
+            </button>
+        </div>
+        <button class="itemDetailStar" :class="{ active: starred }" :title="starred ? $t('item.removeFromFavorites') : $t('item.addToFavorites')" @click="$emit('toggle-star')">
+            {{ starred ? '♥' : '♡' }}
+        </button>
+    </div>
+</template>
+
+<script>
+import ZenpakGearIcon from './zenpak-gear-icon.vue';
+
+export default {
+    name: 'ItemDetailHeader',
+    components: { ZenpakGearIcon },
+    props: {
+        name: { type: String, default: '' },
+        brand: { type: String, default: '' },
+        category: { type: String, default: '' },
+        imageKey: { type: String, default: '' },
+        imageUrl: { type: String, default: '' },
+        starred: { type: Boolean, default: false },
+        showAddCategory: { type: Boolean, default: false },
+    },
+    emits: ['toggle-star', 'view-image', 'click-category'],
+    computed: {
+        thumbnailImage() {
+            if (this.imageKey) return `https://i.imgur.com/${this.imageKey}l.jpg`;
+            return this.imageUrl || null;
+        },
+    },
+    methods: {
+        onThumbClick() { this.$emit('view-image'); },
+    },
+};
+</script>
+
 <style lang="scss" scoped>
 @import "../css/_globals";
 
@@ -124,55 +176,3 @@
     }
 }
 </style>
-
-<template>
-    <div class="itemDetailHeader">
-        <img v-if="thumbnailImage" class="itemDetailThumb" :src="thumbnailImage" :alt="name" @click="onThumbClick">
-        <div v-else class="itemDetailThumbPlaceholder" :aria-label="$t('item.noImage')">
-            <zenpak-gear-icon />
-        </div>
-        <div class="itemDetailHeaderInfo">
-            <div class="itemDetailName" :title="name || null">
-                {{ name || $t('gearroom.unnamedItem') }}
-            </div>
-            <div v-if="brand" class="itemDetailBrand">
-                {{ brand }}
-            </div>
-            <span v-if="category" class="itemDetailCategoryBadge itemDetailCategoryBadgeClickable" role="button" tabindex="0" @click="$emit('click-category')" @keydown.enter="$emit('click-category')" @keydown.space.prevent="$emit('click-category')">{{ category }}</span>
-            <button v-else-if="showAddCategory" class="itemDetailAddCategoryInline" @click="$emit('click-category')">
-                {{ $t('item.addType') }}
-            </button>
-        </div>
-        <button class="itemDetailStar" :class="{ active: starred }" :title="starred ? $t('item.removeFromFavorites') : $t('item.addToFavorites')" @click="$emit('toggle-star')">
-            {{ starred ? '♥' : '♡' }}
-        </button>
-    </div>
-</template>
-
-<script>
-import ZenpakGearIcon from './zenpak-gear-icon.vue';
-
-export default {
-    name: 'ItemDetailHeader',
-    components: { ZenpakGearIcon },
-    props: {
-        name: { type: String, default: '' },
-        brand: { type: String, default: '' },
-        category: { type: String, default: '' },
-        imageKey: { type: String, default: '' },
-        imageUrl: { type: String, default: '' },
-        starred: { type: Boolean, default: false },
-        showAddCategory: { type: Boolean, default: false },
-    },
-    emits: ['toggle-star', 'view-image', 'click-category'],
-    computed: {
-        thumbnailImage() {
-            if (this.imageKey) return `https://i.imgur.com/${this.imageKey}l.jpg`;
-            return this.imageUrl || null;
-        },
-    },
-    methods: {
-        onThumbClick() { this.$emit('view-image'); },
-    },
-};
-</script>

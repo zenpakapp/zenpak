@@ -1,129 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.lpGlobalAlerts {
-    background: $color-warning;
-    border: 1px solid $ink-line;
-    border-radius: 0 0 $radius-md $radius-md;
-    border-top: none;
-    color: $ink-900;
-    left: 50%;
-    margin: 0;
-    padding: 0;
-    position: fixed;
-    text-align: center;
-    top: 0;
-    transform: translateX(-50%);
-    width: 50%;
-    z-index: $aboveDialog;
-}
-
-.lpGlobalAlertsInfo {
-    background: $color-accent-solid;
-    border: 1px solid $ink-line;
-    border-radius: $radius-md;
-    bottom: 16px;
-    box-shadow: $shadow-popover;
-    color: $color-on-solid;
-    top: auto;
-    // A confirmation is short: it takes a corner of the screen, not half of it, so it stops
-    // covering the categories under it (the phone layout below still spans the screen).
-    width: min(420px, 50%);
-
-    .lpGlobalAlert {
-        border-bottom-color: rgba($paper, 0.25);
-        padding: $space-12 $space-16;
-    }
-
-    .lpGlobalAlertDismiss {
-        color: $color-on-solid;
-        opacity: 1;
-
-        &:hover,
-        &:focus-visible {
-            background: rgba($paper, 0.25);
-        }
-    }
-}
-
-.lpGlobalAlert {
-    align-items: center;
-    border-bottom: 1px solid $ink-tint;
-    display: flex;
-    gap: $space-10;
-    justify-content: space-between;
-    list-style-type: none;
-    margin: 0;
-    padding: $space-16;
-
-    &:last-child {
-        border-bottom: none;
-    }
-}
-
-.lpGlobalAlertMessage {
-    flex: 1;
-}
-
-.lpGlobalAlertDismiss {
-    background: transparent;
-    border: 0;
-    border-radius: $radius-md;
-    color: $ink-900;
-    cursor: pointer;
-    font-size: $fontSize-md;
-    line-height: 1;
-    opacity: 0.85;
-    padding: 0;
-
-    min-height: 32px;
-    min-width: 32px;
-
-    &:hover,
-    &:focus-visible {
-        background: $ink-tint;
-        opacity: 1;
-    }
-}
-
-.lpGlobalAlertAction {
-    background: transparent;
-    border: 1px solid currentColor;
-    border-radius: $radius-md;
-    color: inherit;
-    cursor: pointer;
-    font-size: $fontSize-ui;
-    margin-left: $space-12;
-    padding: $space-4 $space-10;
-
-    &:hover { opacity: 0.75; }
-}
-
-// On a phone the alert sits at the bottom, where the thumb is and the header stays free. It
-// spans the screen so the message is readable, and the controls are big enough to tap.
-@media (max-width: $bp-tablet) {
-    .lpGlobalAlerts {
-        border: 1px solid $ink-line;
-        border-radius: $radius-md;
-        bottom: calc(8px + env(safe-area-inset-bottom));
-        left: 8px;
-        top: auto;
-        transform: none;
-        width: calc(100% - 16px);
-    }
-
-    .lpGlobalAlertDismiss {
-        font-size: $fontSize-xl;
-        min-height: 44px;
-        min-width: 44px;
-    }
-
-    .lpGlobalAlertAction {
-        min-height: 36px;
-    }
-}
-</style>
-
 <template>
     <ul v-if="alerts && alerts.length" class="lpGlobalAlerts" :class="{ lpGlobalAlertsInfo: onlyInfo }">
         <li v-for="alert in alerts" :key="alert.id || alert.message" class="lpGlobalAlert">
@@ -280,3 +154,129 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.lpGlobalAlerts {
+    background: $color-warning;
+    border: 1px solid $ink-line;
+    border-radius: 0 0 $radius-md $radius-md;
+    border-top: none;
+    color: $ink-900;
+    left: 50%;
+    margin: 0;
+    padding: 0;
+    position: fixed;
+    text-align: center;
+    top: 0;
+    transform: translateX(-50%);
+    width: 50%;
+    z-index: $aboveDialog;
+}
+
+.lpGlobalAlertsInfo {
+    background: $color-accent-solid;
+    border: 1px solid $ink-line;
+    border-radius: $radius-md;
+    bottom: 16px;
+    box-shadow: $shadow-popover;
+    color: $color-on-solid;
+    top: auto;
+    // A confirmation is short: it takes a corner of the screen, not half of it, so it stops
+    // covering the categories under it (the phone layout below still spans the screen).
+    width: min(420px, 50%);
+
+    .lpGlobalAlert {
+        border-bottom-color: rgba($paper, 0.25);
+        padding: $space-12 $space-16;
+    }
+
+    .lpGlobalAlertDismiss {
+        color: $color-on-solid;
+        opacity: 1;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba($paper, 0.25);
+        }
+    }
+}
+
+.lpGlobalAlert {
+    align-items: center;
+    border-bottom: 1px solid $ink-tint;
+    display: flex;
+    gap: $space-10;
+    justify-content: space-between;
+    list-style-type: none;
+    margin: 0;
+    padding: $space-16;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.lpGlobalAlertMessage {
+    flex: 1;
+}
+
+.lpGlobalAlertDismiss {
+    background: transparent;
+    border: 0;
+    border-radius: $radius-md;
+    color: $ink-900;
+    cursor: pointer;
+    font-size: $fontSize-md;
+    line-height: 1;
+    opacity: 0.85;
+    padding: 0;
+
+    min-height: 32px;
+    min-width: 32px;
+
+    &:hover,
+    &:focus-visible {
+        background: $ink-tint;
+        opacity: 1;
+    }
+}
+
+.lpGlobalAlertAction {
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: $radius-md;
+    color: inherit;
+    cursor: pointer;
+    font-size: $fontSize-ui;
+    margin-left: $space-12;
+    padding: $space-4 $space-10;
+
+    &:hover { opacity: 0.75; }
+}
+
+// On a phone the alert sits at the bottom, where the thumb is and the header stays free. It
+// spans the screen so the message is readable, and the controls are big enough to tap.
+@media (max-width: $bp-tablet) {
+    .lpGlobalAlerts {
+        border: 1px solid $ink-line;
+        border-radius: $radius-md;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        left: 8px;
+        top: auto;
+        transform: none;
+        width: calc(100% - 16px);
+    }
+
+    .lpGlobalAlertDismiss {
+        font-size: $fontSize-xl;
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    .lpGlobalAlertAction {
+        min-height: 36px;
+    }
+}
+</style>

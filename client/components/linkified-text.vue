@@ -1,20 +1,3 @@
-<style lang="scss">
-// Line breaks typed in the description are kept; runs of spaces still collapse.
-.lpLinkifiedText {
-    white-space: pre-line;
-}
-
-.lpLinkifiedLink {
-    color: inherit;
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-
-    &:hover {
-        text-decoration-thickness: 2px;
-    }
-}
-</style>
-
 <template>
     <span class="lpLinkifiedText"><template v-for="(segment, index) in segments"><a v-if="segment.type === 'link'" :key="`link-${index}`" class="lpLinkifiedLink" :href="segment.href" target="_blank" :rel="rel">{{ segment.value }}</a><span v-else :key="`text-${index}`">{{ segment.value }}</span></template></span>
 </template>
@@ -42,3 +25,20 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+// Line breaks typed in the description are kept; runs of spaces still collapse.
+.lpLinkifiedText {
+    white-space: pre-line;
+}
+
+.lpLinkifiedLink {
+    color: inherit;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+
+    &:hover {
+        text-decoration-thickness: 2px;
+    }
+}
+</style>

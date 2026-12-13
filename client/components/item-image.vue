@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_item-image";
-</style>
-
 <template>
     <div>
         <modal id="itemImageDialog" :shown="shown" @hide="shown = false">
@@ -178,3 +174,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_item-image";
+</style>

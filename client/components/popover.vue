@@ -1,3 +1,79 @@
+<template>
+    <div v-click-outside="hide" :class="{'lpPopover': true, 'lpPopoverShown': shown, 'lpPopoverRight': placement === 'right'}">
+        <div
+            class="lpTarget"
+            :tabindex="focusable ? 0 : undefined"
+            :role="focusable ? 'button' : undefined"
+            :aria-haspopup="focusable ? 'true' : undefined"
+            :aria-expanded="focusable ? String(shown) : undefined"
+            @keydown="onTargetKey"
+        >
+            <slot name="target" />
+        </div>
+        <div class="lpContent">
+            <slot name="content" />
+        </div>
+    </div>
+</template>
+
+<script>
+import { addWindowListener, removeWindowListener } from '../services/window-events';
+
+export default {
+    name: 'Popover',
+    props: {
+        id: {
+            type: String,
+            required: false,
+        },
+        shown: {
+            type: Boolean,
+            required: true,
+        },
+        placement: {
+            type: String,
+            default: 'center',
+        },
+        // Make the target a keyboard-reachable button that asks to toggle on Enter or Space.
+        focusable: {
+            type: Boolean,
+            default: false,
+        },
+    },
+    emits: ['hide', 'toggle'],
+    mounted() {
+        this.bindEscape();
+    },
+    beforeUnmount() {
+        this.unbindEscape();
+    },
+    methods: {
+        hide() {
+            this.$emit('hide');
+        },
+        // Enter or Space on the trigger itself. A control inside the target keeps its own keys.
+        onTargetKey(evt) {
+            if (!this.focusable || evt.target !== evt.currentTarget) return;
+            if (evt.key === 'Enter' || evt.key === ' ') {
+                evt.preventDefault();
+                this.$emit('toggle');
+            }
+        },
+        bindEscape() {
+            addWindowListener('keyup', this.closeOnEscape);
+        },
+        unbindEscape() {
+            removeWindowListener('keyup', this.closeOnEscape);
+        },
+        closeOnEscape(evt) {
+            if (this.shown && evt.key === 'Escape') {
+                this.hide();
+            }
+        },
+    },
+};
+</script>
+
 <style lang="scss">
 @import "../css/_globals";
 
@@ -143,79 +219,3 @@
 }
 
 </style>
-
-<template>
-    <div v-click-outside="hide" :class="{'lpPopover': true, 'lpPopoverShown': shown, 'lpPopoverRight': placement === 'right'}">
-        <div
-            class="lpTarget"
-            :tabindex="focusable ? 0 : undefined"
-            :role="focusable ? 'button' : undefined"
-            :aria-haspopup="focusable ? 'true' : undefined"
-            :aria-expanded="focusable ? String(shown) : undefined"
-            @keydown="onTargetKey"
-        >
-            <slot name="target" />
-        </div>
-        <div class="lpContent">
-            <slot name="content" />
-        </div>
-    </div>
-</template>
-
-<script>
-import { addWindowListener, removeWindowListener } from '../services/window-events';
-
-export default {
-    name: 'Popover',
-    props: {
-        id: {
-            type: String,
-            required: false,
-        },
-        shown: {
-            type: Boolean,
-            required: true,
-        },
-        placement: {
-            type: String,
-            default: 'center',
-        },
-        // Make the target a keyboard-reachable button that asks to toggle on Enter or Space.
-        focusable: {
-            type: Boolean,
-            default: false,
-        },
-    },
-    emits: ['hide', 'toggle'],
-    mounted() {
-        this.bindEscape();
-    },
-    beforeUnmount() {
-        this.unbindEscape();
-    },
-    methods: {
-        hide() {
-            this.$emit('hide');
-        },
-        // Enter or Space on the trigger itself. A control inside the target keeps its own keys.
-        onTargetKey(evt) {
-            if (!this.focusable || evt.target !== evt.currentTarget) return;
-            if (evt.key === 'Enter' || evt.key === ' ') {
-                evt.preventDefault();
-                this.$emit('toggle');
-            }
-        },
-        bindEscape() {
-            addWindowListener('keyup', this.closeOnEscape);
-        },
-        unbindEscape() {
-            removeWindowListener('keyup', this.closeOnEscape);
-        },
-        closeOnEscape(evt) {
-            if (this.shown && evt.key === 'Escape') {
-                this.hide();
-            }
-        },
-    },
-};
-</script>

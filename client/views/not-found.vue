@@ -1,3 +1,34 @@
+<template>
+    <div class="lpNotFound">
+        <div class="lpNotFoundCode">
+            {{ $t('misc.notFoundCode') }}
+        </div>
+        <h1 class="lpNotFoundTitle">
+            {{ $t('misc.notFoundTitle') }}
+        </h1>
+        <p class="lpNotFoundSub">
+            {{ $t('misc.notFoundSub') }}
+        </p>
+        <div class="lpNotFoundActions">
+            <router-link to="/" class="lpNotFoundBtn lpNotFoundBtn--primary">
+                {{ $t('misc.notFoundBackPack') }}
+            </router-link>
+            <router-link to="/community" class="lpNotFoundBtn lpNotFoundBtn--ghost">
+                {{ $t('misc.notFoundExploreCommunity') }}
+            </router-link>
+        </div>
+    </div>
+</template>
+
+<script>
+export default {
+    name: 'NotFound',
+    mounted() {
+        document.title = this.$t('misc.notFoundPageTitle');
+    },
+};
+</script>
+
 <style lang="scss">
 @import "../css/_globals";
 
@@ -64,34 +95,3 @@
     }
 }
 </style>
-
-<template>
-    <div class="lpNotFound">
-        <div class="lpNotFoundCode">
-            {{ $t('misc.notFoundCode') }}
-        </div>
-        <h1 class="lpNotFoundTitle">
-            {{ $t('misc.notFoundTitle') }}
-        </h1>
-        <p class="lpNotFoundSub">
-            {{ $t('misc.notFoundSub') }}
-        </p>
-        <div class="lpNotFoundActions">
-            <router-link to="/" class="lpNotFoundBtn lpNotFoundBtn--primary">
-                {{ $t('misc.notFoundBackPack') }}
-            </router-link>
-            <router-link to="/community" class="lpNotFoundBtn lpNotFoundBtn--ghost">
-                {{ $t('misc.notFoundExploreCommunity') }}
-            </router-link>
-        </div>
-    </div>
-</template>
-
-<script>
-export default {
-    name: 'NotFound',
-    mounted() {
-        document.title = this.$t('misc.notFoundPageTitle');
-    },
-};
-</script>

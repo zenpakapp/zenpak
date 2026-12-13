@@ -1,40 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.speedbumpBody {
-    max-width: 44ch;
-}
-
-.lpModal .speedbumpCheckbox {
-    align-items: center;
-    color: inherit;
-    cursor: pointer;
-    display: flex;
-    font-size: inherit;
-    font-weight: $fontWeight-normal;
-    gap: $space-8;
-    letter-spacing: normal;
-    margin: 0 0 $space-16;
-    max-width: 44ch;
-    text-transform: none;
-
-    input[type="checkbox"] {
-        cursor: pointer;
-        flex-shrink: 0;
-        height: 15px;
-        width: 15px;
-    }
-}
-
-#speedbump.lpModal {
-    z-index: $aboveDialog;
-}
-
-.lpModalContainer:has(#speedbump) .lpModalOverlay {
-    z-index: $aboveDialog - 1;
-}
-</style>
-
 <template>
     <modal id="speedbump" :shown="shown" @hide="shown = false">
         <h2 v-if="messages.title">
@@ -115,3 +78,40 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.speedbumpBody {
+    max-width: 44ch;
+}
+
+.lpModal .speedbumpCheckbox {
+    align-items: center;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    font-size: inherit;
+    font-weight: $fontWeight-normal;
+    gap: $space-8;
+    letter-spacing: normal;
+    margin: 0 0 $space-16;
+    max-width: 44ch;
+    text-transform: none;
+
+    input[type="checkbox"] {
+        cursor: pointer;
+        flex-shrink: 0;
+        height: 15px;
+        width: 15px;
+    }
+}
+
+#speedbump.lpModal {
+    z-index: $aboveDialog;
+}
+
+.lpModalContainer:has(#speedbump) .lpModalOverlay {
+    z-index: $aboveDialog - 1;
+}
+</style>

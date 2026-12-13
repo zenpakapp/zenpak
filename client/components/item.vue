@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_item";
-</style>
-
 <template>
     <li :id="item.id" :data-item-id="item.id" :class="itemRowClasses" @click="onRowClick" @dblclick="!isPackingMode && openDetail()">
         <span class="lpHandleCell">
@@ -428,4 +424,8 @@ export default {
         },
     },
 };
-</script>,
+</script>
+
+<style lang="scss">
+@import "../css/_item";
+</style>,

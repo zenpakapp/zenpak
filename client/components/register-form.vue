@@ -1,7 +1,3 @@
-<style lang="scss">
-
-</style>
-
 <template>
     <div>
         <template-picker
@@ -198,3 +194,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+
+</style>

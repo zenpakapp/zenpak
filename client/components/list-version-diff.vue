@@ -1,37 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.lpVersionDiff {
-    display: flex;
-    flex-direction: column;
-    gap: $space-16;
-    max-height: 70vh;
-    max-width: 640px;
-    overflow-y: auto;
-}
-
-.lpVersionDiff h3 {
-    margin: 0 0 $space-4;
-}
-
-.lpVersionDiff ul {
-    margin: 0;
-    padding-left: $space-20;
-}
-
-.lpVersionDiffMuted {
-    opacity: 0.7;
-}
-
-.lpVersionDiffAffiliate {
-    border: 1px solid currentColor;
-    border-radius: $radius-sm;
-    font-size: 0.75em;
-    margin-left: $space-6;
-    padding: 0 $space-4;
-}
-</style>
-
 <template>
     <modal id="forkDiffDialog" :shown="shown" @hide="shown = false">
         <h2 id="forkDiffDialogLabel">
@@ -195,3 +161,37 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.lpVersionDiff {
+    display: flex;
+    flex-direction: column;
+    gap: $space-16;
+    max-height: 70vh;
+    max-width: 640px;
+    overflow-y: auto;
+}
+
+.lpVersionDiff h3 {
+    margin: 0 0 $space-4;
+}
+
+.lpVersionDiff ul {
+    margin: 0;
+    padding-left: $space-20;
+}
+
+.lpVersionDiffMuted {
+    opacity: 0.7;
+}
+
+.lpVersionDiffAffiliate {
+    border: 1px solid currentColor;
+    border-radius: $radius-sm;
+    font-size: 0.75em;
+    margin-left: $space-6;
+    padding: 0 $space-4;
+}
+</style>

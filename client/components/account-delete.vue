@@ -1,16 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-#deleteAccount {
-    width: min(400px, calc(100vw - 32px));
-}
-
-// The subscription notice sits in the same warning box, under the bold line.
-#deleteAccount .lpWarningDetail {
-    display: block;
-    margin-top: $space-8;
-}
-</style>
-
 <template>
     <modal id="deleteAccount" :shown="shown" @hide="shown = false">
         <h2>{{ $t('acct.deleteAccountTitle') }}</h2>
@@ -132,3 +119,16 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+#deleteAccount {
+    width: min(400px, calc(100vw - 32px));
+}
+
+// The subscription notice sits in the same warning box, under the bold line.
+#deleteAccount .lpWarningDetail {
+    display: block;
+    margin-top: $space-8;
+}
+</style>

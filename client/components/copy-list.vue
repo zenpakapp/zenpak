@@ -1,14 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.copyListBody {
-    display: flex;
-    flex-direction: column;
-    gap: $space-16;
-}
-
-</style>
-
 <template>
     <modal id="copyListDialog" :shown="shown" @hide="shown = false">
         <h2>{{ $t('misc.copyList') }}</h2>
@@ -76,3 +65,14 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.copyListBody {
+    display: flex;
+    flex-direction: column;
+    gap: $space-16;
+}
+
+</style>

@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_share";
-</style>
-
 <template>
     <span v-if="isSignedIn" class="headerItem hasPopover headerTruncateItem">
         <PopoverHover id="share" trigger="click" focusable @shown="focusShare">
@@ -529,3 +525,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_share";
+</style>

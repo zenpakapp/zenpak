@@ -1,115 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-#listContainer {
-    flex: 0 0 auto;
-    margin-bottom: $space-20;
-
-    #lists {
-        max-height: 150px;
-        overflow-y: auto;
-    }
-}
-
-.lpLibraryList {
-    border-top: 1px solid $color-border;
-    color: $color-text;
-    display: flex;
-    list-style: none;
-    // The row spans the whole column, like the filters of the items list below.
-    margin: 0;
-    overflow-y: auto;
-    padding: $space-8 $space-10;
-    position: relative;
-    transition: background $transitionDurationFast ease, color $transitionDurationFast ease;
-
-    &:first-child {
-        border-top: none;
-        padding-top: $space-10;
-    }
-
-    &:last-child {
-        border-bottom: none;
-    }
-
-    &.lpActive {
-        background: rgba(var(--color-accent-rgb), 0.08);
-        color: $color-accent-text;
-        font-weight: $fontWeight-bold;
-
-        .lpRemove {
-            display: none;
-        }
-    }
-
-    &.gu-mirror {
-        background: $color-bg;
-        border: 1px solid $color-border;
-        color: $color-text;
-    }
-
-    .lpHandle {
-        flex: 0 0 12px;
-        height: 18px;
-        margin-right: $space-6;
-    }
-
-    &:hover .lpHandle {
-        visibility: visible;
-    }
-
-    &:hover {
-        background: rgba(var(--color-accent-rgb), 0.04);
-    }
-
-    // On a touch screen a long press is a drag or a tap, not a text selection (no field in a row).
-    @media (hover: none), (pointer: coarse) {
-        -webkit-touch-callout: none;
-        -webkit-user-select: none;
-        user-select: none;
-    }
-
-    // A long name takes two lines instead of one cut-off line; the full name is the tooltip.
-    .lpListName {
-        -webkit-box-orient: vertical;
-        display: -webkit-box;
-        flex: 1 1 auto;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
-        overflow: hidden;
-        overflow-wrap: anywhere;
-
-        &:hover {
-            cursor: pointer;
-            text-decoration: underline;
-        }
-    }
-
-    .lpRemove {
-        flex: 0 0 8px;
-        margin-bottom: 0;
-    }
-}
-
-.listContainerHeader {
-    align-items: center;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: $space-10;
-}
-
-#addListFlyout {
-    .lpContent a {
-        display: block;
-        margin-bottom: $space-6;
-
-        &:last-child {
-            margin-bottom: 0;
-        }
-    }
-}
-</style>
-
 <template>
     <section id="listContainer">
         <div class="listContainerHeader">
@@ -266,3 +154,115 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+#listContainer {
+    flex: 0 0 auto;
+    margin-bottom: $space-20;
+
+    #lists {
+        max-height: 150px;
+        overflow-y: auto;
+    }
+}
+
+.lpLibraryList {
+    border-top: 1px solid $color-border;
+    color: $color-text;
+    display: flex;
+    list-style: none;
+    // The row spans the whole column, like the filters of the items list below.
+    margin: 0;
+    overflow-y: auto;
+    padding: $space-8 $space-10;
+    position: relative;
+    transition: background $transitionDurationFast ease, color $transitionDurationFast ease;
+
+    &:first-child {
+        border-top: none;
+        padding-top: $space-10;
+    }
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &.lpActive {
+        background: rgba(var(--color-accent-rgb), 0.08);
+        color: $color-accent-text;
+        font-weight: $fontWeight-bold;
+
+        .lpRemove {
+            display: none;
+        }
+    }
+
+    &.gu-mirror {
+        background: $color-bg;
+        border: 1px solid $color-border;
+        color: $color-text;
+    }
+
+    .lpHandle {
+        flex: 0 0 12px;
+        height: 18px;
+        margin-right: $space-6;
+    }
+
+    &:hover .lpHandle {
+        visibility: visible;
+    }
+
+    &:hover {
+        background: rgba(var(--color-accent-rgb), 0.04);
+    }
+
+    // On a touch screen a long press is a drag or a tap, not a text selection (no field in a row).
+    @media (hover: none), (pointer: coarse) {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    // A long name takes two lines instead of one cut-off line; the full name is the tooltip.
+    .lpListName {
+        -webkit-box-orient: vertical;
+        display: -webkit-box;
+        flex: 1 1 auto;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+
+        &:hover {
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    }
+
+    .lpRemove {
+        flex: 0 0 8px;
+        margin-bottom: 0;
+    }
+}
+
+.listContainerHeader {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $space-10;
+}
+
+#addListFlyout {
+    .lpContent a {
+        display: block;
+        margin-bottom: $space-6;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+</style>

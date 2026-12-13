@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_public-profile";
-</style>
-
 <template>
     <HreflangLinks :href="canonicalBase + $route.path" />
     <main class="lpPublicProfile">
@@ -415,3 +411,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_public-profile";
+</style>

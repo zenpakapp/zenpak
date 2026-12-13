@@ -1,3 +1,46 @@
+<template>
+    <section class="creatorLinks">
+        <h3 class="creatorLinksSectionTitle">
+            {{ $t('guide.creatorLinks.title') }}
+        </h3>
+
+        <template v-if="isGuide">
+            <div class="creatorLinksField">
+                <span class="creatorLinksLabel">{{ $t('guide.creatorLinks.disclosure') }}</span>
+                <textarea class="creatorLinksTextarea" :value="creator.disclosure" @input="updateDisclosure($event.target.value)" />
+            </div>
+            <p class="creatorLinksNote">
+                {{ $t('guide.creatorLinks.note') }}
+            </p>
+        </template>
+        <p v-else class="creatorLinksNote">
+            {{ $t('guide.creatorLinks.unavailable') }}
+        </p>
+    </section>
+</template>
+
+<script>
+import { hasFeature, FEATURES } from '../services/entitlements.js';
+
+export default {
+    name: 'CreatorLinks',
+    computed: {
+        creator() {
+            return this.$store.state.library.creator;
+        },
+        isGuide() {
+            const lib = this.$store.state && this.$store.state.library;
+            return lib && lib.entitlements && hasFeature(lib.entitlements, FEATURES.CREATOR_LINKS);
+        },
+    },
+    methods: {
+        updateDisclosure(value) {
+            this.$store.commit('updateCreatorSettings', { disclosure: value });
+        },
+    },
+};
+</script>
+
 <style lang="scss">
 @import "../css/_globals";
 
@@ -54,46 +97,3 @@
     margin: 0;
 }
 </style>
-
-<template>
-    <section class="creatorLinks">
-        <h3 class="creatorLinksSectionTitle">
-            {{ $t('guide.creatorLinks.title') }}
-        </h3>
-
-        <template v-if="isGuide">
-            <div class="creatorLinksField">
-                <span class="creatorLinksLabel">{{ $t('guide.creatorLinks.disclosure') }}</span>
-                <textarea class="creatorLinksTextarea" :value="creator.disclosure" @input="updateDisclosure($event.target.value)" />
-            </div>
-            <p class="creatorLinksNote">
-                {{ $t('guide.creatorLinks.note') }}
-            </p>
-        </template>
-        <p v-else class="creatorLinksNote">
-            {{ $t('guide.creatorLinks.unavailable') }}
-        </p>
-    </section>
-</template>
-
-<script>
-import { hasFeature, FEATURES } from '../services/entitlements.js';
-
-export default {
-    name: 'CreatorLinks',
-    computed: {
-        creator() {
-            return this.$store.state.library.creator;
-        },
-        isGuide() {
-            const lib = this.$store.state && this.$store.state.library;
-            return lib && lib.entitlements && hasFeature(lib.entitlements, FEATURES.CREATOR_LINKS);
-        },
-    },
-    methods: {
-        updateDisclosure(value) {
-            this.$store.commit('updateCreatorSettings', { disclosure: value });
-        },
-    },
-};
-</script>

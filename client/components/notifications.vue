@@ -1,148 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.lpNotifBell {
-    @include hit-area(18px, 18px);
-
-    align-items: center;
-    color: $color-text-muted;
-    cursor: pointer;
-    display: inline-flex;
-    justify-content: center;
-    line-height: 0;
-    padding: 0;
-    position: relative;
-    transition: color $transitionDurationFast ease;
-
-    &:hover {
-        color: $color-text;
-    }
-
-    svg {
-        display: block;
-        position: relative;
-        top: -1px;
-    }
-}
-
-.lpNotifBadge {
-    background: $color-accent-solid;
-    border-radius: $radius-pill;
-    color: $color-on-solid;
-    font-size: $fontSize-2xs;
-    font-weight: $fontWeight-heavy;
-    line-height: 1;
-    min-width: 16px;
-    padding: $space-2 $space-4;
-    position: absolute;
-    right: -10px;
-    text-align: center;
-    top: -8px;
-}
-
-.lpNotifDropdown {
-    background: $color-surface;
-    border: 1px solid $color-border;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-popover;
-    max-height: 360px;
-    overflow-y: auto;
-    position: absolute;
-    right: 0;
-    top: calc(100% + 8px);
-    width: 340px;
-    z-index: $belowDialog;
-}
-
-.lpNotifHeader {
-    align-items: center;
-    border-bottom: 1px solid $color-border;
-    display: flex;
-    gap: $space-12;
-    justify-content: space-between;
-    padding: $space-14 $space-14 $space-10;
-
-    span {
-        color: $color-text;
-        font-size: $fontSize-sm;
-        font-weight: $fontWeight-bold;
-        white-space: nowrap;
-    }
-
-    button {
-        background: none;
-        border: none;
-        color: $color-text-muted;
-        cursor: pointer;
-        font-size: $fontSize-sm;
-        white-space: nowrap;
-
-        &:hover { color: $color-accent-text; }
-    }
-}
-
-.lpNotifHeaderActions {
-    align-items: center;
-    display: flex;
-    gap: $space-12;
-}
-
-.lpNotifItem {
-    border-bottom: 1px solid $color-border;
-    padding: $space-10 $space-14;
-
-    &.unread {
-        background: rgba(var(--color-accent-rgb), 0.06);
-    }
-
-    &.clickable {
-        cursor: pointer;
-
-        &:hover,
-        &:focus-visible {
-            background: rgba(var(--color-accent-rgb), 0.1);
-        }
-    }
-
-    &:last-child { border-bottom: none; }
-}
-
-.lpNotifText {
-    color: $color-text;
-    font-size: $fontSize-sm;
-    line-height: 1.4;
-}
-
-.lpNotifTime {
-    color: $color-text-muted;
-    font-size: $fontSize-xs;
-    line-height: 1.3;
-    margin-top: $space-4;
-}
-
-.lpNotifEmpty {
-    color: $color-text-muted;
-    font-size: $fontSize-sm;
-    padding: $space-20;
-    text-align: center;
-}
-
-.lpNotifPrefs {
-    border-top: 1px solid $color-border;
-    padding: $space-10 $space-14;
-}
-
-.lpNotifPrefRow {
-    align-items: center;
-    color: $color-text-muted;
-    cursor: pointer;
-    display: flex;
-    font-size: $fontSize-sm;
-    justify-content: space-between;
-    padding: $space-4 0;
-}
-</style>
-
 <template>
     <div class="lpNotifBell" style="position: relative;" role="button" tabindex="0" :aria-label="$t('misc.notifications')" :aria-expanded="open ? 'true' : 'false'" @click="toggle" @keydown.enter.self="toggle" @keydown.space.self.prevent="toggle">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -307,3 +162,148 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.lpNotifBell {
+    @include hit-area(18px, 18px);
+
+    align-items: center;
+    color: $color-text-muted;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    line-height: 0;
+    padding: 0;
+    position: relative;
+    transition: color $transitionDurationFast ease;
+
+    &:hover {
+        color: $color-text;
+    }
+
+    svg {
+        display: block;
+        position: relative;
+        top: -1px;
+    }
+}
+
+.lpNotifBadge {
+    background: $color-accent-solid;
+    border-radius: $radius-pill;
+    color: $color-on-solid;
+    font-size: $fontSize-2xs;
+    font-weight: $fontWeight-heavy;
+    line-height: 1;
+    min-width: 16px;
+    padding: $space-2 $space-4;
+    position: absolute;
+    right: -10px;
+    text-align: center;
+    top: -8px;
+}
+
+.lpNotifDropdown {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-popover;
+    max-height: 360px;
+    overflow-y: auto;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 340px;
+    z-index: $belowDialog;
+}
+
+.lpNotifHeader {
+    align-items: center;
+    border-bottom: 1px solid $color-border;
+    display: flex;
+    gap: $space-12;
+    justify-content: space-between;
+    padding: $space-14 $space-14 $space-10;
+
+    span {
+        color: $color-text;
+        font-size: $fontSize-sm;
+        font-weight: $fontWeight-bold;
+        white-space: nowrap;
+    }
+
+    button {
+        background: none;
+        border: none;
+        color: $color-text-muted;
+        cursor: pointer;
+        font-size: $fontSize-sm;
+        white-space: nowrap;
+
+        &:hover { color: $color-accent-text; }
+    }
+}
+
+.lpNotifHeaderActions {
+    align-items: center;
+    display: flex;
+    gap: $space-12;
+}
+
+.lpNotifItem {
+    border-bottom: 1px solid $color-border;
+    padding: $space-10 $space-14;
+
+    &.unread {
+        background: rgba(var(--color-accent-rgb), 0.06);
+    }
+
+    &.clickable {
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(var(--color-accent-rgb), 0.1);
+        }
+    }
+
+    &:last-child { border-bottom: none; }
+}
+
+.lpNotifText {
+    color: $color-text;
+    font-size: $fontSize-sm;
+    line-height: 1.4;
+}
+
+.lpNotifTime {
+    color: $color-text-muted;
+    font-size: $fontSize-xs;
+    line-height: 1.3;
+    margin-top: $space-4;
+}
+
+.lpNotifEmpty {
+    color: $color-text-muted;
+    font-size: $fontSize-sm;
+    padding: $space-20;
+    text-align: center;
+}
+
+.lpNotifPrefs {
+    border-top: 1px solid $color-border;
+    padding: $space-10 $space-14;
+}
+
+.lpNotifPrefRow {
+    align-items: center;
+    color: $color-text-muted;
+    cursor: pointer;
+    display: flex;
+    font-size: $fontSize-sm;
+    justify-content: space-between;
+    padding: $space-4 0;
+}
+</style>
