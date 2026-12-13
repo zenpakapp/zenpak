@@ -32,7 +32,7 @@ function phaseIsOpen(phase, now) {
 // `listIsServable(externalId)` answers whether a list page can be opened by anyone.
 async function resolveOfficialTarget(entry, { now = new Date(), listIsServable = async () => true } = {}) {
     const phases = Array.isArray(entry && entry.phases) ? entry.phases : [];
-    for (const phase of phases) { // eslint-disable-line no-restricted-syntax
+    for (const phase of phases) {
         if (phaseIsOpen(phase, now) && isSitePath(phase.to)) {
             const list = LIST_PATH.exec(phase.to);
             // eslint-disable-next-line no-await-in-loop

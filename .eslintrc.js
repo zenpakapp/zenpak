@@ -53,6 +53,16 @@ module.exports = {
             files: ['server/**/*.js', 'scripts/**/*.js'],
             rules: {
                 'no-console': 'off',
+                // Node supports for...of natively, including sequential async work.
+                'no-restricted-syntax': [
+                    'error',
+                    {
+                        selector: 'ForInStatement',
+                        message: 'Use Object.keys, Object.values, or Object.entries to iterate over own properties.',
+                    },
+                    'LabeledStatement',
+                    'WithStatement',
+                ],
             },
         },
         {

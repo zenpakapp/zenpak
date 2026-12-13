@@ -337,12 +337,10 @@ router.get('/csv/:id', (req, res) => {
         }
         out += 'Item Name,Category,desc,qty,weight,unit,url,price,worn,consumable,brand,image_url\n';
 
-        for (const i in list.categoryIds) {
-            const category = library.getCategoryById(list.categoryIds[i]);
+        for (const categoryId of Object.values(list.categoryIds || {})) {
+            const category = library.getCategoryById(categoryId);
             if (category) {
-                for (const j in category.categoryItems) {
-                    const categoryItem = category.categoryItems[j];
-
+                for (const categoryItem of Object.values(category.categoryItems || {})) {
                     if (categoryItem) {
                         const item = library.getItemById(categoryItem.itemId);
 
@@ -516,8 +514,7 @@ const renderItem = function (item, args) {
 
 const renderCategory = function (category, args) {
     let items = '';
-    for (const i in category.categoryItems) {
-        const categoryItem = category.categoryItems[i];
+    for (const categoryItem of Object.values(category.categoryItems || {})) {
         const item = category.library.getItemById(categoryItem.itemId);
         Object.assign(item, categoryItem);
         const rowClasses = [];
@@ -546,8 +543,8 @@ const renderList = function (list, args) {
     args.showImages = Boolean(list.library.optionalFields.images && shared.images);
     args.showLinks = Boolean(shared.links);
     let out = '';
-    for (const i in list.categoryIds) {
-        const category = list.library.getCategoryById(list.categoryIds[i]);
+    for (const categoryId of Object.values(list.categoryIds || {})) {
+        const category = list.library.getCategoryById(categoryId);
         if (category) out += renderCategory(category, args);
     }
     return out;

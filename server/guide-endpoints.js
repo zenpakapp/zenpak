@@ -110,23 +110,24 @@ router.get('/items', (req, res) => {
         const affiliateRules = (user.library.creator && user.library.creator.affiliateRules) || [];
 
         function resolveAppliedRule(item) {
-            for (const rule of affiliateRules) {
-                if (!rule.match) continue;
+            const appliedRule = affiliateRules.find((rule) => {
+                if (!rule.match) return false;
                 const matchLower = rule.match.toLowerCase();
                 if (rule.type === 'brand' && item.brand && item.brand.toLowerCase() === matchLower) {
-                    return `brand:${rule.match}`;
+                    return true;
                 }
                 if (rule.type === 'shop' && itemMatchesShop(item, rule.match)) {
-                    return `shop:${rule.match}`;
+                    return true;
                 }
                 if (rule.type === 'domain' && item.url) {
                     try {
                         const hostname = new URL(item.url).hostname.replace(/^www\./i, '').toLowerCase();
-                        if (hostname === ruleHostname(rule)) return `domain:${rule.match}`;
+                        return hostname === ruleHostname(rule);
                     } catch (_) { /* ignore */ }
                 }
-            }
-            return null;
+                return false;
+            });
+            return appliedRule ? `${appliedRule.type}:${appliedRule.match}` : null;
         }
 
         const libraryCategories = user.library.categories || [];
@@ -171,18 +172,18 @@ router.put('/items', (req, res) => {
         const libraryCategories = user.library.categories || [];
 
         const itemWrites = [];
-        for (const update of updates) {
+        updates.forEach((update) => {
             const listId = String(update.listId || '');
             const itemId = String(update.itemId || '');
             const list = (user.library.lists || []).find((l) => String(l.id) === listId);
-            if (!list || !isPublicVisibility(list.visibility)) continue;
+            if (!list || !isPublicVisibility(list.visibility)) return;
 
             // verify itemId is actually in this list via categoryIds
             const inList = (list.categoryIds || []).some((catId) => {
                 const cat = libraryCategories.find((c) => c.id == catId);
                 return cat && (cat.categoryItems || []).some((ci) => String(ci.itemId) === itemId);
             });
-            if (!inList) continue;
+            if (!inList) return;
 
             const item = libraryItems.find((i) => String(i.id) === itemId);
             if (item) {
@@ -191,7 +192,7 @@ router.put('/items', (req, res) => {
                 item.promoLabel = String(update.promoLabel || '').slice(0, 100);
                 itemWrites.push(item);
             }
-        }
+        });
 
         try {
             // Each changed item is written on its own, so a library saved in the meantime is not put back.
