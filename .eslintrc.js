@@ -1,3 +1,5 @@
+const documentId = '_id';
+
 module.exports = {
     env: {
         browser: true,
@@ -24,11 +26,35 @@ module.exports = {
         'max-len': 'off', // TODO
         'no-shadow': 'off', // TODO
         'no-param-reassign': 'off', // TODO
-        'no-underscore-dangle': ['error', { allow: ['_id'] }], // MongoDB's document id
+        'no-underscore-dangle': ['error', { allow: [documentId] }],
         'no-plusplus': 'off', // TODO
         'prefer-destructuring': 'off', // TODO
         'vue/component-tags-order': 'off', // Files mix style/template/script orders; style-first is the majority
         'vue/html-indent': ['error', 4], // Stylistic preference
         'vue/max-attributes-per-line': 'off', // Investigate
     },
+    overrides: [
+        {
+            files: ['client/**/*.{js,vue}'],
+            rules: {
+                'no-underscore-dangle': ['error', {
+                    allow: [documentId, '_isNew', '_outsideHandler', '_returnFocus', '__lpClickOutside'],
+                }],
+            },
+        },
+        {
+            files: ['server/**/*.js'],
+            rules: {
+                'no-underscore-dangle': ['error', {
+                    allow: [documentId, '_db', '_client', '_json'],
+                }],
+            },
+        },
+        {
+            files: ['server/**/*.js', 'scripts/**/*.js'],
+            rules: {
+                'no-console': 'off',
+            },
+        },
+    ],
 };
