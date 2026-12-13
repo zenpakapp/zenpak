@@ -74,6 +74,8 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
           brew tap mongodb/brew
+          # The versioned formula also loads the canonical formula during installation.
+          brew trust --formula mongodb/brew/mongodb-community
           brew install mongodb/brew/mongodb-database-tools
           brew install mongodb/brew/mongodb-community@7.0 mailpit
           brew services start mongodb/brew/mongodb-community@7.0
