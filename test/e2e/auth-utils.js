@@ -97,7 +97,10 @@ export async function importCsvFile(page, csvPath) {
 
 export async function loginUser(page, username, password) {
     await page.goto(new URL('/welcome', testRoot).href);
-  
+    await submitLogin(page, username, password);
+}
+
+export async function submitLogin(page, username, password) {
     await page.fill('.signin input[name="username"]', username);
     await page.fill('.signin input[name="password"]', password);
     await page.getByRole('button').filter({hasText: 'Sign in'}).click();

@@ -7,6 +7,7 @@ import {
   registerUser,
   loginUser,
   logoutUser,
+  submitLogin,
 } from "./auth-utils";
 
 async function openAccountSettings(page) {
@@ -71,8 +72,6 @@ test.describe("User Authentication Tests", () => {
   test("should save default currency from account settings", async ({
     page,
   }) => {
-    await page.goto(testRoot);
-
     const now = Date.now();
     const username = `cur${now}`;
     const email = `cur+${now}@lighterpack.com`;
@@ -178,15 +177,13 @@ test.describe("User Authentication Tests", () => {
     await logoutUser(page);
 
     await expect(page.getByText(`Welcome ${username} to ZenPak`)).toBeHidden();
-
-    await loginUser(page, username, newPassword);
+    await expect(page.locator(".signin")).toBeVisible();
+    await submitLogin(page, username, newPassword);
 
     await expect(page.getByText(`Welcome ${username} to ZenPak`)).toBeVisible();
   });
 
   test("should successfully delete a user", async ({ page }) => {
-    await page.goto(testRoot);
-
     const now = Date.now();
     const username = `del${now}`;
     const email = `del+${now}@lighterpack.com`;
