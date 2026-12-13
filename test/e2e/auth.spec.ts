@@ -185,8 +185,6 @@ test.describe("User Authentication Tests", () => {
   });
 
   test("should successfully delete a user", async ({ page }) => {
-    await page.goto(testRoot);
-
     const now = Date.now();
     const username = `del${now}`;
     const email = `del+${now}@lighterpack.com`;
