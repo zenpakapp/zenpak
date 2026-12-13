@@ -1,0 +1,58 @@
+name: Browser coverage
+
+on:
+  schedule:
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browsers:
+    name: Screenshots and cross-browser tests
+    # The critical suite includes screenshots with macOS reference images.
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium and Firefox
+        run: npx playwright install chromium firefox
+      - name: Start MongoDB and Mailpit
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew tap mongodb/brew
+          # The versioned formula also loads the canonical formula during installation.
+          brew trust --formula mongodb/brew/mongodb-community
+          brew install mongodb/brew/mongodb-database-tools
+          brew install mongodb/brew/mongodb-community@7.0 mailpit
+          brew services start mongodb/brew/mongodb-community@7.0
+          brew services start mailpit
+          for attempt in {1..30}; do
+            if mongosh --quiet --host 127.0.0.1 --eval 'db.adminCommand({ ping: 1 })' &&
+              curl -fsS http://127.0.0.1:8025/readyz; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Run critical Playwright suite
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+        run: |
+          printf '%s\n' '{"databaseUrl":"127.0.0.1/zenpak_ci"}' > config/local.json
+          npm run test:e2e:critical
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: critical-playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore

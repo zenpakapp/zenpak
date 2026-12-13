@@ -14,7 +14,7 @@ async function openAccountSettings(page) {
   await page.getByText("Account Settings").click();
 }
 
-test("has title", async ({ page }) => {
+test("has title", { tag: "@visual" }, async ({ page }) => {
   await page.goto(testRoot);
 
   await expect(page).toHaveTitle(/ZenPak/);
@@ -26,6 +26,7 @@ test("welcome page prioritizes account creation while keeping sign in and no-acc
 }) => {
   await page.goto(testRoot);
 
+  await expect(page).toHaveTitle(/ZenPak/);
   await expect(
     page.getByRole("heading", { name: "Pack ready. Leave light." }),
   ).toBeVisible();
@@ -113,21 +114,25 @@ test.describe("User Authentication Tests", () => {
     await expect(page.getByText(`Welcome ${username} to ZenPak`)).toBeVisible();
   });
 
-  test("should successfully log in an existing user", async ({ page }) => {
-    await page.goto(testRoot);
-
-    const { username, password } = await getSharedUser(page);
+  async function logInAsExistingUser(page, request) {
+    const { username, password } = await getSharedUser(request);
 
     await loginUser(page, username, password);
     await expect(page.locator(".accountDropdownName")).toHaveText(username);
     await expect(page.getByText(`Welcome ${username} to ZenPak`)).toBeVisible();
+  }
+
+  test("signs in an existing user through the form", async ({ page, request }) => {
+    await logInAsExistingUser(page, request);
+  });
+
+  test("should successfully log in an existing user", { tag: "@visual" }, async ({ page, request }) => {
+    await logInAsExistingUser(page, request);
     await expect(page).toHaveScreenshot();
   });
 
-  test("should successfully log out", async ({ page }) => {
-    await page.goto(testRoot);
-
-    const { username, password } = await getSharedUser(page);
+  test("should successfully log out", async ({ page, request }) => {
+    const { username, password } = await getSharedUser(request);
 
     await loginUser(page, username, password);
     await logoutUser(page);
@@ -140,7 +145,6 @@ test.describe("User Authentication Tests", () => {
     // Register, sign in and change the password each hash with bcryptjs on the server's one thread.
     // Under the suite's parallel workers that can pass the default 30 s.
     test.setTimeout(60000);
-    await page.goto(testRoot);
 
     // Workers that start in the same millisecond must not share a name, or the register call fails.
     const now = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
