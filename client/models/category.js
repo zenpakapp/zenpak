@@ -86,12 +86,9 @@ Category.prototype.calculateSubtotal = function () {
     this.subtotalConsumablePrice = 0;
     this.subtotalQty = 0;
 
-    for (const i in this.categoryItems) {
-        const categoryItem = this.categoryItems[i];
+    Object.values(this.categoryItems).forEach((categoryItem) => {
         const item = this.library.getItemById(categoryItem.itemId);
-        if (!item) {
-            continue;
-        }
+        if (!item) return;
         const weight = isNaN(item.weight) ? 0 : item.weight;
         const price = isNaN(item.price) ? 0 : item.price;
         const qty = isNaN(categoryItem.qty) ? 0 : categoryItem.qty;
@@ -108,18 +105,14 @@ Category.prototype.calculateSubtotal = function () {
             this.subtotalConsumablePrice += price * qty;
         }
         this.subtotalQty += qty;
-    }
+    });
 
     this.subtotalBaseWeight = this.subtotalWeight - (this.subtotalWornWeight + this.subtotalConsumableWeight);
     this.subtotalPackWeight = this.subtotalWeight - this.subtotalWornWeight;
 };
 
 Category.prototype.getCategoryItemById = function (id) {
-    for (const i in this.categoryItems) {
-        const categoryItem = this.categoryItems[i];
-        if (categoryItem.itemId == id) return categoryItem;
-    }
-    return null;
+    return this.categoryItems.find((categoryItem) => categoryItem && categoryItem.itemId == id) || null;
 };
 
 Category.prototype.getExtendedItemByIndex = function (index) {
