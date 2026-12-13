@@ -297,7 +297,7 @@ export default {
     position: absolute;
     right: 0;
     top: 0;
-    transition: transform 80ms ease-out, height 80ms ease-out, opacity 80ms ease-out;
+    transition: transform $transitionDurationFast ease-out, height $transitionDurationFast ease-out, opacity $transitionDurationFast ease-out;
     z-index: -1;
 }
 
@@ -306,7 +306,7 @@ export default {
 }
 
 .lpFluidHighlightSnap {
-    transition: opacity 80ms ease-out;
+    transition: opacity $transitionDurationFast ease-out;
 }
 
 @media (hover: none), (prefers-reduced-motion: reduce) {
@@ -331,7 +331,7 @@ export default {
     opacity: 0;
     // 12px icon + 2 x 6px = a 24px target (WCAG 2.5.8).
     padding: $space-6;
-    transition: opacity 80ms ease-out, background-color 80ms ease-out;
+    transition: opacity $transitionDurationFast ease-out, background-color $transitionDurationFast ease-out;
 
     &:hover:not(:disabled) {
         background: $color-border;
