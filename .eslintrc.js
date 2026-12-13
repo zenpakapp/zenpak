@@ -55,5 +55,12 @@ module.exports = {
                 'no-console': 'off',
             },
         },
+        {
+            // The gear matcher unit test loads this ES module directly in Node.
+            files: ['client/composables/useGearMatcher.js'],
+            rules: {
+                'import/extensions': ['error', 'ignorePackages'],
+            },
+        },
     ],
 };

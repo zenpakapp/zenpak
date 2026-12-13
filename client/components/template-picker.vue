@@ -102,9 +102,9 @@
 </template>
 
 <script>
-import { templates, templateWeightMg } from '../composables/useTemplatePicker.js';
+import { templates, templateWeightMg } from '../composables/useTemplatePicker';
 import { isReservedDisplayName } from '../utils/reserved-names';
-import weightUtils from '../utils/weight.js';
+import weightUtils from '../utils/weight';
 import { addWindowListener, removeWindowListener } from '../services/window-events';
 
 export default {

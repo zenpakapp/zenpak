@@ -1,5 +1,5 @@
-import weightUtils from '../utils/weight.js';
-import currencyUtils from '../utils/currency.js';
+import weightUtils from '../utils/weight';
+import currencyUtils from '../utils/currency';
 
 const { formatDisplayPrice } = currencyUtils;
 

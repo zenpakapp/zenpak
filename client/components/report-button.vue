@@ -35,7 +35,7 @@
 
 <script>
 import { FEEDBACK_MS } from '../services/timings';
-import { fetchJson } from '../utils/utils.js';
+import { fetchJson } from '../utils/utils';
 
 export default {
     name: 'ReportButton',

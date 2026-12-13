@@ -109,7 +109,7 @@
 </template>
 
 <script>
-import { useUtils } from '../composables/useUtils.js';
+import { useUtils } from '../composables/useUtils';
 import { gearCategoryLabel } from '../data/gear-categories';
 
 const { displayWeight } = useUtils();
