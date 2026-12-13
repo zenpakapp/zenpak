@@ -74,8 +74,9 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
           brew tap mongodb/brew
-          brew install mongodb-community@7.0 mailpit
-          brew services start mongodb-community@7.0
+          brew install mongodb/brew/mongodb-database-tools
+          brew install mongodb/brew/mongodb-community@7.0 mailpit
+          brew services start mongodb/brew/mongodb-community@7.0
           brew services start mailpit
           for attempt in {1..30}; do
             if mongosh --quiet --host 127.0.0.1 --eval 'db.adminCommand({ ping: 1 })' &&
