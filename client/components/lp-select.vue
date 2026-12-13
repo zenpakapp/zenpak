@@ -1,73 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.lpSelectWrap {
-    position: relative;
-    width: 100%;
-}
-
-.lpSelectTrigger {
-    align-items: center;
-    background: $color-bg;
-    border: 1px solid $color-border;
-    border-radius: $radius-md;
-    box-sizing: border-box;
-    color: $color-text;
-    cursor: pointer;
-    display: flex;
-    font-family: $font-family-base;
-    font-size: $fontSize-base;
-    justify-content: space-between;
-    min-height: 40px;
-    padding: 0 $space-12;
-    user-select: none;
-    width: 100%;
-
-    &:focus {
-        border-color: $color-accent;
-        box-shadow: $shadow-focus-ring;
-        outline: none;
-    }
-
-    &.lpSelectOpen {
-        border-color: $color-accent;
-        box-shadow: $shadow-focus-ring;
-    }
-
-    i {
-        flex: 0 0 auto;
-        margin-left: $space-8;
-        opacity: 0.5;
-    }
-}
-
-.lpSelectDropdown {
-    background: $color-surface;
-    border: 1px solid $color-border;
-    border-radius: $radius-lg;
-    box-shadow: $shadow-raised;
-    left: 0;
-    overflow: hidden;
-    position: absolute;
-    right: 0;
-    top: calc(100% + 4px);
-    z-index: $aboveSidebar + 1;
-}
-
-.lpSelectOption {
-    color: $color-text;
-    cursor: pointer;
-    font-size: $fontSize-sm;
-    padding: $space-10 $space-12;
-
-    &:hover,
-    &.lpSelectOptionActive {
-        background: rgba(var(--color-accent-rgb), 0.08);
-        color: $color-accent-text;
-    }
-}
-</style>
-
 <template>
     <div class="lpSelectWrap">
         <select class="lpInvisible" :value="value" :aria-label="ariaLabel || null" tabindex="-1" @change="select($event.target.value)">
@@ -171,3 +101,73 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.lpSelectWrap {
+    position: relative;
+    width: 100%;
+}
+
+.lpSelectTrigger {
+    align-items: center;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    box-sizing: border-box;
+    color: $color-text;
+    cursor: pointer;
+    display: flex;
+    font-family: $font-family-base;
+    font-size: $fontSize-base;
+    justify-content: space-between;
+    min-height: 40px;
+    padding: 0 $space-12;
+    user-select: none;
+    width: 100%;
+
+    &:focus {
+        border-color: $color-accent;
+        box-shadow: $shadow-focus-ring;
+        outline: none;
+    }
+
+    &.lpSelectOpen {
+        border-color: $color-accent;
+        box-shadow: $shadow-focus-ring;
+    }
+
+    i {
+        flex: 0 0 auto;
+        margin-left: $space-8;
+        opacity: 0.5;
+    }
+}
+
+.lpSelectDropdown {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-raised;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: $aboveSidebar + 1;
+}
+
+.lpSelectOption {
+    color: $color-text;
+    cursor: pointer;
+    font-size: $fontSize-sm;
+    padding: $space-10 $space-12;
+
+    &:hover,
+    &.lpSelectOptionActive {
+        background: rgba(var(--color-accent-rgb), 0.08);
+        color: $color-accent-text;
+    }
+}
+</style>

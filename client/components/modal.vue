@@ -1,3 +1,124 @@
+<template>
+    <div class="lpModalContainer">
+        <transition name="lpModal">
+            <div
+                v-if="shown"
+                :id="id"
+                ref="modalEl"
+                class="lpModal"
+                role="dialog"
+                aria-modal="true"
+                :aria-labelledby="id ? `${id}Label` : undefined"
+            >
+                <button
+                    type="button"
+                    class="lpModalClose"
+                    :aria-label="$t('misc.close')"
+                    :title="$t('misc.close')"
+                    @click="hide"
+                >
+                    ×
+                </button>
+                <slot />
+            </div>
+        </transition>
+        <transition name="lpModal">
+            <div v-if="shown" :class="{'lpModalOverlay': true, 'lpBlackout': blackout, 'lpTransparent': transparentOverlay}" @click="hide" />
+        </transition>
+    </div>
+</template>
+
+<script>
+import { addWindowListener, removeWindowListener } from '../services/window-events';
+
+export default {
+    name: 'Modal',
+    props: {
+        id: {
+            type: String,
+            required: false,
+        },
+        shown: {
+            type: Boolean,
+            required: true,
+        },
+        blackout: {
+            type: Boolean,
+            required: false,
+            default: false,
+        },
+        transparentOverlay: {
+            type: Boolean,
+            required: false,
+            default: false,
+        },
+    },
+    watch: {
+        shown(val) {
+            if (val) {
+                this._returnFocus = document.activeElement;
+                this.$nextTick(() => {
+                    const modalEl = this.$refs.modalEl;
+                    // A dialog that already focused one of its own controls (the speedbump's
+                    // "Yes") keeps it, so Enter confirms instead of hitting the close button.
+                    if (!modalEl || modalEl.contains(document.activeElement)) return;
+                    const first = modalEl.querySelector(
+                        'button:not([disabled]),input:not([disabled]),select,textarea,a[href],[tabindex]:not([tabindex="-1"])',
+                    );
+                    if (first) first.focus();
+                });
+                addWindowListener('keydown', this.trapFocus);
+            } else {
+                removeWindowListener('keydown', this.trapFocus);
+                if (this._returnFocus) {
+                    this._returnFocus.focus();
+                    this._returnFocus = null;
+                }
+            }
+        },
+    },
+    mounted() {
+        this.bindEscape();
+    },
+    beforeUnmount() {
+        this.unbindEscape();
+        removeWindowListener('keydown', this.trapFocus);
+    },
+    methods: {
+        hide() {
+            this.$emit('hide');
+        },
+        bindEscape() {
+            addWindowListener('keyup', this.closeOnEscape);
+        },
+        unbindEscape() {
+            removeWindowListener('keyup', this.closeOnEscape);
+        },
+        closeOnEscape(evt) {
+            if (this.shown && evt.key === 'Escape') {
+                this.hide();
+            }
+        },
+        trapFocus(e) {
+            if (!this.shown || e.key !== 'Tab') return;
+            const focusable = this.$refs.modalEl?.querySelectorAll(
+                'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])',
+            );
+            if (!focusable || focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        },
+    },
+};
+</script>
+
 <style lang="scss">
 @import "../css/_globals";
 
@@ -287,124 +408,3 @@
 }
 
 </style>
-
-<template>
-    <div class="lpModalContainer">
-        <transition name="lpModal">
-            <div
-                v-if="shown"
-                :id="id"
-                ref="modalEl"
-                class="lpModal"
-                role="dialog"
-                aria-modal="true"
-                :aria-labelledby="id ? `${id}Label` : undefined"
-            >
-                <button
-                    type="button"
-                    class="lpModalClose"
-                    :aria-label="$t('misc.close')"
-                    :title="$t('misc.close')"
-                    @click="hide"
-                >
-                    ×
-                </button>
-                <slot />
-            </div>
-        </transition>
-        <transition name="lpModal">
-            <div v-if="shown" :class="{'lpModalOverlay': true, 'lpBlackout': blackout, 'lpTransparent': transparentOverlay}" @click="hide" />
-        </transition>
-    </div>
-</template>
-
-<script>
-import { addWindowListener, removeWindowListener } from '../services/window-events';
-
-export default {
-    name: 'Modal',
-    props: {
-        id: {
-            type: String,
-            required: false,
-        },
-        shown: {
-            type: Boolean,
-            required: true,
-        },
-        blackout: {
-            type: Boolean,
-            required: false,
-            default: false,
-        },
-        transparentOverlay: {
-            type: Boolean,
-            required: false,
-            default: false,
-        },
-    },
-    watch: {
-        shown(val) {
-            if (val) {
-                this._returnFocus = document.activeElement;
-                this.$nextTick(() => {
-                    const modalEl = this.$refs.modalEl;
-                    // A dialog that already focused one of its own controls (the speedbump's
-                    // "Yes") keeps it, so Enter confirms instead of hitting the close button.
-                    if (!modalEl || modalEl.contains(document.activeElement)) return;
-                    const first = modalEl.querySelector(
-                        'button:not([disabled]),input:not([disabled]),select,textarea,a[href],[tabindex]:not([tabindex="-1"])',
-                    );
-                    if (first) first.focus();
-                });
-                addWindowListener('keydown', this.trapFocus);
-            } else {
-                removeWindowListener('keydown', this.trapFocus);
-                if (this._returnFocus) {
-                    this._returnFocus.focus();
-                    this._returnFocus = null;
-                }
-            }
-        },
-    },
-    mounted() {
-        this.bindEscape();
-    },
-    beforeUnmount() {
-        this.unbindEscape();
-        removeWindowListener('keydown', this.trapFocus);
-    },
-    methods: {
-        hide() {
-            this.$emit('hide');
-        },
-        bindEscape() {
-            addWindowListener('keyup', this.closeOnEscape);
-        },
-        unbindEscape() {
-            removeWindowListener('keyup', this.closeOnEscape);
-        },
-        closeOnEscape(evt) {
-            if (this.shown && evt.key === 'Escape') {
-                this.hide();
-            }
-        },
-        trapFocus(e) {
-            if (!this.shown || e.key !== 'Tab') return;
-            const focusable = this.$refs.modalEl?.querySelectorAll(
-                'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])',
-            );
-            if (!focusable || focusable.length === 0) return;
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        },
-    },
-};
-</script>

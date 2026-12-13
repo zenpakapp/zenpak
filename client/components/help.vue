@@ -1,11 +1,3 @@
-<style lang="scss">
-
-#help {
-    width: min(800px, calc(100vw - 32px));
-}
-
-</style>
-
 <template>
     <modal id="help" :shown="shown" @hide="shown = false">
         <h2>{{ $t('misc.helpTitle') }}</h2>
@@ -51,3 +43,11 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+
+#help {
+    width: min(800px, calc(100vw - 32px));
+}
+
+</style>

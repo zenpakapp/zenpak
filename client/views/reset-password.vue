@@ -1,9 +1,3 @@
-<style lang="scss">
-#resetPassword {
-    width: min(420px, calc(100vw - 32px));
-}
-</style>
-
 <template>
     <div id="resetPasswordContainer">
         <modal id="resetPassword" :shown="true" :blackout="true" @hide="$router.push('/welcome')">
@@ -85,3 +79,9 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+#resetPassword {
+    width: min(420px, calc(100vw - 32px));
+}
+</style>

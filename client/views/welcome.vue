@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_welcome";
-</style>
-
 <template>
     <HreflangLinks :href="canonicalBase + $route.path" />
     <div id="lpWelcomeContainer">
@@ -224,3 +220,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_welcome";
+</style>

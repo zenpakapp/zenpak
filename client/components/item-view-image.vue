@@ -1,16 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-#itemImageDialog {
-    width: min(640px, calc(100vw - 32px));
-
-    .imageUploadDescription {
-        margin-bottom: $space-20;
-    }
-}
-
-</style>
-
 <template>
     <modal id="lpImageDialog" :shown="shown" @hide="shown = false">
         <img :src="imageUrl" :alt="$t('item.imageDialogTitle')">
@@ -43,3 +30,16 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+#itemImageDialog {
+    width: min(640px, calc(100vw - 32px));
+
+    .imageUploadDescription {
+        margin-bottom: $space-20;
+    }
+}
+
+</style>

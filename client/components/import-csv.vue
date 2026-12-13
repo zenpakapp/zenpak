@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_import-csv";
-</style>
-
 <template>
     <div id="importCSV">
         <modal id="importValidate" :shown="shown" @hide="shown = false">
@@ -408,3 +404,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_import-csv";
+</style>

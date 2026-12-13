@@ -1,3 +1,46 @@
+<template>
+    <div>
+        <div class="lpSidebarOverlay" @click="closeSidebar" />
+        <div id="sidebar">
+            <div id="scrollable">
+                <h1>
+                    {{ $t('dash.zenPakSidebar') }}
+                </h1>
+
+                <libraryLists />
+                <section class="lpGearSection">
+                    <h2 class="lpGearSectionHeader">
+                        {{ $t('dash.items') }}
+                        <button class="lpButton lpSmall lpButtonSecondary lpGearRoomBtn" @click="$emit('open-gear-room')">
+                            {{ $t('dash.itemLibrary') }}
+                        </button>
+                    </h2>
+                    <libraryItems />
+                </section>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+import libraryItems from './library-items.vue';
+import libraryLists from './library-lists.vue';
+
+export default {
+    name: 'Sidebar',
+    components: {
+        libraryItems,
+        libraryLists,
+    },
+    emits: ['open-gear-room'],
+    methods: {
+        closeSidebar() {
+            this.$store.commit('toggleSidebar');
+        },
+    },
+};
+</script>
+
 <style lang="scss">
 @import "../css/_globals";
 
@@ -162,46 +205,3 @@ $sidebarPadding: 20px;
     }
 }
 </style>
-
-<template>
-    <div>
-        <div class="lpSidebarOverlay" @click="closeSidebar" />
-        <div id="sidebar">
-            <div id="scrollable">
-                <h1>
-                    {{ $t('dash.zenPakSidebar') }}
-                </h1>
-
-                <libraryLists />
-                <section class="lpGearSection">
-                    <h2 class="lpGearSectionHeader">
-                        {{ $t('dash.items') }}
-                        <button class="lpButton lpSmall lpButtonSecondary lpGearRoomBtn" @click="$emit('open-gear-room')">
-                            {{ $t('dash.itemLibrary') }}
-                        </button>
-                    </h2>
-                    <libraryItems />
-                </section>
-            </div>
-        </div>
-    </div>
-</template>
-
-<script>
-import libraryItems from './library-items.vue';
-import libraryLists from './library-lists.vue';
-
-export default {
-    name: 'Sidebar',
-    components: {
-        libraryItems,
-        libraryLists,
-    },
-    emits: ['open-gear-room'],
-    methods: {
-        closeSidebar() {
-            this.$store.commit('toggleSidebar');
-        },
-    },
-};
-</script>

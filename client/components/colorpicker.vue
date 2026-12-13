@@ -1,30 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-.lpNativeColorInput {
-    appearance: none;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    height: 28px;
-    padding: 0;
-    width: 28px;
-
-    &::-webkit-color-swatch-wrapper {
-        padding: 0;
-    }
-
-    &::-webkit-color-swatch {
-        border: 0;
-        border-radius: $radius-sm;
-    }
-
-    &::-moz-color-swatch {
-        border: 0;
-        border-radius: $radius-sm;
-    }
-}
-</style>
-
 <template>
     <Popover id="lpPickerContainer" :shown="shown" @hide="shown = false">
         <template #target>
@@ -70,3 +43,30 @@ export default {
 };
 
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+.lpNativeColorInput {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    height: 28px;
+    padding: 0;
+    width: 28px;
+
+    &::-webkit-color-swatch-wrapper {
+        padding: 0;
+    }
+
+    &::-webkit-color-swatch {
+        border: 0;
+        border-radius: $radius-sm;
+    }
+
+    &::-moz-color-swatch {
+        border: 0;
+        border-radius: $radius-sm;
+    }
+}
+</style>

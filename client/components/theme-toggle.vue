@@ -1,41 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.lpThemeItem {
-    align-items: center;
-    color: $color-text-muted;
-    cursor: pointer;
-    display: inline-flex;
-    font-size: $fontSize-md;
-    gap: $space-6;
-    justify-content: center;
-    line-height: 0;
-    padding: 0;
-    transition: color $transitionDurationFast ease;
-
-    &:hover {
-        color: $color-text;
-    }
-}
-
-// Words next to the icon, for the pages where it stands beside text links (public pages).
-.lpThemeLabel {
-    font-size: $fontSize-ui;
-    line-height: 1;
-    white-space: nowrap;
-
-    @media (max-width: $bp-tablet-s) {
-        display: none;
-    }
-}
-
-.lpThemeGlyph {
-    display: block;
-    position: relative;
-    top: -1px;
-}
-</style>
-
 <template>
     <a class="lpThemeItem" role="button" tabindex="0" :title="label" :aria-label="label" @click="cycleTheme" @keydown.enter="cycleTheme" @keydown.space.prevent="cycleTheme">
         <svg class="lpThemeGlyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -77,3 +39,41 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.lpThemeItem {
+    align-items: center;
+    color: $color-text-muted;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: $fontSize-md;
+    gap: $space-6;
+    justify-content: center;
+    line-height: 0;
+    padding: 0;
+    transition: color $transitionDurationFast ease;
+
+    &:hover {
+        color: $color-text;
+    }
+}
+
+// Words next to the icon, for the pages where it stands beside text links (public pages).
+.lpThemeLabel {
+    font-size: $fontSize-ui;
+    line-height: 1;
+    white-space: nowrap;
+
+    @media (max-width: $bp-tablet-s) {
+        display: none;
+    }
+}
+
+.lpThemeGlyph {
+    display: block;
+    position: relative;
+    top: -1px;
+}
+</style>

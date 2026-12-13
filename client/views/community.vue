@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_community";
-</style>
-
 <template>
     <main class="lpCommunity">
         <nav class="lpCommunityNav">
@@ -583,3 +579,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_community";
+</style>

@@ -1,85 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-#csvUrl {
-    display: block;
-    margin-top: $space-16;
-}
-
-#lpOptionalFields {
-    margin: 0;
-    padding: 0;
-}
-
-.lpOptionalField {
-    list-style-type: none;
-    margin: 0 0 $space-2;
-    padding: 0;
-
-    label {
-        align-items: center;
-        border-radius: $radius-lg;
-        cursor: pointer;
-        display: flex;
-        gap: $space-12;
-        padding: $space-10 $space-10;
-        transition: background-color $transitionDurationFast ease, color $transitionDurationFast ease;
-    }
-
-    &:hover label {
-        background: rgba(var(--color-accent-rgb), 0.07);
-        color: var(--color-accent);
-    }
-
-    input {
-        flex: 0 0 auto;
-    }
-}
-
-#lpPriceSettings {
-    align-items: center;
-    display: flex;
-    gap: $space-10;
-    justify-content: space-between;
-
-    label {
-        align-items: center;
-        color: $color-text-muted;
-        display: flex;
-        font-size: $fontSize-sm;
-        font-weight: $fontWeight-bold;
-        gap: $space-10;
-        letter-spacing: $letterSpacing-loose;
-        text-transform: uppercase;
-    }
-
-    input {
-        border: 1px solid rgba(var(--color-accent-rgb), 0.16);
-        border-radius: $radius-md;
-        display: inline-block;
-        font-size: $fontSize-md;
-        font-weight: $fontWeight-medium;
-        margin-left: 0;
-        padding: $space-8 $space-10;
-        width: 64px;
-
-        &:focus {
-            border-color: $color-accent;
-            box-shadow: $shadow-focus-ring;
-            outline: none;
-        }
-    }
-}
-
-#share .lpContent {
-    width: 330px;
-}
-
-#settings .lpContent {
-    width: 280px;
-}
-</style>
-
 <template>
     <span v-if="isSignedIn" id="settings" class="headerItem hasPopover headerTruncateItem">
         <PopoverHover focusable>
@@ -161,3 +79,85 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+#csvUrl {
+    display: block;
+    margin-top: $space-16;
+}
+
+#lpOptionalFields {
+    margin: 0;
+    padding: 0;
+}
+
+.lpOptionalField {
+    list-style-type: none;
+    margin: 0 0 $space-2;
+    padding: 0;
+
+    label {
+        align-items: center;
+        border-radius: $radius-lg;
+        cursor: pointer;
+        display: flex;
+        gap: $space-12;
+        padding: $space-10 $space-10;
+        transition: background-color $transitionDurationFast ease, color $transitionDurationFast ease;
+    }
+
+    &:hover label {
+        background: rgba(var(--color-accent-rgb), 0.07);
+        color: var(--color-accent);
+    }
+
+    input {
+        flex: 0 0 auto;
+    }
+}
+
+#lpPriceSettings {
+    align-items: center;
+    display: flex;
+    gap: $space-10;
+    justify-content: space-between;
+
+    label {
+        align-items: center;
+        color: $color-text-muted;
+        display: flex;
+        font-size: $fontSize-sm;
+        font-weight: $fontWeight-bold;
+        gap: $space-10;
+        letter-spacing: $letterSpacing-loose;
+        text-transform: uppercase;
+    }
+
+    input {
+        border: 1px solid rgba(var(--color-accent-rgb), 0.16);
+        border-radius: $radius-md;
+        display: inline-block;
+        font-size: $fontSize-md;
+        font-weight: $fontWeight-medium;
+        margin-left: 0;
+        padding: $space-8 $space-10;
+        width: 64px;
+
+        &:focus {
+            border-color: $color-accent;
+            box-shadow: $shadow-focus-ring;
+            outline: none;
+        }
+    }
+}
+
+#share .lpContent {
+    width: 330px;
+}
+
+#settings .lpContent {
+    width: 280px;
+}
+</style>

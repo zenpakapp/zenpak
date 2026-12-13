@@ -1,19 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-#confirmDialog {
-    width: min(420px, calc(100vw - 32px));
-
-    p {
-        color: $color-text-muted;
-        font-size: $fontSize-sm;
-        line-height: 1.5;
-        margin: 0 0 $space-20;
-        text-wrap: pretty;
-    }
-}
-</style>
-
 <template>
     <modal id="confirmDialog" :shown="shown" @hide="$emit('cancel')">
         <h2>{{ title }}</h2>
@@ -53,3 +37,19 @@ export default {
     emits: ['confirm', 'cancel'],
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+#confirmDialog {
+    width: min(420px, calc(100vw - 32px));
+
+    p {
+        color: $color-text-muted;
+        font-size: $fontSize-sm;
+        line-height: 1.5;
+        margin: 0 0 $space-20;
+        text-wrap: pretty;
+    }
+}
+</style>

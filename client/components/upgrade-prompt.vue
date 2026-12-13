@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_upgrade-prompt";
-</style>
-
 <template>
     <div>
         <div v-if="mode === 'inline'" class="lpUpgradeLock" role="button" tabindex="0" @click="showModal = true" @keydown.enter="showModal = true" @keydown.space.prevent="showModal = true">
@@ -266,3 +262,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_upgrade-prompt";
+</style>

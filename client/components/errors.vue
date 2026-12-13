@@ -1,7 +1,3 @@
-<style lang="scss">
-
-</style>
-
 <template>
     <ul v-if="sanitizedErrors && sanitizedErrors.length" class="lpError">
         <li v-for="error in sanitizedErrors">
@@ -61,3 +57,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+
+</style>

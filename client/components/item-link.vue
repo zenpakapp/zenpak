@@ -1,13 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-#itemLinkForm {
-    display: flex;
-    flex-direction: column;
-    gap: $space-16;
-}
-</style>
-
 <template>
     <modal id="itemLinkDialog" :shown="shown" @hide="shown = false">
         <h2>{{ $t('item.linkDialogTitle') }}</h2>
@@ -60,3 +50,13 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+#itemLinkForm {
+    display: flex;
+    flex-direction: column;
+    gap: $space-16;
+}
+</style>

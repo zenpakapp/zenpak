@@ -1,94 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.lpMyCard {
-    margin: 0 auto;
-    max-width: 420px;
-    padding: $space-20 $space-16 60px; // space-exempt: a layout size, not a step of the scale
-    text-align: center;
-
-    .lpMyCardNav {
-        margin-bottom: $space-16;
-        text-align: left;
-
-        a {
-            color: $color-text-muted;
-            display: inline-block;
-            font-size: $fontSize-base;
-            line-height: 44px;
-            text-decoration: none;
-
-            &:hover { color: $color-text; }
-        }
-    }
-
-    // White and black whatever the theme: a QR code reads best this way, also in full sun.
-    .lpMyCardPanel {
-        background: $paper;
-        border: 1px solid $color-border;
-        border-radius: $radius-md;
-        color: $ink-950;
-        padding: $space-24 $space-16;
-    }
-
-    .lpMyCardQr {
-        display: block;
-        height: auto;
-        margin: 0 auto $space-16;
-        max-width: 320px;
-        width: 100%;
-    }
-
-    .lpMyCardName {
-        font-size: $fontSize-4xl;
-        font-weight: $fontWeight-bold;
-        line-height: 1.2;
-        margin: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .lpMyCardHandle {
-        color: $ink-500;
-        font-size: $fontSize-md;
-        margin: $space-4 0 0;
-        overflow-wrap: anywhere;
-    }
-
-    .lpMyCardAddress {
-        color: $ink-950;
-        font-size: $fontSize-md;
-        margin: $space-12 0 0;
-        overflow-wrap: anywhere;
-        user-select: all;
-    }
-
-    .lpMyCardActions {
-        display: flex;
-        flex-direction: column;
-        gap: $space-10;
-        margin-top: $space-20;
-
-        .lpButton {
-            min-height: 44px;
-            width: 100%;
-        }
-    }
-
-    .lpMyCardPrivate {
-        p {
-            color: $color-text-muted;
-            font-size: $fontSize-md;
-            line-height: 1.5;
-            margin: 0 0 $space-16;
-        }
-
-        .lpButton {
-            min-height: 44px;
-        }
-    }
-}
-</style>
-
 <template>
     <div v-if="library" class="lpMyCard">
         <nav class="lpMyCardNav">
@@ -223,3 +132,94 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.lpMyCard {
+    margin: 0 auto;
+    max-width: 420px;
+    padding: $space-20 $space-16 60px; // space-exempt: a layout size, not a step of the scale
+    text-align: center;
+
+    .lpMyCardNav {
+        margin-bottom: $space-16;
+        text-align: left;
+
+        a {
+            color: $color-text-muted;
+            display: inline-block;
+            font-size: $fontSize-base;
+            line-height: 44px;
+            text-decoration: none;
+
+            &:hover { color: $color-text; }
+        }
+    }
+
+    // White and black whatever the theme: a QR code reads best this way, also in full sun.
+    .lpMyCardPanel {
+        background: $paper;
+        border: 1px solid $color-border;
+        border-radius: $radius-md;
+        color: $ink-950;
+        padding: $space-24 $space-16;
+    }
+
+    .lpMyCardQr {
+        display: block;
+        height: auto;
+        margin: 0 auto $space-16;
+        max-width: 320px;
+        width: 100%;
+    }
+
+    .lpMyCardName {
+        font-size: $fontSize-4xl;
+        font-weight: $fontWeight-bold;
+        line-height: 1.2;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .lpMyCardHandle {
+        color: $ink-500;
+        font-size: $fontSize-md;
+        margin: $space-4 0 0;
+        overflow-wrap: anywhere;
+    }
+
+    .lpMyCardAddress {
+        color: $ink-950;
+        font-size: $fontSize-md;
+        margin: $space-12 0 0;
+        overflow-wrap: anywhere;
+        user-select: all;
+    }
+
+    .lpMyCardActions {
+        display: flex;
+        flex-direction: column;
+        gap: $space-10;
+        margin-top: $space-20;
+
+        .lpButton {
+            min-height: 44px;
+            width: 100%;
+        }
+    }
+
+    .lpMyCardPrivate {
+        p {
+            color: $color-text-muted;
+            font-size: $fontSize-md;
+            line-height: 1.5;
+            margin: 0 0 $space-16;
+        }
+
+        .lpButton {
+            min-height: 44px;
+        }
+    }
+}
+</style>

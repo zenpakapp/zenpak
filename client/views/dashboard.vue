@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_dashboard";
-</style>
-
 <template>
     <div v-if="isInitializing" class="lpEditorLoading" role="status" aria-live="polite">
         <span class="lpEditorLoadingText">{{ $t('dash.loadingEditor') }}</span>
@@ -621,3 +617,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_dashboard";
+</style>

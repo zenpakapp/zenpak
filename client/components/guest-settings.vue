@@ -1,3 +1,68 @@
+<template>
+    <span v-click-outside="close" class="guestSettings">
+        <button class="guestSettingsBtn" :title="$t('acct.defaultUnits')" @click="toggle">{{ library.itemUnit }} ▾</button>
+        <div v-if="open" class="guestSettingsPopover">
+            <div class="guestSettingsRow">
+                <span class="guestSettingsLabel">{{ $t('acct.itemWeight') }}</span>
+                <select class="guestSettingsSelect" :value="library.itemUnit" @change="setItemUnit($event.target.value)">
+                    <option v-for="u in units" :key="u" :value="u">{{ u }}</option>
+                </select>
+            </div>
+            <div class="guestSettingsRow">
+                <span class="guestSettingsLabel">{{ $t('acct.listTotals') }}</span>
+                <select class="guestSettingsSelect" :value="library.totalUnit" @change="setTotalUnit($event.target.value)">
+                    <option v-for="u in units" :key="u" :value="u">{{ u }}</option>
+                </select>
+            </div>
+            <hr class="guestSettingsDivider">
+            <div v-for="list in library.lists" :key="list.id" class="guestSettingsListItem" :class="{ lpActive: library.defaultListId === list.id }" role="button" tabindex="0" @click="switchList(list)" @keydown.enter="switchList(list)" @keydown.space.prevent="switchList(list)">
+                {{ list.name || $t('library.newListDefault') }}
+            </div>
+        </div>
+    </span>
+</template>
+
+<script>
+export default {
+    name: 'GuestSettings',
+    data() {
+        return {
+            open: false,
+            units: ['oz', 'lb', 'g', 'kg'],
+        };
+    },
+    computed: {
+        library() {
+            return this.$store.state.library;
+        },
+    },
+    methods: {
+        toggle() {
+            this.open = !this.open;
+        },
+        close() {
+            this.open = false;
+        },
+        setItemUnit(value) {
+            this.$store.commit('setDefaultUnits', {
+                itemUnit: value,
+                totalUnit: this.library.totalUnit,
+            });
+        },
+        setTotalUnit(value) {
+            this.$store.commit('setDefaultUnits', {
+                itemUnit: this.library.itemUnit,
+                totalUnit: value,
+            });
+        },
+        switchList(list) {
+            this.$store.commit('setDefaultList', list);
+            this.open = false;
+        },
+    },
+};
+</script>
+
 <style lang="scss">
 @import "../css/_globals";
 
@@ -83,68 +148,3 @@
     }
 }
 </style>
-
-<template>
-    <span v-click-outside="close" class="guestSettings">
-        <button class="guestSettingsBtn" :title="$t('acct.defaultUnits')" @click="toggle">{{ library.itemUnit }} ▾</button>
-        <div v-if="open" class="guestSettingsPopover">
-            <div class="guestSettingsRow">
-                <span class="guestSettingsLabel">{{ $t('acct.itemWeight') }}</span>
-                <select class="guestSettingsSelect" :value="library.itemUnit" @change="setItemUnit($event.target.value)">
-                    <option v-for="u in units" :key="u" :value="u">{{ u }}</option>
-                </select>
-            </div>
-            <div class="guestSettingsRow">
-                <span class="guestSettingsLabel">{{ $t('acct.listTotals') }}</span>
-                <select class="guestSettingsSelect" :value="library.totalUnit" @change="setTotalUnit($event.target.value)">
-                    <option v-for="u in units" :key="u" :value="u">{{ u }}</option>
-                </select>
-            </div>
-            <hr class="guestSettingsDivider">
-            <div v-for="list in library.lists" :key="list.id" class="guestSettingsListItem" :class="{ lpActive: library.defaultListId === list.id }" role="button" tabindex="0" @click="switchList(list)" @keydown.enter="switchList(list)" @keydown.space.prevent="switchList(list)">
-                {{ list.name || $t('library.newListDefault') }}
-            </div>
-        </div>
-    </span>
-</template>
-
-<script>
-export default {
-    name: 'GuestSettings',
-    data() {
-        return {
-            open: false,
-            units: ['oz', 'lb', 'g', 'kg'],
-        };
-    },
-    computed: {
-        library() {
-            return this.$store.state.library;
-        },
-    },
-    methods: {
-        toggle() {
-            this.open = !this.open;
-        },
-        close() {
-            this.open = false;
-        },
-        setItemUnit(value) {
-            this.$store.commit('setDefaultUnits', {
-                itemUnit: value,
-                totalUnit: this.library.totalUnit,
-            });
-        },
-        setTotalUnit(value) {
-            this.$store.commit('setDefaultUnits', {
-                itemUnit: this.library.itemUnit,
-                totalUnit: value,
-            });
-        },
-        switchList(list) {
-            this.$store.commit('setDefaultList', list);
-            this.open = false;
-        },
-    },
-};
-</script>

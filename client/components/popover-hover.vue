@@ -1,8 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-</style>
-
 <template>
     <Popover
         :shown="shown"
@@ -117,3 +112,8 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+</style>

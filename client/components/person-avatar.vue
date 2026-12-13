@@ -1,31 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-// A small round avatar beside a person's name: the photo, or their initial on a colour taken from
-// their username when there is no photo or it does not load.
-.lpPersonAvatar {
-    align-items: center;
-    border-radius: $radius-round;
-    color: $color-on-solid;
-    display: inline-flex;
-    flex: 0 0 auto;
-    font-size: $fontSize-2xs;
-    font-weight: $fontWeight-bold;
-    height: 20px;
-    justify-content: center;
-    overflow: hidden;
-    vertical-align: middle;
-    width: 20px;
-
-    img {
-        background: $paper;
-        height: 100%;
-        object-fit: cover;
-        width: 100%;
-    }
-}
-</style>
-
 <template>
     <span class="lpPersonAvatar" :style="{ background: showPhoto ? '#fff' : background }" aria-hidden="true">
         <img v-if="showPhoto" :src="avatarUrl" alt="" loading="lazy" @error="failed = true">
@@ -64,3 +36,31 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+// A small round avatar beside a person's name: the photo, or their initial on a colour taken from
+// their username when there is no photo or it does not load.
+.lpPersonAvatar {
+    align-items: center;
+    border-radius: $radius-round;
+    color: $color-on-solid;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: $fontSize-2xs;
+    font-weight: $fontWeight-bold;
+    height: 20px;
+    justify-content: center;
+    overflow: hidden;
+    vertical-align: middle;
+    width: 20px;
+
+    img {
+        background: $paper;
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+    }
+}
+</style>

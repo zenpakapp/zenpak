@@ -1,3 +1,121 @@
+<template>
+    <span class="headerItem hasPopover headerTruncateItem">
+        <PopoverHover id="headerPopover" placement="right" focusable>
+            <template #target>
+                <span class="accountDropdownTarget" :title="username" :aria-label="accessibleName">
+                    <span class="accountDropdownAvatar" :style="{ background: avatarUrl ? '#fff' : avatarBackground }">
+                        <img v-if="avatarUrl" :src="avatarUrl" alt="" @error="avatarFailed = true">
+                        <template v-else>
+                            {{ avatarLetter }}
+                        </template>
+                    </span>
+                    <strong class="accountDropdownName">{{ navLabel }}</strong>
+                    <i class="lpGlyph lpExpand accountDropdownCaret"><icon name="chevron-down" :size="12" /></i>
+                </span>
+            </template>
+            <template #content>
+                <div class="accountDropdownMenu">
+                    <div class="accountDropdownUser">
+                        <span class="accountDropdownUsername">{{ navLabel }}</span>
+                        <span v-if="displayName" class="accountDropdownUsernameHandle">@{{ username }}</span>
+                    </div>
+                    <a class="accountDropdownItem" role="button" tabindex="0" @click="showAccount" @keydown.enter="showAccount" @keydown.space.prevent="showAccount">{{ $t('dash.accountSettings') }}</a>
+                    <router-link class="accountDropdownItem" :to="`/u/${username}`">{{ $t('dash.profileAndLists') }}</router-link>
+                    <router-link class="accountDropdownItem" to="/card">{{ $t('card.menu') }}</router-link>
+                    <a class="accountDropdownItem" role="button" tabindex="0" @click="showHelp" @keydown.enter="showHelp" @keydown.space.prevent="showHelp">{{ $t('dash.help') }}</a>
+                    <a class="accountDropdownItem accountDropdownTheme" role="button" tabindex="0" @click="cycleTheme" @keydown.enter="cycleTheme" @keydown.space.prevent="cycleTheme">{{ $t(`theme.short.${mode}`) }}</a>
+                    <hr class="accountDropdownDivider">
+                    <a class="accountDropdownItem accountDropdownDanger" role="button" tabindex="0" @click="signout" @keydown.enter="signout" @keydown.space.prevent="signout">{{ $t('dash.signOut') }}</a>
+                </div>
+            </template>
+        </PopoverHover>
+    </span>
+</template>
+
+<script>
+import PopoverHover from './popover-hover.vue';
+import Icon from './icon.vue';
+import { openDialog } from '../services/dialogs';
+import { redirect } from '../services/navigation';
+import { useTheme } from '../composables/useTheme';
+import { avatarColor, avatarInitial } from '../utils/avatar';
+
+export default {
+    name: 'AccountDropdown',
+    components: {
+        Icon,
+        PopoverHover,
+    },
+    setup() {
+        const { mode, cycleTheme } = useTheme();
+        return { mode, cycleTheme };
+    },
+    data() {
+        return {
+            // The photo failed to load: show the initial instead.
+            avatarFailed: false,
+        };
+    },
+    computed: {
+        avatarUrl() {
+            const profile = this.library && this.library.publicProfile;
+            return (!this.avatarFailed && profile && profile.avatarUrl) || '';
+        },
+        avatarLetter() {
+            return avatarInitial(this.displayName, this.username);
+        },
+        avatarBackground() {
+            return avatarColor(this.username);
+        },
+        // The name can be hidden (header too narrow, phone), so the button carries it too.
+        accessibleName() {
+            return this.displayName ? `${this.displayName} (@${this.username})` : this.username;
+        },
+        library() {
+            return this.$store.state.library;
+        },
+        username() {
+            return this.$store.state.loggedIn;
+        },
+        isTrail() {
+            const lib = this.$store.state.library;
+            const plan = lib && lib.entitlements && lib.entitlements.plan;
+            return plan === 'supporter' || plan === 'creator';
+        },
+        displayName() {
+            const lib = this.$store.state.library;
+            const profile = lib && lib.publicProfile;
+            return (this.isTrail && profile && profile.displayName) ? profile.displayName : '';
+        },
+        navLabel() {
+            return this.displayName || this.username;
+        },
+        themeLabel() {
+            return { auto: '⚙ Auto', light: '☀ Light', dark: '☾ Dark' }[this.mode];
+        },
+    },
+    watch: {
+        // A new upload gets its chance to load.
+        'library.publicProfile.avatarUrl': function resetAvatarFailure() {
+            this.avatarFailed = false;
+        },
+    },
+    methods: {
+        showAccount() {
+            openDialog('account');
+        },
+        showHelp() {
+            openDialog('help');
+        },
+        signout() {
+            document.documentElement.classList.add('lpSigningOut');
+            this.$store.commit('signout');
+            redirect('/welcome');
+        },
+    },
+};
+</script>
+
 <style lang="scss">
 @import "../css/_globals";
 
@@ -154,121 +272,3 @@ html.lpSigningOut body::before {
     z-index: $aboveAll;
 }
 </style>
-
-<template>
-    <span class="headerItem hasPopover headerTruncateItem">
-        <PopoverHover id="headerPopover" placement="right" focusable>
-            <template #target>
-                <span class="accountDropdownTarget" :title="username" :aria-label="accessibleName">
-                    <span class="accountDropdownAvatar" :style="{ background: avatarUrl ? '#fff' : avatarBackground }">
-                        <img v-if="avatarUrl" :src="avatarUrl" alt="" @error="avatarFailed = true">
-                        <template v-else>
-                            {{ avatarLetter }}
-                        </template>
-                    </span>
-                    <strong class="accountDropdownName">{{ navLabel }}</strong>
-                    <i class="lpGlyph lpExpand accountDropdownCaret"><icon name="chevron-down" :size="12" /></i>
-                </span>
-            </template>
-            <template #content>
-                <div class="accountDropdownMenu">
-                    <div class="accountDropdownUser">
-                        <span class="accountDropdownUsername">{{ navLabel }}</span>
-                        <span v-if="displayName" class="accountDropdownUsernameHandle">@{{ username }}</span>
-                    </div>
-                    <a class="accountDropdownItem" role="button" tabindex="0" @click="showAccount" @keydown.enter="showAccount" @keydown.space.prevent="showAccount">{{ $t('dash.accountSettings') }}</a>
-                    <router-link class="accountDropdownItem" :to="`/u/${username}`">{{ $t('dash.profileAndLists') }}</router-link>
-                    <router-link class="accountDropdownItem" to="/card">{{ $t('card.menu') }}</router-link>
-                    <a class="accountDropdownItem" role="button" tabindex="0" @click="showHelp" @keydown.enter="showHelp" @keydown.space.prevent="showHelp">{{ $t('dash.help') }}</a>
-                    <a class="accountDropdownItem accountDropdownTheme" role="button" tabindex="0" @click="cycleTheme" @keydown.enter="cycleTheme" @keydown.space.prevent="cycleTheme">{{ $t(`theme.short.${mode}`) }}</a>
-                    <hr class="accountDropdownDivider">
-                    <a class="accountDropdownItem accountDropdownDanger" role="button" tabindex="0" @click="signout" @keydown.enter="signout" @keydown.space.prevent="signout">{{ $t('dash.signOut') }}</a>
-                </div>
-            </template>
-        </PopoverHover>
-    </span>
-</template>
-
-<script>
-import PopoverHover from './popover-hover.vue';
-import Icon from './icon.vue';
-import { openDialog } from '../services/dialogs';
-import { redirect } from '../services/navigation';
-import { useTheme } from '../composables/useTheme';
-import { avatarColor, avatarInitial } from '../utils/avatar';
-
-export default {
-    name: 'AccountDropdown',
-    components: {
-        Icon,
-        PopoverHover,
-    },
-    setup() {
-        const { mode, cycleTheme } = useTheme();
-        return { mode, cycleTheme };
-    },
-    data() {
-        return {
-            // The photo failed to load: show the initial instead.
-            avatarFailed: false,
-        };
-    },
-    computed: {
-        avatarUrl() {
-            const profile = this.library && this.library.publicProfile;
-            return (!this.avatarFailed && profile && profile.avatarUrl) || '';
-        },
-        avatarLetter() {
-            return avatarInitial(this.displayName, this.username);
-        },
-        avatarBackground() {
-            return avatarColor(this.username);
-        },
-        // The name can be hidden (header too narrow, phone), so the button carries it too.
-        accessibleName() {
-            return this.displayName ? `${this.displayName} (@${this.username})` : this.username;
-        },
-        library() {
-            return this.$store.state.library;
-        },
-        username() {
-            return this.$store.state.loggedIn;
-        },
-        isTrail() {
-            const lib = this.$store.state.library;
-            const plan = lib && lib.entitlements && lib.entitlements.plan;
-            return plan === 'supporter' || plan === 'creator';
-        },
-        displayName() {
-            const lib = this.$store.state.library;
-            const profile = lib && lib.publicProfile;
-            return (this.isTrail && profile && profile.displayName) ? profile.displayName : '';
-        },
-        navLabel() {
-            return this.displayName || this.username;
-        },
-        themeLabel() {
-            return { auto: '⚙ Auto', light: '☀ Light', dark: '☾ Dark' }[this.mode];
-        },
-    },
-    watch: {
-        // A new upload gets its chance to load.
-        'library.publicProfile.avatarUrl': function resetAvatarFailure() {
-            this.avatarFailed = false;
-        },
-    },
-    methods: {
-        showAccount() {
-            openDialog('account');
-        },
-        showHelp() {
-            openDialog('help');
-        },
-        signout() {
-            document.documentElement.classList.add('lpSigningOut');
-            this.$store.commit('signout');
-            redirect('/welcome');
-        },
-    },
-};
-</script>

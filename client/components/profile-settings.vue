@@ -1,174 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.profileSettings {
-    border-top: 1px solid $color-border;
-    padding-top: $space-28;
-}
-
-.profileSettingsSectionTitle {
-    font-size: $fontSize-lg;
-    font-weight: $fontWeight-bold;
-    margin: 0 0 $space-16;
-}
-
-.profileSettingsGrid {
-    display: grid;
-    gap: $space-12;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-bottom: $space-28;
-}
-
-.profileSettingsField {
-    display: flex;
-    flex-direction: column;
-    gap: $space-4;
-    margin-bottom: $space-12;
-}
-
-.profileSettingsLabel {
-    color: $color-text-muted;
-    font-size: $fontSize-xs;
-    font-weight: $fontWeight-bold;
-    letter-spacing: $letterSpacing-caps;
-    text-transform: uppercase;
-}
-
-.profileSettingsInput,
-.profileSettingsTextarea {
-    appearance: none;
-    background: $color-bg;
-    border: 1px solid $color-border;
-    border-radius: $radius-md;
-    box-sizing: border-box;
-    color: $color-text;
-    font-family: $font-family-base;
-    font-size: $fontSize-base;
-    min-height: 40px;
-    padding: 0 $space-12;
-    width: 100%;
-
-    &:focus {
-        border-color: $color-accent;
-        box-shadow: $shadow-focus-ring;
-        outline: none;
-    }
-}
-
-/* The modal styles every input and paragraph with more weight than a single class. */
-.profileSettings .profileSettingsInput.profileSettingsInputInvalid {
-    border-color: $color-danger;
-}
-
-.profileSettingsTextarea {
-    min-height: 80px;
-    padding: $space-10 $space-12;
-    resize: vertical;
-}
-
-.profileSettingsHint {
-    color: $color-text-muted;
-    font-size: $fontSize-xs;
-    margin: $space-4 0 0;
-}
-
-.profileSettingsAvatar {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-14;
-}
-
-.profileSettingsAvatarPreview {
-    align-items: center;
-    background: $color-control-muted;
-    border: 1px solid $color-border;
-    border-radius: $radius-round;
-    color: $color-text-muted;
-    display: flex;
-    flex-shrink: 0;
-    font-size: $fontSize-xl;
-    font-weight: $fontWeight-bold;
-    height: 56px;
-    justify-content: center;
-    overflow: hidden;
-    width: 56px;
-
-    img {
-        height: 100%;
-        object-fit: cover;
-        width: 100%;
-    }
-
-    span {
-        align-items: center;
-        display: flex;
-        height: 100%;
-        justify-content: center;
-        width: 100%;
-    }
-}
-
-.profileSettingsAvatarPreviewImage {
-    background: $paper;
-
-    img {
-        background: $paper;
-    }
-}
-
-.profileSettingsAvatarActions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-8;
-}
-
-.profileSettingsAvatarBtn {
-    cursor: pointer;
-}
-
-.profileSettings .profileSettingsAvatarError {
-    color: $color-danger;
-    font-size: $fontSize-xs;
-    margin: $space-4 0 0;
-    width: 100%;
-}
-
-.profileSettingsActions {
-    margin-bottom: $space-20;
-}
-
-.profileSettings .profileSettingsActionError {
-    color: $color-danger;
-    font-size: $fontSize-sm;
-    margin: $space-8 0 0;
-}
-
-.profileSettingsCheckbox {
-    align-items: center;
-    color: $color-text;
-    cursor: pointer;
-    display: flex;
-    font-size: $fontSize-sm;
-    gap: $space-8;
-    margin-bottom: $space-28;
-
-    input[type="checkbox"] {
-        cursor: pointer;
-        flex-shrink: 0;
-        height: 15px;
-        width: 15px;
-    }
-}
-
-@media (max-width: $bp-tablet-s) {
-    .profileSettingsGrid {
-        grid-template-columns: 1fr;
-    }
-}
-
-</style>
-
 <template>
     <section class="profileSettings">
         <h3 class="profileSettingsSectionTitle">
@@ -461,3 +290,174 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.profileSettings {
+    border-top: 1px solid $color-border;
+    padding-top: $space-28;
+}
+
+.profileSettingsSectionTitle {
+    font-size: $fontSize-lg;
+    font-weight: $fontWeight-bold;
+    margin: 0 0 $space-16;
+}
+
+.profileSettingsGrid {
+    display: grid;
+    gap: $space-12;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: $space-28;
+}
+
+.profileSettingsField {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    margin-bottom: $space-12;
+}
+
+.profileSettingsLabel {
+    color: $color-text-muted;
+    font-size: $fontSize-xs;
+    font-weight: $fontWeight-bold;
+    letter-spacing: $letterSpacing-caps;
+    text-transform: uppercase;
+}
+
+.profileSettingsInput,
+.profileSettingsTextarea {
+    appearance: none;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    box-sizing: border-box;
+    color: $color-text;
+    font-family: $font-family-base;
+    font-size: $fontSize-base;
+    min-height: 40px;
+    padding: 0 $space-12;
+    width: 100%;
+
+    &:focus {
+        border-color: $color-accent;
+        box-shadow: $shadow-focus-ring;
+        outline: none;
+    }
+}
+
+/* The modal styles every input and paragraph with more weight than a single class. */
+.profileSettings .profileSettingsInput.profileSettingsInputInvalid {
+    border-color: $color-danger;
+}
+
+.profileSettingsTextarea {
+    min-height: 80px;
+    padding: $space-10 $space-12;
+    resize: vertical;
+}
+
+.profileSettingsHint {
+    color: $color-text-muted;
+    font-size: $fontSize-xs;
+    margin: $space-4 0 0;
+}
+
+.profileSettingsAvatar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-14;
+}
+
+.profileSettingsAvatarPreview {
+    align-items: center;
+    background: $color-control-muted;
+    border: 1px solid $color-border;
+    border-radius: $radius-round;
+    color: $color-text-muted;
+    display: flex;
+    flex-shrink: 0;
+    font-size: $fontSize-xl;
+    font-weight: $fontWeight-bold;
+    height: 56px;
+    justify-content: center;
+    overflow: hidden;
+    width: 56px;
+
+    img {
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    span {
+        align-items: center;
+        display: flex;
+        height: 100%;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+.profileSettingsAvatarPreviewImage {
+    background: $paper;
+
+    img {
+        background: $paper;
+    }
+}
+
+.profileSettingsAvatarActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-8;
+}
+
+.profileSettingsAvatarBtn {
+    cursor: pointer;
+}
+
+.profileSettings .profileSettingsAvatarError {
+    color: $color-danger;
+    font-size: $fontSize-xs;
+    margin: $space-4 0 0;
+    width: 100%;
+}
+
+.profileSettingsActions {
+    margin-bottom: $space-20;
+}
+
+.profileSettings .profileSettingsActionError {
+    color: $color-danger;
+    font-size: $fontSize-sm;
+    margin: $space-8 0 0;
+}
+
+.profileSettingsCheckbox {
+    align-items: center;
+    color: $color-text;
+    cursor: pointer;
+    display: flex;
+    font-size: $fontSize-sm;
+    gap: $space-8;
+    margin-bottom: $space-28;
+
+    input[type="checkbox"] {
+        cursor: pointer;
+        flex-shrink: 0;
+        height: 15px;
+        width: 15px;
+    }
+}
+
+@media (max-width: $bp-tablet-s) {
+    .profileSettingsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>

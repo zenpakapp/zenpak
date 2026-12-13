@@ -1,7 +1,3 @@
-<style lang="scss">
-@import "../css/_account";
-</style>
-
 <template>
     <modal id="accountSettings" :shown="shown" @hide="shown = false">
         <h2 class="accountSettingsTitle">
@@ -440,3 +436,7 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_account";
+</style>

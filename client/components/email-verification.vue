@@ -1,46 +1,3 @@
-<style lang="scss">
-@import "../css/_globals";
-
-.accountEmailStatus {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: $space-10 $space-16;
-    min-height: 38px;
-}
-
-.accountEmailState {
-    font-size: $fontSize-base;
-    font-weight: $fontWeight-bold;
-
-    &.accountEmailStateVerified {
-        color: $color-accent-text;
-    }
-}
-
-.accountEmailResend {
-    background: transparent;
-    border: 1px solid $color-accent;
-    border-radius: $radius-md;
-    color: $color-accent-text;
-    cursor: pointer;
-    font-size: $fontSize-sm;
-    min-height: 32px;
-    padding: $space-4 $space-12;
-
-    &:disabled {
-        cursor: default;
-        opacity: 0.6;
-    }
-}
-
-.accountEmailMessage {
-    color: $color-text-muted;
-    font-size: $fontSize-sm;
-    width: 100%;
-}
-</style>
-
 <template>
     <div v-if="emailVerified !== null" class="accountField accountEmailField">
         <span class="accountFieldLabel">{{ $t('acct.emailLabel') }}</span>
@@ -97,3 +54,46 @@ export default {
     },
 };
 </script>
+
+<style lang="scss">
+@import "../css/_globals";
+
+.accountEmailStatus {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-10 $space-16;
+    min-height: 38px;
+}
+
+.accountEmailState {
+    font-size: $fontSize-base;
+    font-weight: $fontWeight-bold;
+
+    &.accountEmailStateVerified {
+        color: $color-accent-text;
+    }
+}
+
+.accountEmailResend {
+    background: transparent;
+    border: 1px solid $color-accent;
+    border-radius: $radius-md;
+    color: $color-accent-text;
+    cursor: pointer;
+    font-size: $fontSize-sm;
+    min-height: 32px;
+    padding: $space-4 $space-12;
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.6;
+    }
+}
+
+.accountEmailMessage {
+    color: $color-text-muted;
+    font-size: $fontSize-sm;
+    width: 100%;
+}
+</style>
