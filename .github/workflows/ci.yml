@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Unit tests and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      critical: ${{ steps.scope.outputs.critical }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Detect changes affecting critical flows
+        id: scope
+        run: |
+          # The first parent is the base of the PR merge commit.
+          git diff --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed-files"
+          if grep -Eq '^(app\.js$|client/|server/|shared/|config/|templates/|public/|test/(e2e|fixtures)/|package(-lock)?\.json$|\.nvmrc$|webpack.*\.js$|playwright\.config\.ts$|\.github/workflows/ci\.yml$)' "$RUNNER_TEMP/changed-files"; then
+            echo "critical=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "critical=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: install
+        run: npm ci
+      - name: Run unit tests
+        run: node --test test/unit-*.js
+      - name: Build production bundle
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+
+  critical:
+    name: Critical browser tests
+    needs: checks
+    if: ${{ !cancelled() && needs.checks.outputs.critical == 'true' }}
+    # The critical suite includes screenshots with macOS reference images.
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium and Firefox
+        run: npx playwright install chromium firefox
+      - name: Start MongoDB and Mailpit
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew tap mongodb/brew
+          brew install mongodb-community@7.0 mailpit
+          brew services start mongodb-community@7.0
+          brew services start mailpit
+          for attempt in {1..30}; do
+            if mongosh --quiet --host 127.0.0.1 --eval 'db.adminCommand({ ping: 1 })' &&
+              curl -fsS http://127.0.0.1:8025/readyz; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Run critical Playwright suite
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+        run: |
+          printf '%s\n' '{"databaseUrl":"127.0.0.1/zenpak_ci"}' > config/local.json
+          npm run test:e2e:critical
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: critical-playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
