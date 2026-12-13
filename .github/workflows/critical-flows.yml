@@ -1,0 +1,92 @@
+name: Critical flows
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/critical-flows.yml'
+      - 'app.js'
+      - 'config/**'
+      - 'package*.json'
+      - '.nvmrc'
+      - 'webpack*.js'
+      - 'playwright.config.ts'
+      - 'test/e2e/**'
+      - 'test/fixtures/**'
+      - 'shared/**'
+      - 'server/auth*.js'
+      - 'server/account-endpoints.js'
+      - 'server/password-attempts.js'
+      - 'server/library*.js'
+      - 'server/*list*.js'
+      - 'server/save-library-feed.js'
+      - 'server/public-*.js'
+      - 'server/db.js'
+      - 'server/mongo-url.js'
+      - 'server/endpoints.js'
+      - 'server/security.js'
+      - 'server/request-origin.js'
+      - 'client/lighterpack.js'
+      - 'client/routes.js'
+      - 'client/models/**'
+      - 'client/store/**'
+      - 'client/services/save-data.js'
+      - 'client/services/navigation.js'
+      - 'client/services/library-creation.js'
+      - 'client/views/dashboard.vue'
+      - 'client/views/public-list.vue'
+      - 'client/views/welcome.vue'
+      - 'client/components/account*.vue'
+      - 'client/components/signin-form.vue'
+      - 'client/components/register-form.vue'
+      - 'client/components/list*.vue'
+      - 'client/components/library-*.vue'
+      - 'client/components/category.vue'
+      - 'client/components/item*.vue'
+
+permissions:
+  contents: read
+
+jobs:
+  critical:
+    name: Critical browser flows (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      mailpit:
+        image: axllent/mailpit:v1.34.1
+        ports:
+          - 1025:1025
+          - 8025:8025
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run functional Playwright tests
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+        run: |
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8025/readyz
+          printf '%s\n' '{"databaseUrl":"127.0.0.1/zenpak_ci"}' > config/local.json
+          npm run test:e2e:critical -- --project=chromium --grep-invert @visual
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: critical-playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore

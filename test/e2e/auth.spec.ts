@@ -14,7 +14,7 @@ async function openAccountSettings(page) {
   await page.getByText("Account Settings").click();
 }
 
-test("has title", async ({ page }) => {
+test("has title", { tag: "@visual" }, async ({ page }) => {
   await page.goto(testRoot);
 
   await expect(page).toHaveTitle(/ZenPak/);
@@ -26,6 +26,7 @@ test("welcome page prioritizes account creation while keeping sign in and no-acc
 }) => {
   await page.goto(testRoot);
 
+  await expect(page).toHaveTitle(/ZenPak/);
   await expect(
     page.getByRole("heading", { name: "Pack ready. Leave light." }),
   ).toBeVisible();
@@ -113,12 +114,20 @@ test.describe("User Authentication Tests", () => {
     await expect(page.getByText(`Welcome ${username} to ZenPak`)).toBeVisible();
   });
 
-  test("should successfully log in an existing user", async ({ page, request }) => {
+  async function logInAsExistingUser(page, request) {
     const { username, password } = await getSharedUser(request);
 
     await loginUser(page, username, password);
     await expect(page.locator(".accountDropdownName")).toHaveText(username);
     await expect(page.getByText(`Welcome ${username} to ZenPak`)).toBeVisible();
+  }
+
+  test("signs in an existing user through the form", async ({ page, request }) => {
+    await logInAsExistingUser(page, request);
+  });
+
+  test("should successfully log in an existing user", { tag: "@visual" }, async ({ page, request }) => {
+    await logInAsExistingUser(page, request);
     await expect(page).toHaveScreenshot();
   });
 
