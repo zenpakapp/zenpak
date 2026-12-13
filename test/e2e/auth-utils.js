@@ -2,14 +2,22 @@ import { testRoot } from './utils';
 import config from 'config';
 import { MongoClient } from 'mongodb';
 
-export async function getSharedUser(page) {
+export async function getSharedUser(request) {
     const password = 'testtest';
     const username = 'testuser';
     const email = 'testuser@lighterpack.com';
 
-    const response = await page.request.post(`${testRoot}register`, {
+    // Registration sets a session cookie. Keep it out of the browser being tested.
+    const response = await request.post(`${testRoot}register`, {
         data: { username, email, password },
     });
+    if (!response.ok()) {
+        const { errors } = await response.json();
+        const alreadyExists = response.status() === 400 && errors?.some(
+            ({ field, message }) => field === 'username' && message === 'That username already exists, please pick a different username.',
+        );
+        if (!alreadyExists) throw new Error(`Could not register the shared test user (HTTP ${response.status()})`);
+    }
 
     return { username, password, email };
 }
@@ -88,7 +96,7 @@ export async function importCsvFile(page, csvPath) {
 }
 
 export async function loginUser(page, username, password) {
-    await page.goto(testRoot);
+    await page.goto(new URL('/welcome', testRoot).href);
   
     await page.fill('.signin input[name="username"]', username);
     await page.fill('.signin input[name="password"]', password);

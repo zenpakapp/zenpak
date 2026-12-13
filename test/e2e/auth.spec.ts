@@ -113,10 +113,8 @@ test.describe("User Authentication Tests", () => {
     await expect(page.getByText(`Welcome ${username} to ZenPak`)).toBeVisible();
   });
 
-  test("should successfully log in an existing user", async ({ page }) => {
-    await page.goto(testRoot);
-
-    const { username, password } = await getSharedUser(page);
+  test("should successfully log in an existing user", async ({ page, request }) => {
+    const { username, password } = await getSharedUser(request);
 
     await loginUser(page, username, password);
     await expect(page.locator(".accountDropdownName")).toHaveText(username);
@@ -124,10 +122,8 @@ test.describe("User Authentication Tests", () => {
     await expect(page).toHaveScreenshot();
   });
 
-  test("should successfully log out", async ({ page }) => {
-    await page.goto(testRoot);
-
-    const { username, password } = await getSharedUser(page);
+  test("should successfully log out", async ({ page, request }) => {
+    const { username, password } = await getSharedUser(request);
 
     await loginUser(page, username, password);
     await logoutUser(page);
