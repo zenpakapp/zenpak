@@ -795,7 +795,7 @@
     "helpStep2": "Add your gear once to the item library so you can reuse it across multiple lists.",
     "helpStep3": "Use packing mode before you leave, or share the list when it is ready.",
     "helpQtyWornTitle": "Base weight",
-    "helpQtyWornText": "Quantity 0 keeps an option visible without adding it to the total weight. Worn and consumable items stay visible, but are counted separately from base weight.",
+    "helpQtyWornText": "Quantity 0 keeps an option visible without adding it to the total weight. Worn and consumable items stay visible, but are counted separately from base weight. A worn item counts one unit as worn; the others are spares in the pack. For a pair you wear (poles, gloves), set quantity 1 and the weight of the pair.",
     "helpLinkedItemsTitle": "Library and copies",
     "helpLinkedItemsText": "Library items stay reusable across your lists. A list copied from the community becomes your own version: you can edit it, change units, and hide source list info if needed.",
     "helpEmailCta": "Need help? Email us.",

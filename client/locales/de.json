@@ -795,7 +795,7 @@
     "helpStep2": "Lege deine Ausrüstung einmal in der Bibliothek an, damit du sie in mehreren Listen wiederverwenden kannst.",
     "helpStep3": "Nutze den Packmodus vor dem Start oder teile die Liste, wenn sie bereit ist.",
     "helpQtyWornTitle": "Basisgewicht",
-    "helpQtyWornText": "Menge 0 hält eine Option sichtbar, ohne sie zum Gesamtgewicht hinzuzufügen. Getragene und verbrauchbare Gegenstände bleiben sichtbar, werden aber getrennt vom Basisgewicht gezählt.",
+    "helpQtyWornText": "Menge 0 hält eine Option sichtbar, ohne sie zum Gesamtgewicht hinzuzufügen. Getragene und verbrauchbare Gegenstände bleiben sichtbar, werden aber getrennt vom Basisgewicht gezählt. Bei getragenen Gegenständen zählt nur ein Exemplar als getragen, die übrigen sind Ersatz im Rucksack. Für ein getragenes Paar (Stöcke, Handschuhe) gib Menge 1 und das Gewicht des Paares an.",
     "helpLinkedItemsTitle": "Bibliothek und Kopien",
     "helpLinkedItemsText": "Bibliotheksartikel bleiben über deine Listen hinweg wiederverwendbar. Eine aus der Community kopierte Liste wird zu deiner eigenen Version: Du kannst sie bearbeiten, Einheiten ändern und bei Bedarf Infos der Quellliste ausblenden.",
     "helpEmailCta": "Brauchst du Hilfe? Schreib uns.",
