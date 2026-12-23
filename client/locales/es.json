@@ -795,7 +795,7 @@
     "helpStep2": "Añade tu equipo una vez a la biblioteca para reutilizarlo en varias listas.",
     "helpStep3": "Usa el modo preparación antes de salir o comparte la lista cuando esté lista.",
     "helpQtyWornTitle": "Peso base",
-    "helpQtyWornText": "La cantidad 0 mantiene visible una opción sin sumarla al peso total. Los artículos llevados y consumibles siguen visibles, pero se cuentan separados del peso base.",
+    "helpQtyWornText": "La cantidad 0 mantiene visible una opción sin sumarla al peso total. Los artículos llevados y consumibles siguen visibles, pero se cuentan separados del peso base. En un artículo llevado solo una unidad cuenta como llevada; las demás son repuestos en la mochila. Para un par que llevas (bastones, guantes), pon cantidad 1 y el peso del par.",
     "helpLinkedItemsTitle": "Biblioteca y copias",
     "helpLinkedItemsText": "Los artículos de la biblioteca siguen reutilizables entre tus listas. Una lista copiada desde la comunidad se convierte en tu propia versión: puedes editarla, cambiar unidades y ocultar la información de la lista fuente si hace falta.",
     "helpEmailCta": "¿Necesitas ayuda? Escríbenos.",

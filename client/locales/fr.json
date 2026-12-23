@@ -795,7 +795,7 @@
     "helpStep2": "Ajoutez votre matériel une fois dans la bibliothèque pour le réutiliser ensuite dans plusieurs listes.",
     "helpStep3": "Passez en mode préparation avant le départ, ou partagez la liste quand elle est prête.",
     "helpQtyWornTitle": "Poids de base",
-    "helpQtyWornText": "La quantité 0 garde une option visible sans l'ajouter au poids total. Les articles portés et consommables restent visibles, mais sont séparés du poids de base.",
+    "helpQtyWornText": "La quantité 0 garde une option visible sans l'ajouter au poids total. Les articles portés et consommables restent visibles, mais sont séparés du poids de base. Un article porté ne compte qu'un exemplaire comme porté : les autres sont des rechanges dans le sac. Pour une paire portée (bâtons, gants), mettez la quantité 1 et le poids de la paire.",
     "helpLinkedItemsTitle": "Bibliothèque et copies",
     "helpLinkedItemsText": "Les articles de la bibliothèque restent réutilisables entre vos listes. Une liste copiée depuis la communauté devient votre propre version : vous pouvez la modifier, changer les unités et masquer les infos de la liste source si besoin.",
     "helpEmailCta": "Besoin d'aide ? Écrivez-nous.",
