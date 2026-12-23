@@ -104,7 +104,14 @@ module.exports = {
         const item = state.library.getItemById(args.itemId);
         const dropCategory = state.library.getCategoryById(args.categoryId);
         const list = state.library.getListById(args.list.id);
-        const originalCategory = state.library.findCategoryWithItemById(item.id, list.id);
+        // The dragged row's category, when known: the same item can sit in two categories of a list,
+        // and the first one found would move the other row.
+        const sourceCategory = args.sourceCategoryId != null ? state.library.getCategoryById(args.sourceCategoryId) : null;
+        const originalCategory = (sourceCategory && sourceCategory.getCategoryItemById(item.id))
+            ? sourceCategory
+            : state.library.findCategoryWithItemById(item.id, list.id);
+        // A category holds an item once: dropping a row where the item already is would make two.
+        if (originalCategory !== dropCategory && dropCategory.getCategoryItemById(item.id)) return;
         const oldCategoryItem = originalCategory.getCategoryItemById(item.id);
         const oldIndex = originalCategory.categoryItems.indexOf(oldCategoryItem);
         if (originalCategory === dropCategory) {
