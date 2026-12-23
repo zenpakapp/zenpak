@@ -400,7 +400,8 @@ test("public list fits a phone", async ({ page }) => {
   await expect(tripInfo.locator('svg[aria-hidden="true"]')).toHaveCount(4);
   const baseWeight = page.locator(".lpPublicBaseWeight");
   const chartCanvas = page.locator(".lpPublicChartCanvas");
-  await expect(baseWeight).toHaveText("Poids de base 0.0012 kg");
+  await expect(baseWeight.locator("td").first()).toHaveText("Poids de base");
+  await expect(baseWeight.locator("strong")).toHaveText("0.0012");
   await expect(chartCanvas).toHaveCSS("width", "136px");
   const toggle = page.getByRole("button", { name: "Catégories (2)" });
   const chartRows = page.locator("#public-chart-categories");
@@ -419,9 +420,8 @@ test("public list fits a phone", async ({ page }) => {
   await toggle.press("Enter");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(chartRows).toBeHidden();
-  expect((await baseWeight.boundingBox())!.y).toBeLessThan(
-    (await page.locator(".lpPublicChartCanvas").boundingBox())!.y,
-  );
+  // Folded categories keep the totals, base weight included, in view.
+  await expect(baseWeight).toBeVisible();
 
   const m = await page.evaluate(() => {
     const box = (el) => el.getBoundingClientRect();
@@ -458,11 +458,8 @@ test("public list fits a phone", async ({ page }) => {
   const table = (await page.locator(".lpPublicChartTable").boundingBox())!;
   expect(table.width).toBeLessThanOrEqual(420);
   expect((canvas.x + table.x + table.width) / 2).toBeCloseTo(chart.x + chart.width / 2, 0);
-  await expect(baseWeight).toHaveCSS("justify-content", "flex-end");
-  const baseValue = (await baseWeight.locator("strong").boundingBox())!;
-  expect(baseValue.x + baseValue.width).toBeCloseTo(table.x + table.width, 0);
   await page.getByRole("combobox", { name: "Unité de poids des totaux" }).selectOption("g");
-  await expect(baseWeight).toHaveText("Poids de base 1 g");
+  await expect(baseWeight.locator("td").last()).toHaveText("1 g");
   await chartCanvas.hover({ position: { x: 180, y: 100 } });
   await expect.poll(() => page.evaluate(() => [...Reflect.get(window, "publicChartLabels")])).toContain("1 g (92%)");
 });

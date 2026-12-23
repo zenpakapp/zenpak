@@ -243,22 +243,6 @@
 $public-chart-size: 200px;
 $public-chart-table-width: 420px;
 
-.lpPublicBaseWeight {
-    align-items: baseline;
-    color: $color-accent-text;
-    display: flex;
-    flex-wrap: wrap;
-    font-size: $fontSize-ui;
-    gap: $space-4 $space-8;
-    justify-content: flex-end;
-    margin: 0 auto $space-12;
-    max-width: $public-chart-size + $space-24 + $public-chart-table-width;
-
-    strong {
-        font-size: $fontSize-md;
-    }
-}
-
 .lpPublicChart {
     align-items: flex-start;
     display: flex;
@@ -324,6 +308,15 @@ $public-chart-table-width: 420px;
 
         tr:first-child {
             color: $color-accent-text;
+        }
+
+        // Like the editor totals: the base weight closes the cascade and is the largest number.
+        tr.lpPublicBaseWeight {
+            color: $color-accent-text;
+
+            strong {
+                font-size: $fontSize-md;
+            }
         }
     }
 

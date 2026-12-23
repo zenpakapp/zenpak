@@ -129,10 +129,6 @@
             </p>
 
             <!-- Chart + tableau catégories -->
-            <p v-if="chartCategories.length" class="lpPublicBaseWeight">
-                {{ $t('public.baseWeight') }}
-                <strong>{{ displayWeight(list.totalBaseWeight) }} {{ totalUnit }}</strong>
-            </p>
             <div v-show="chartCategories.length" class="lpPublicChart">
                 <div class="lpPublicChartPlot">
                     <canvas ref="chartCanvas" class="lpPublicChartCanvas" width="200" height="200" />
@@ -183,6 +179,23 @@
                             <td>{{ $t('public.worn') }}</td>
                             <td v-if="publicFields.price" />
                             <td><strong>{{ displayWeight(list.totalWornWeight) }}</strong> {{ totalUnit }}</td>
+                        </tr>
+                        <tr v-if="list.totalWornWeight && list.totalConsumableWeight" class="lpPublicPackWeight">
+                            <td>{{ $t('public.packWeight') }}</td>
+                            <td v-if="publicFields.price" />
+                            <td><strong>{{ displayWeight(list.totalPackWeight) }}</strong> {{ totalUnit }}</td>
+                        </tr>
+                        <tr v-if="list.totalConsumableWeight">
+                            <td>{{ $t('public.consumable') }}</td>
+                            <td v-if="publicFields.price">
+                                {{ currencySymbol }}{{ formatPrice(list.totalConsumablePrice) }}
+                            </td>
+                            <td><strong>{{ displayWeight(list.totalConsumableWeight) }}</strong> {{ totalUnit }}</td>
+                        </tr>
+                        <tr v-if="list.totalWornWeight || list.totalConsumableWeight" class="lpPublicBaseWeight">
+                            <td>{{ $t('public.baseWeight') }}</td>
+                            <td v-if="publicFields.price" />
+                            <td><strong>{{ displayWeight(list.totalBaseWeight) }}</strong> {{ totalUnit }}</td>
                         </tr>
                     </tfoot>
                 </table>
