@@ -6,5 +6,6 @@
   "worn": "Worn",
   "consumable": "Consumable",
   "baseWeight": "Base Weight",
+  "packWeight": "Loaded Pack",
   "description": "Description"
 }

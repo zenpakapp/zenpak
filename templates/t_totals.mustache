@@ -40,21 +40,6 @@
             <span class="lpTotalUnit">{{{totalUnit}}}</span>
         </span>
     </li>
-    {{#totalConsumableWeight}}
-        <li data-weight-type="consumable" class="lpRow lpFooter lpBreakdown lpConsumableWeight">
-            <span class="lpCell"></span>
-            <span class="lpCell lpSubtotal">
-                {{t.consumable}}
-            </span>
-            {{#showPrices}}
-            <span class="lpCell"></span>
-            {{/showPrices}}
-            <span class="lpCell lpNumber lpSubtotal">
-                <span class="lpDisplaySubtotal" mg="{{totalConsumableWeight}}">{{totalConsumableWeightDisplay}}</span>
-                <span class="lpSubtotalUnit">{{subtotalUnit}}</span>
-            </span>
-        </li>
-    {{/totalConsumableWeight}}
     {{#totalWornWeight}}
         <li data-weight-type="worn" class="lpRow lpFooter lpBreakdown lpWornWeight">
             <span class="lpCell"></span>
@@ -70,6 +55,36 @@
             </span>
         </li>
     {{/totalWornWeight}}
+    {{#shouldDisplayPackWeight}}
+        <li data-weight-type="pack" class="lpRow lpFooter lpBreakdown lpPackWeight">
+            <span class="lpCell"></span>
+            <span class="lpCell lpSubtotal">
+                {{t.packWeight}}
+            </span>
+            {{#showPrices}}
+            <span class="lpCell"></span>
+            {{/showPrices}}
+            <span class="lpCell lpNumber lpSubtotal">
+                <span class="lpDisplaySubtotal" mg="{{totalPackWeight}}">{{totalPackWeightDisplay}}</span>
+                <span class="lpSubtotalUnit">{{subtotalUnit}}</span>
+            </span>
+        </li>
+    {{/shouldDisplayPackWeight}}
+    {{#totalConsumableWeight}}
+        <li data-weight-type="consumable" class="lpRow lpFooter lpBreakdown lpConsumableWeight">
+            <span class="lpCell"></span>
+            <span class="lpCell lpSubtotal">
+                {{t.consumable}}
+            </span>
+            {{#showPrices}}
+            <span class="lpCell"></span>
+            {{/showPrices}}
+            <span class="lpCell lpNumber lpSubtotal">
+                <span class="lpDisplaySubtotal" mg="{{totalConsumableWeight}}">{{totalConsumableWeightDisplay}}</span>
+                <span class="lpSubtotalUnit">{{subtotalUnit}}</span>
+            </span>
+        </li>
+    {{/totalConsumableWeight}}
     {{#shouldDisplayBaseWeight}}
         <li data-weight-type="base" class="lpRow lpFooter lpBreakdown lpBaseWeight">
             <span class="lpCell"></span>

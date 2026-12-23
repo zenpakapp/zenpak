@@ -54,6 +54,28 @@
                     </span>
                     <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
                 </li>
+                <li v-if="list.totalWornWeight" data-weight-type="worn" class="lpRow lpFooter lpBreakdown lpWornWeight">
+                    <span class="lpCell" />
+                    <span class="lpCell lpSubtotal">
+                        {{ $t('public.worn') }}
+                    </span>
+                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
+                    <span class="lpCell lpNumber lpSubtotal">
+                        <span class="lpDisplaySubtotal" :mg="list.totalWornWeight">{{ displayWeight(list.totalWornWeight, displayUnit) }}</span>
+                    </span>
+                    <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
+                </li>
+                <li v-if="list.totalWornWeight && list.totalConsumableWeight" data-weight-type="pack" class="lpRow lpFooter lpBreakdown lpPackWeight">
+                    <span class="lpCell" />
+                    <span class="lpCell lpSubtotal">
+                        {{ $t('public.packWeight') }}
+                    </span>
+                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
+                    <span class="lpCell lpNumber lpSubtotal">
+                        <span class="lpDisplaySubtotal" :mg="list.totalPackWeight">{{ displayWeight(list.totalPackWeight, displayUnit) }}</span>
+                    </span>
+                    <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
+                </li>
                 <li v-if="list.totalConsumableWeight" data-weight-type="consumable" class="lpRow lpFooter lpBreakdown lpConsumableWeight">
                     <span class="lpCell" />
                     <span class="lpCell lpSubtotal">
@@ -67,25 +89,14 @@
                     </span>
                     <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
                 </li>
-                <li v-if="list.totalWornWeight" data-weight-type="worn" class="lpRow lpFooter lpBreakdown lpWornWeight">
-                    <span class="lpCell" />
-                    <span class="lpCell lpSubtotal">
-                        {{ $t('public.worn') }}
-                    </span>
-                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
-                    <span class="lpCell lpNumber lpSubtotal">
-                        <span class="lpDisplaySubtotal" :mg="list.totalWornWeight">{{ displayWeight(list.totalWornWeight, displayUnit) }}</span>
-                    </span>
-                    <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
-                </li>
                 <li v-if="list.totalWornWeight || list.totalConsumableWeight" data-weight-type="base" class="lpRow lpFooter lpBreakdown lpBaseWeight">
                     <span class="lpCell" />
-                    <span class="lpCell lpSubtotal" :title="displayWeight(list.totalPackWeight, displayUnit) + ' ' + displayUnit + ' ' + $t('public.packWeightHint')">
+                    <span class="lpCell lpSubtotal">
                         {{ $t('public.baseWeight') }}
                     </span>
                     <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
                     <span class="lpCell lpNumber lpSubtotal">
-                        <span class="lpDisplaySubtotal" :mg="list.totalBaseWeight" :title="displayWeight(list.totalPackWeight, displayUnit) + ' ' + displayUnit + ' ' + $t('public.packWeightHint')">
+                        <span class="lpDisplaySubtotal" :mg="list.totalBaseWeight">
                             {{ displayWeight(list.totalBaseWeight, displayUnit) }}
                         </span>
                     </span>

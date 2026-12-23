@@ -6,5 +6,6 @@
   "worn": "Llevado",
   "consumable": "Consumible",
   "baseWeight": "Peso base",
+  "packWeight": "Mochila cargada",
   "description": "Descripción"
 }

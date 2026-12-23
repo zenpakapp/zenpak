@@ -29,6 +29,9 @@ const renderListTotals = function (list, totalsTemplate, unitSelectTemplate, uni
     out.totalConsumableWeightDisplay = weightUtils.MgToWeight(list.totalConsumableWeight, unit);
     out.totalBaseWeight = list.totalBaseWeight;
     out.totalBaseWeightDisplay = weightUtils.MgToWeight(list.totalBaseWeight, unit);
+    out.totalPackWeight = list.totalPackWeight;
+    out.totalPackWeightDisplay = weightUtils.MgToWeight(list.totalPackWeight, unit);
+    out.shouldDisplayPackWeight = Boolean(list.totalWornWeight && list.totalConsumableWeight);
     out.shouldDisplayBaseWeight = list.totalBaseWeight !== list.totalWeight;
     out.totalQty = list.totalQty;
     out.totalPrice = list.totalPrice;

@@ -47,6 +47,34 @@ console.log('\n--- the page shows what the list model computed ---');
     assert('the Base Weight row shows when it differs from the Total', showBase === 'true');
 }
 
+console.log('\n--- the Loaded Pack row: base plus consumables, only with worn and consumable items ---');
+{
+    const fs = require('fs');
+    const path = require('path');
+    const template = fs.readFileSync(path.join(__dirname, '../templates/t_totals.mustache'), 'utf8');
+    const { library, list } = buildWeightedList();
+    const html = renderLibraryTotals(library, template, '{{unit}}', { packWeight: 'Pack Weight' });
+    const display = String(weightUtils.MgToWeight(list.totalBaseWeight + list.totalConsumableWeight, library.totalUnit));
+
+    assert('Pack Weight is the list pack weight', list.totalPackWeight === 2400);
+    assert('the embed shows the Pack Weight row',
+        html.includes('lpPackWeight') && html.includes('Pack Weight') && html.includes(`mg="2400">${display}<`));
+
+    const order = [...html.matchAll(/data-weight-type="(\w+)"/g)].map((m) => m[1]).join(',');
+    assert('the rows cascade: worn, pack, consumable, base', order === 'worn,pack,consumable,base');
+
+    library.optionalFields.worn = false;
+    list.calculateTotals();
+    assert('without worn items the row is hidden',
+        !renderLibraryTotals(library, template, '{{unit}}', { packWeight: 'Pack Weight' }).includes('lpPackWeight'));
+
+    library.optionalFields.worn = true;
+    library.optionalFields.consumable = false;
+    list.calculateTotals();
+    assert('without consumables the row is hidden',
+        !renderLibraryTotals(library, template, '{{unit}}', { packWeight: 'Pack Weight' }).includes('lpPackWeight'));
+}
+
 console.log('\n--- with worn and consumable off, base equals total and the row is hidden ---');
 {
     const { library, list } = buildWeightedList();
