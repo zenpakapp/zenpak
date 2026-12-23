@@ -111,7 +111,8 @@ function clearSession(req, res) {
             return res.status(500).json({ message: 'An error occurred.' });
         }
         user.token = undefined;
-        db.users.updateOne({ _id: user._id }, { $unset: { token: '' } });
+        user.sessions = undefined;
+        db.users.updateOne({ _id: user._id }, { $unset: { token: '', sessions: '' } });
         logWithRequest(req, { message: 'MODERATION  Clear session succeeded', username });
         return res.status(200).json({ ok: true });
     });

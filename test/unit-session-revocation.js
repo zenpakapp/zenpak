@@ -101,15 +101,20 @@ function call(handler, req) {
     assert.strictEqual(result.status, 200);
     // Unset, not null: the token index is unique, so a second null would collide.
     assert.strictEqual(saved.token, undefined, 'the old session token is gone');
+    assert.ok('sessions' in updates[updates.length - 1][1].$unset, 'every device is signed out');
 
-    // Signing out ends the session on the server, not only in the browser.
+    // Signing out ends this device's session on the server, not only in the browser; the
+    // account's other sessions are left alone.
     updates.length = 0;
     const signout = route(oauthRouter, 'post', '/api/auth/signout');
     const out = await call(signout, { cookies: { lp: 'abc' } });
     assert.strictEqual(out.status, 200);
     assert.ok(out.cleared, 'cookie cleared');
-    assert.deepStrictEqual(updates[0][0], { token: 'abc' });
-    assert.ok('token' in updates[0][1].$unset);
+    const abcHash = require('crypto').createHash('sha256').update('abc').digest('hex');
+    assert.deepStrictEqual(updates[0], [{ 'sessions.hash': abcHash }, { $pull: { sessions: { hash: abcHash } } }]);
+    // A session from before the list (one plain token) ends too.
+    assert.deepStrictEqual(updates[1][0], { token: 'abc' });
+    assert.ok('token' in updates[1][1].$unset);
 
     // An operator in the cookie never reaches the database.
     updates.length = 0;

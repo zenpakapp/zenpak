@@ -26,8 +26,10 @@ const sessionsStarted = [];
 stubServerModule('db.js', {
     users: {
         findOne(query, callback) {
-            const found = Object.values(accounts).find((a) => (query.token ? a.token === query.token : a.username === query.username)) || null;
-            return callback(null, found);
+            // A session cookie is looked up as { $or: [sessions match, { token }] }.
+            const token = query.$or ? query.$or[1].token : query.token;
+            const found = Object.values(accounts).find((a) => (token ? a.token === token : a.username === query.username)) || null;
+            return callback ? callback(null, found) : Promise.resolve(found);
         },
         updateOne(filter, update) { sessionsStarted.push(update); return Promise.resolve(); },
         save() { return Promise.resolve(); },

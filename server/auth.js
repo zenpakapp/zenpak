@@ -8,13 +8,10 @@ const db = require('./db.js');
 const { writeFields } = require('./user-field-writes.js');
 const { logWithRequest } = require('./log.js');
 const passwordAttempts = require('./password-attempts.js');
+const { SESSION_MAX_AGE_MS, addSession, findUserBySession } = require('./sessions.js');
 
 const moderatorList = config.get('moderators');
 const secureCookie = (config.get('deployUrl') || '').startsWith('https');
-
-// How long a sign-in lasts. The old value, 365 * 24 * 60 * 1000, was missing a factor 60 and meant
-// about six days; this is deliberate.
-const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 // one day in many years this can go away.
 eval(`${fs.readFileSync(path.join(__dirname, './sha3.js'))}`);
@@ -61,7 +58,7 @@ const authenticateUser = function (req, res, callback) {
                 }
             });
     } else {
-        db.users.findOne({ token: req.cookies.lp }, (err, user) => {
+        findUserBySession(req.cookies.lp).then((user) => [null, user], (err) => [err]).then(([err, user]) => {
             if (err) {
                 logWithRequest(req, { message: 'Error on authenticateUser else', error: err });
                 return res.status(500).json({ message: 'An error occurred, please try again later.' });
@@ -122,11 +119,11 @@ const verifyPassword = function (username, password) {
     });
 };
 
-const generateSession = function (req, res, user, callback) {
+// Signs this device in. Other devices stay signed in, unless endOtherSessions (a new password).
+const generateSession = function (req, res, user, callback, { endOtherSessions = false } = {}) {
     crypto.randomBytes(48, async (ex, buf) => {
         const token = buf.toString('hex');
-        user.token = token;
-        await db.users.updateOne({ _id: user._id }, { $set: { token } });
+        await addSession(user, token, { endOthers: endOtherSessions });
         res.cookie('lp', token, {
             path: '/', maxAge: SESSION_MAX_AGE_MS, httpOnly: true, sameSite: 'lax', secure: secureCookie,
         });

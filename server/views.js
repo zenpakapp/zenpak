@@ -33,7 +33,7 @@ const {
 } = require('./search-robots.js');
 const { analyticsConfig, analyticsTag } = require('./analytics.js');
 
-const db = require('./db.js');
+const { findUserBySession } = require('./sessions.js');
 const { loadPublishedLibraryByExternalId, getPublishedOwner, findLiveList } = require('./list-versions.js');
 const { registerOfficialLinks } = require('./official-links.js');
 const { isPublicVisibility } = require('../client/services/public-visibility.js');
@@ -288,7 +288,7 @@ router.get('/csv/:id', (req, res) => {
         const downloadable = list.publicFields && list.publicFields.downloadable;
 
         const token = req.cookies && req.cookies.lp;
-        const isOwner = token ? await db.users.findOne({ token }).then((u) => u && String(u._id) === String(served._id)).catch(() => false) : false;
+        const isOwner = token ? await findUserBySession(token).then((u) => u && String(u._id) === String(served._id)).catch(() => false) : false;
 
         if (!downloadable) {
             if (!isOwner) {
