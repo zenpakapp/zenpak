@@ -41,7 +41,7 @@ function account(req, res, user) {
                             user.password = hash;
                             logWithRequest(req, { message: 'Changing PW', username: user.username });
                             // A new password ends the other sessions: this one gets a fresh token.
-                            generateSession(req, res, user, () => saveAccountUser(user, req, res));
+                            generateSession(req, res, user, () => saveAccountUser(user, req, res), { endOtherSessions: true });
                         });
                     });
                 });

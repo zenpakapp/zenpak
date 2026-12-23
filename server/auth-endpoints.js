@@ -20,6 +20,7 @@ const {
     isValidUsername,
 } = require('./username-policy.js');
 const db = require('./db.js');
+const { newSession } = require('./sessions.js');
 const { writeFields } = require('./user-field-writes.js');
 const { normalizeLanguage } = require('./user-language.js');
 const { accountEmail } = require('./account-emails.js');
@@ -148,7 +149,7 @@ router.post('/register', authLimiter, (req, res) => {
                             username,
                             password: hash,
                             email,
-                            token,
+                            sessions: [newSession(token)],
                             library,
                             syncToken: 0,
                             emailVerified: false,
@@ -281,7 +282,8 @@ router.post('/resetPassword', authLimiter, (req, res) => {
                 // A reset ends every session opened with the old password. Unset, not null: the
                 // token index is unique, and a second null would collide.
                 user.token = undefined;
-                writeFields(user, ['password', 'resetToken', 'resetTokenExpiry', 'token'], (saveErr) => {
+                user.sessions = undefined;
+                writeFields(user, ['password', 'resetToken', 'resetTokenExpiry', 'token', 'sessions'], (saveErr) => {
                     if (saveErr) return res.status(500).json({ message: 'An error occurred' });
                     logWithRequest(req, { message: 'Password reset for user', username: user.username });
                     return res.status(200).json({ message: 'Password updated successfully.' });

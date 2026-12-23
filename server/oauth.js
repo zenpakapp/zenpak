@@ -4,6 +4,7 @@ const config = require('config');
 const crypto = require('crypto');
 const express = require('express');
 const db = require('./db.js');
+const { removeSession } = require('./sessions.js');
 const { writeFields } = require('./user-field-writes.js');
 const { generateSession } = require('./auth.js');
 const { canonicalEmail, emailLookup } = require('./email-policy.js');
@@ -61,7 +62,6 @@ if (oauthEnabled) {
                     googleId,
                     email: email || undefined,
                     emailVerified: googleVerifiedEmail,
-                    token: '',
                     needsUsername: true,
                     suggestedUsername,
                     library: new Library().save(),
@@ -157,7 +157,7 @@ router.post('/api/auth/signout', async (req, res) => {
     if (typeof token === 'string' && token) {
         // Clearing the cookie only forgets it in this browser: end the session on the server too.
         try {
-            await db.users.updateOne({ token }, { $unset: { token: '' } });
+            await removeSession(token);
         } catch (err) { /* the cookie is cleared anyway */ }
     }
     res.clearCookie('lp', { path: '/' });

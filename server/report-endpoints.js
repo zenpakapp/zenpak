@@ -269,8 +269,9 @@ router.post('/ban/:username', (req, res) => {
             const wasBanned = Boolean(user.banned);
             user.banned = true;
             user.token = undefined;
+            user.sessions = undefined;
             // Only the ban fields are written, so a library save running at the same time is untouched.
-            await db.users.updateOne({ _id: user._id }, { $set: { banned: true }, $unset: { token: '' } });
+            await db.users.updateOne({ _id: user._id }, { $set: { banned: true }, $unset: { token: '', sessions: '' } });
             syncUserPublicLists(user).catch(() => {});
             if (!wasBanned) noticeAccountBanned(user).catch(() => {});
             await recordAction('user', username, 'banned', moderator);

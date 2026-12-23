@@ -90,7 +90,7 @@ function post(path, body) {
     // Clearing a session removes the token only.
     updates.length = 0;
     result = await post('/moderation/clear-session', { username: 'dana' });
-    assert.deepStrictEqual(updates[0], [{ _id: 'u3' }, { $unset: { token: '' } }]);
+    assert.deepStrictEqual(updates[0], [{ _id: 'u3' }, { $unset: { token: '', sessions: '' } }]);
 
     assert.strictEqual(wholeSaves, 0, 'no whole-document save was made');
     console.log('unit-atomic-user-writes OK');

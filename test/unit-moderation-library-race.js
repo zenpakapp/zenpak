@@ -108,7 +108,7 @@ function freshOwner() {
     accounts.spammer = { _id: 'u2', username: 'spammer', token: 'tok', password: 'hash', library: {} };
     result = await post('/ban/:username', { username: 'spammer' });
     assert.strictEqual(result.status, 200);
-    assert.deepStrictEqual(writes[0], [{ _id: 'u2' }, { $set: { banned: true }, $unset: { token: '' } }]);
+    assert.deepStrictEqual(writes[0], [{ _id: 'u2' }, { $set: { banned: true }, $unset: { token: '', sessions: '' } }]);
     result = await post('/unban/:username', { username: 'spammer' });
     assert.deepStrictEqual(writes[1], [{ _id: 'u2' }, { $set: { banned: false } }]);
 

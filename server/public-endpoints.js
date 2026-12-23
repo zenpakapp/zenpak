@@ -12,6 +12,7 @@ const {
 } = require('./public-list-projections.js');
 const { getServedByExternalId, getDeletedForkSources } = require('./list-versions.js');
 const db = require('./db.js');
+const { findUserBySession } = require('./sessions.js');
 const { FEATURES, hasFeature } = require('../client/services/entitlements.js');
 
 const router = express.Router();
@@ -24,7 +25,7 @@ async function resolveViewerKey(req) {
     const token = req.cookies && req.cookies.lp;
     if (token) {
         try {
-            const viewer = await db.users.findOne({ token });
+            const viewer = await findUserBySession(token);
             if (viewer && viewer._id) {
                 return `user:${String(viewer._id)}`;
             }

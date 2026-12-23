@@ -170,6 +170,8 @@ module.exports = {
         // createIndex is not exposed by the wrapper — use raw _db collections directly
         const users = _db.collection('users');
         await users.createIndex({ token: 1 }, { unique: true, sparse: true });
+        // Session cookies are found by the hash of their token (server/sessions.js).
+        await users.createIndex({ 'sessions.hash': 1 }, { sparse: true });
         await users.createIndex({ username: 1 }, { unique: true });
         await users.createIndex(
             { email: 1 },
