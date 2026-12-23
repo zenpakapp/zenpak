@@ -154,7 +154,7 @@ async function run() {
 
     // --- POST / : a report from a new or unverified account is saved but does not count ---
     {
-        const daysAgo = (days) => new ObjectId(Math.floor((Date.now() - days * 86400000) / 1000));
+        const daysAgo = (days) => ObjectId.createFromTime(Math.floor((Date.now() - days * 86400000) / 1000));
         const original = { id: reporterUser._id, verified: reporterUser.emailVerified };
         const reportAs = async (id, verified) => {
             reportsStore = [];

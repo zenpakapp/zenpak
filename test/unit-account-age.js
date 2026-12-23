@@ -12,7 +12,7 @@ function assert(description, condition) {
 }
 
 const now = new Date('2026-11-22T12:00:00.000Z');
-const userCreated = (daysAgo) => ({ _id: new ObjectId(Math.floor((now.getTime() - daysAgo * 86400000) / 1000)) });
+const userCreated = (daysAgo) => ({ _id: ObjectId.createFromTime(Math.floor((now.getTime() - daysAgo * 86400000) / 1000)) });
 
 assert('the delay is 7 days by default', DEFAULT_INDEXING_DELAY_DAYS === 7 && indexingDelayDays(undefined) === 7);
 assert('a number or a numeric string sets the delay', indexingDelayDays(3) === 3 && indexingDelayDays('14') === 14);
