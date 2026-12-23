@@ -70,6 +70,7 @@
                         <button class="lpForkSourceDismiss" type="button" :title="$t('dash.hideSourceListInfoAction')" @click="dismissSourceListInfoAction">×</button>
                     </span>
                 </span>
+                <saveStatus />
                 <span v-if="!isSignedIn" class="headerItem headerIconItem">
                     <themeToggle />
                 </span>
@@ -201,6 +202,7 @@ import { takePendingUpgrade } from '../utils/pending-upgrade';
 import { isBase } from '../services/entitlements';
 import { planLabel as planTierLabel } from '../services/tier-labels';
 import themeToggle from '../components/theme-toggle.vue';
+import saveStatus from '../components/save-status.vue';
 import { registerDialogLoader, unregisterDialogLoader, openDialog } from '../services/dialogs';
 
 import { registerShortcut, unregisterShortcut } from '../services/shortcuts';
@@ -254,6 +256,7 @@ export default {
     components: {
         sidebar,
         themeToggle,
+        saveStatus,
         share,
         listSettings,
         accountDropdown,

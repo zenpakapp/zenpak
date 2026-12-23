@@ -681,6 +681,7 @@
     "failed": "L'envoi a échoué. Veuillez réessayer."
   },
   "misc": {
+    "retrySave": "Réessayer",
     "saveDataError": "Une erreur s'est produite lors de l'enregistrement de vos données.",
     "undo": "Annuler",
     "dismissAlert": "Fermer l'alerte",
@@ -814,6 +815,9 @@
     "notFound": "Introuvable."
   },
   "dash": {
+    "saveStatusSaved": "Enregistré",
+    "saveStatusSaving": "Enregistrement…",
+    "saveStatusFailed": "Non enregistré. Cliquez pour réessayer.",
     "community": "Communauté",
     "guide": "Wayfarer",
     "register": "S'inscrire",
