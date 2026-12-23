@@ -28,7 +28,7 @@ const db = require('../server/db.js');
 
 db.users.updateOne = () => Promise.resolve({ matchedCount: 1 });
 
-const daysAgo = (days) => new ObjectId(Math.floor((Date.now() - days * 86400000) / 1000));
+const daysAgo = (days) => ObjectId.createFromTime(Math.floor((Date.now() - days * 86400000) / 1000));
 
 function ownerWithList(createdDaysAgo, visibility) {
     return {
