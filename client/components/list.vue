@@ -388,14 +388,16 @@ export default {
             drake.on('drag', ($el) => {
                 this.itemDragId = getDatasetInt($el, 'itemId');
             });
-            drake.on('drop', ($el, $target) => {
+            drake.on('drop', ($el, $target, $source) => {
                 const categoryId = getDatasetInt($target, 'categoryId');
                 if (this.itemDragId === null || categoryId === null) {
                     drake.cancel(true);
                     return;
                 }
+                // The row's own category: the same item can sit in two categories of a list.
+                const sourceCategoryId = $source ? getDatasetInt($source, 'categoryId') : null;
                 this.$store.commit('reorderItem', {
-                    list: this.list, itemId: this.itemDragId, categoryId, dropIndex: getElementIndex($el) - 1,
+                    list: this.list, itemId: this.itemDragId, categoryId, sourceCategoryId, dropIndex: getElementIndex($el) - 1,
                 });
                 drake.cancel(true);
             });
