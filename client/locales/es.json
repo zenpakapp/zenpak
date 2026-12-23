@@ -681,6 +681,7 @@
     "failed": "La subida falló. Inténtalo de nuevo."
   },
   "misc": {
+    "retrySave": "Reintentar",
     "saveDataError": "Se produjo un error al intentar guardar tus datos.",
     "undo": "Deshacer",
     "dismissAlert": "Cerrar alerta",
@@ -814,6 +815,9 @@
     "notFound": "No encontrado."
   },
   "dash": {
+    "saveStatusSaved": "Guardado",
+    "saveStatusSaving": "Guardando…",
+    "saveStatusFailed": "No guardado. Haz clic para volver a intentarlo.",
     "community": "Comunidad",
     "guide": "Wayfarer",
     "register": "Registrarse",

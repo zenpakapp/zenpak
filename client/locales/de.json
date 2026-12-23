@@ -681,6 +681,7 @@
     "failed": "Der Upload ist fehlgeschlagen. Bitte versuche es erneut."
   },
   "misc": {
+    "retrySave": "Erneut versuchen",
     "saveDataError": "Beim Speichern deiner Daten ist ein Fehler aufgetreten.",
     "undo": "Rückgängig",
     "dismissAlert": "Hinweis schließen",
@@ -814,6 +815,9 @@
     "notFound": "Nicht gefunden."
   },
   "dash": {
+    "saveStatusSaved": "Gespeichert",
+    "saveStatusSaving": "Wird gespeichert…",
+    "saveStatusFailed": "Nicht gespeichert. Klicke, um es erneut zu versuchen.",
     "community": "Community",
     "guide": "Wayfarer",
     "register": "Registrieren",

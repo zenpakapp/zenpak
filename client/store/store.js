@@ -3,7 +3,7 @@ import { STORE_POLL_MS } from '../services/timings';
 import { notifyGlobalAlert, notifyUnauthorized } from '../services/app-events';
 import { getLocalLibrary, hasLocalLibrary, setLocalLibrary } from '../services/browser-storage';
 import { fetchJson } from '../utils/utils';
-import { syncAccountLanguage } from '../i18n';
+import { i18n, syncAccountLanguage } from '../i18n';
 
 const sessionMutations = require('./mutations-session');
 const libraryMutations = require('./mutations-library');
@@ -17,8 +17,19 @@ const KEEPALIVE_MAX_BYTES = 60000;
 const SAVE_IGNORED_MUTATIONS = [
     'setIsSaving', 'setSaveType', 'setSyncToken', 'setLastSaveData',
     'signout', 'setLoggedIn', 'loadLibraryData', 'clearLibraryData',
-    'markPendingSave', 'clearPendingSave',
+    'markPendingSave', 'clearPendingSave', 'setSaveError', 'requestSaveRetry',
 ];
+
+// After a save fails on the network or the server, it is tried again after these delays (the last
+// one repeats), and at once when the browser is back online.
+const SAVE_RETRY_DELAYS_MS = [5000, 15000, 30000, 60000];
+const SAVE_FAILED_ALERT_KEY = 'misc.alertSavingData';
+
+// A refused save (out of date, signed out, invalid) fails again unchanged: only a failure with no
+// answer or a server error is worth retrying.
+function isRetryableSaveError(error) {
+    return !error || !error.statusCode || error.statusCode >= 500;
+}
 
 function debounce(fn, wait, options = {}) {
     let timeout = null;
@@ -61,6 +72,7 @@ const createInitialState = () => ({
     lastSaveData: null,
     hasPendingSave: false,
     pendingChangeSeq: 0,
+    saveError: null,
     loggedIn: false,
     emailVerified: null,
     globalAlerts: [],
@@ -72,6 +84,7 @@ const createInitialState = () => ({
 
 function postSave(context, saveData, { keepalive = false } = {}) {
     const seq = context.state.pendingChangeSeq;
+    const previousSaveData = context.state.lastSaveData;
     context.commit('setIsSaving', true);
     context.commit('setLastSaveData', saveData);
 
@@ -85,10 +98,15 @@ function postSave(context, saveData, { keepalive = false } = {}) {
         .then((response) => {
             context.commit('setSyncToken', response.syncToken);
             context.commit('setIsSaving', false);
+            context.commit('setSaveError', null);
             context.commit('clearPendingSave', seq);
         })
         .catch((error) => {
             context.commit('setIsSaving', false);
+            // The server does not have this data: forget it was sent, or the next save would
+            // compare equal, skip, and drop the edit.
+            if (context.state.lastSaveData === saveData) context.commit('setLastSaveData', previousSaveData);
+            context.commit('setSaveError', (error && error.message) || 'An error occurred while attempting to save your data.');
             throw error;
         });
 }
@@ -270,12 +288,79 @@ const store = createStore({
                 store.commit('markPendingSave');
             });
 
+            let retryTimer = null;
+            let retryCount = 0;
+
+            function clearRetry() {
+                clearTimeout(retryTimer);
+                retryTimer = null;
+            }
+
+            function onSaveError(error) {
+                let errorMessage = 'An error occurred while attempting to save your data.';
+                if (error && error.message) errorMessage = error.message;
+                if (error && error.statusCode === 401) {
+                    notifyUnauthorized(errorMessage);
+                    return;
+                }
+                if (!isRetryableSaveError(error)) {
+                    notifyGlobalAlert({ message: errorMessage });
+                    return;
+                }
+                // Alert once per run of failures, with a way to retry now; the header status shows the rest.
+                if (retryCount === 0) {
+                    notifyGlobalAlert({
+                        key: SAVE_FAILED_ALERT_KEY,
+                        level: 'error',
+                        action: { label: i18n.global.t('misc.retrySave'), handler: () => store.commit('requestSaveRetry') },
+                    });
+                }
+                const delay = SAVE_RETRY_DELAYS_MS[Math.min(retryCount, SAVE_RETRY_DELAYS_MS.length - 1)];
+                retryCount += 1;
+                clearRetry();
+                retryTimer = setTimeout(() => store.commit('requestSaveRetry'), delay);
+            }
+
+            function runRemoteSave(saveData) {
+                return store.dispatch('saveNow', saveData)
+                    .then(() => {
+                        retryCount = 0;
+                        clearRetry();
+                        // Saved after all: the failure alert no longer holds.
+                        store.state.globalAlerts
+                            .filter((alert) => alert.key === SAVE_FAILED_ALERT_KEY)
+                            .forEach((alert) => store.commit('removeGlobalAlert', alert.id));
+                    })
+                    .catch(onSaveError);
+            }
+
+            // The header's retry button asks for a save now.
+            store.subscribe((mutation, state) => {
+                if (mutation.type !== 'requestSaveRetry' || state.saveType !== 'remote') return;
+                clearRetry();
+                runRemoteSave();
+            });
+
             if (typeof window !== 'undefined') {
                 const flush = () => { store.dispatch('flushSave').catch(() => {}); };
                 document.addEventListener('visibilitychange', () => {
                     if (document.visibilityState === 'hidden') flush();
                 });
                 window.addEventListener('pagehide', flush);
+                window.addEventListener('online', () => {
+                    if (!store.state.saveError || store.state.saveType !== 'remote') return;
+                    clearRetry();
+                    runRemoteSave();
+                });
+                // Warn before leaving only when an edit could really be lost: the last save failed,
+                // or the library is too big for the keepalive save sent when the page goes away.
+                window.addEventListener('beforeunload', (event) => {
+                    const { state } = store;
+                    if (!state.hasPendingSave || !state.library || state.saveType !== 'remote' || !state.loggedIn) return;
+                    if (!state.saveError && getSaveData(state).length < KEEPALIVE_MAX_BYTES) return;
+                    event.preventDefault();
+                    event.returnValue = '';
+                });
             }
 
             store.subscribe(debounce((mutation, state) => {
@@ -288,15 +373,7 @@ const store = createStore({
                 }
 
                 if (state.saveType === 'remote') {
-                    store.dispatch('saveNow', saveData).catch((error) => {
-                        let errorMessage = 'An error occurred while attempting to save your data.';
-                        if (error && error.message) errorMessage = error.message;
-                        if (error && error.statusCode === 401) {
-                            notifyUnauthorized(errorMessage);
-                        } else {
-                            notifyGlobalAlert({ message: errorMessage });
-                        }
-                    });
+                    runRemoteSave(saveData);
                 } else if (state.saveType === 'local') {
                     setLocalLibrary(saveData);
                     store.commit('setLastSaveData', saveData);

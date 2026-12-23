@@ -18,6 +18,23 @@ module.exports = {
         ],
         fillable: false,
     },
+    // Save status in the editor header.
+    'cloud-check': {
+        paths: ['m17 15-5.5 5.5L9 18', 'M5 17.743A7 7 0 1 1 15.71 10h1.79a4.5 4.5 0 0 1 1.5 8.742'],
+        fillable: false,
+    },
+    'cloud-upload': {
+        paths: ['M12 13v8', 'M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242', 'm8 17 4-4 4 4'],
+        fillable: false,
+    },
+    'cloud-off': {
+        paths: [
+            'm2 2 20 20',
+            'M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193',
+            'M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07',
+        ],
+        fillable: false,
+    },
     plus: {
         paths: ['M5 12h14', 'M12 5v14'],
         fillable: false,

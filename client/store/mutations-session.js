@@ -35,6 +35,9 @@ module.exports = {
     setSyncToken(state, syncToken) { state.syncToken = syncToken; },
     setLastSaveData(state, lastSaveData) { state.lastSaveData = lastSaveData; },
     setIsSaving(state, isSaving) { state.isSaving = isSaving; },
+    setSaveError(state, message) { state.saveError = message || null; },
+    // Asks the save plugin (store.js) to try a failed save again now.
+    requestSaveRetry() {},
     markPendingSave(state) {
         state.pendingChangeSeq += 1;
         state.hasPendingSave = true;
@@ -52,6 +55,7 @@ module.exports = {
         }
         state.library = false;
         state.loggedIn = false;
+        state.saveError = null;
     },
     setLoggedIn(state, loggedIn) { state.loggedIn = loggedIn; },
     setEmailVerified(state, emailVerified) { state.emailVerified = emailVerified; },

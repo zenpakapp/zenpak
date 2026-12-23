@@ -681,6 +681,7 @@
     "failed": "The upload failed. Please try again."
   },
   "misc": {
+    "retrySave": "Try again",
     "saveDataError": "An error occurred while attempting to save your data.",
     "undo": "Undo",
     "dismissAlert": "Dismiss alert",
@@ -814,6 +815,9 @@
     "notFound": "Not found."
   },
   "dash": {
+    "saveStatusSaved": "Saved",
+    "saveStatusSaving": "Saving…",
+    "saveStatusFailed": "Not saved. Click to try again.",
     "community": "Community",
     "guide": "Wayfarer",
     "register": "Register",
