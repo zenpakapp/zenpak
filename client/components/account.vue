@@ -188,6 +188,16 @@
             </div>
         </section>
 
+        <section v-if="productUpdates !== null" class="accountSection">
+            <h3 class="accountSectionTitle">
+                {{ $t('acct.productUpdatesTitle') }}
+            </h3>
+            <product-updates-checkbox :model-value="productUpdates" :disabled="productUpdatesSaving" @update:model-value="saveProductUpdates" />
+            <div v-if="productUpdatesError" class="lpError" role="alert">
+                {{ $t('misc.genericError') }}
+            </div>
+        </section>
+
         <section class="accountSection">
             <h3 class="accountSectionTitle">
                 {{ $t('acct.language') }}
@@ -207,12 +217,13 @@ import { defineAsyncComponent } from 'vue';
 import emailVerification from './email-verification.vue';
 import errors from './errors.vue';
 import modal from './modal.vue';
+import productUpdatesCheckbox from './product-updates-checkbox.vue';
 import spinner from './spinner.vue';
 import LpSelect from './lp-select.vue';
 import { openDialog, registerDialogOpener, unregisterDialogOpener } from '../services/dialogs';
 import { fetchJson } from '../utils/utils';
 import { planLabel as planTierLabel, tierLabel } from '../services/tier-labels';
-import { setLocale } from '../i18n';
+import { i18n, setLocale } from '../i18n';
 import { LOCALES } from '../../shared/locales';
 
 const profileSettings = defineAsyncComponent(() => import(/* webpackChunkName: "dialog-account-profile" */ './profile-settings.vue'));
@@ -224,6 +235,7 @@ export default {
         emailVerification,
         errors,
         modal,
+        productUpdatesCheckbox,
         spinner,
         profileSettings,
         creatorLinks,
@@ -246,6 +258,10 @@ export default {
             restoreFile: null,
             billingError: null,
             selectedGuideInterval: 'month',
+            // null until the server says what the account chose: the box is not shown before.
+            productUpdates: null,
+            productUpdatesSaving: false,
+            productUpdatesError: false,
             selectedLocale: localStorage.getItem('zp-locale') || 'auto',
         };
     },
@@ -280,6 +296,11 @@ export default {
                 .then((r) => (r.ok ? r.json() : null))
                 .then((data) => { if (data) this.$store.commit('setBilling', data); })
                 .catch(() => {});
+            this.productUpdates = null;
+            this.productUpdatesError = false;
+            fetchJson('/api/auth/me', { credentials: 'same-origin' })
+                .then((me) => { this.productUpdates = me.productUpdates; })
+                .catch(() => {});
         });
     },
     beforeUnmount() {
@@ -293,6 +314,24 @@ export default {
         },
         async changeLocale() {
             await setLocale(this.selectedLocale, true);
+        },
+        async saveProductUpdates(accepted) {
+            const previous = this.productUpdates;
+            this.productUpdates = accepted;
+            this.productUpdatesSaving = true;
+            this.productUpdatesError = false;
+            try {
+                await fetchJson('/api/account/product-updates', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ accepted, language: i18n.global.locale }),
+                });
+            } catch {
+                this.productUpdates = previous;
+                this.productUpdatesError = true;
+            }
+            this.productUpdatesSaving = false;
         },
         async downloadBackup() {
             this.backupLoading = true;

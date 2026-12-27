@@ -13,6 +13,7 @@
                 <input v-model="password" type="password" :placeholder="$t('auth.password')" name="password">
                 <input v-model="passwordConfirm" type="password" :placeholder="$t('auth.confirmPassword')" name="passwordConfirm">
             </div>
+            <product-updates-checkbox v-model="productUpdates" />
             <errors :errors="errors" />
             <div class="lpButtons">
                 <button class="lpButton">
@@ -28,6 +29,7 @@
 <script>
 import { defineAsyncComponent } from 'vue';
 import errors from './errors.vue';
+import productUpdatesCheckbox from './product-updates-checkbox.vue';
 import spinner from './spinner.vue';
 import { push } from '../services/navigation';
 import { getLocalLibrary, hasLocalLibrary, moveLocalLibraryToRegistered } from '../services/browser-storage';
@@ -52,6 +54,7 @@ export default {
     name: 'RegisterForm',
     components: {
         errors,
+        productUpdatesCheckbox,
         spinner,
         templatePicker,
     },
@@ -61,6 +64,7 @@ export default {
             email: '',
             password: '',
             passwordConfirm: '',
+            productUpdates: false,
             saving: false,
             errors: [],
             showTemplatePicker: false,
@@ -137,7 +141,13 @@ export default {
                 return;
             }
 
-            const registerData = { username: canonicalUsername(this.username), email: this.email.trim().toLowerCase(), password: this.password, language: i18n.global.locale };
+            const registerData = {
+                username: canonicalUsername(this.username),
+                email: this.email.trim().toLowerCase(),
+                password: this.password,
+                language: i18n.global.locale,
+                productUpdates: this.productUpdates,
+            };
 
             if (hasLocalLibrary()) {
                 registerData.library = getLocalLibrary();

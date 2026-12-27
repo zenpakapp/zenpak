@@ -24,6 +24,7 @@ const { newSession } = require('./sessions.js');
 const { writeFields } = require('./user-field-writes.js');
 const { normalizeLanguage } = require('./user-language.js');
 const { accountEmail } = require('./account-emails.js');
+const { hasAccepted, signupConsent } = require('./product-updates.js');
 const { pinServerOwnedFields } = require('./library-server-fields.js');
 const dataTypes = require('../client/dataTypes.js');
 
@@ -156,6 +157,8 @@ router.post('/register', authLimiter, (req, res) => {
                             emailVerifyToken,
                             language: normalizeLanguage(req.body.language) || undefined,
                         };
+                        const productUpdates = signupConsent(req.body, 'register');
+                        if (productUpdates) newUser.productUpdates = productUpdates;
                         logWithRequest(req, { message: 'Saving new user', username });
                         db.users.save(newUser, (err) => {
                             if (err) {
@@ -353,6 +356,7 @@ router.get('/api/auth/me', (req, res) => {
         hasPassword: !!user.password,
         isModerator: isModerator(user.username),
         language: user.language || null,
+        productUpdates: hasAccepted(user),
     }));
 });
 
