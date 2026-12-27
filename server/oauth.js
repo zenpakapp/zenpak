@@ -20,6 +20,14 @@ function slugifyEmail(email) {
 const googleClientId = config.get('googleClientId');
 const googleClientSecret = config.get('googleClientSecret');
 const oauthEnabled = !!(googleClientId && googleClientSecret);
+// The welcome page reads these two cookies, so they cannot be httpOnly.
+const setupCookieOptions = {
+    path: '/',
+    httpOnly: false,
+    maxAge: 10 * 60 * 1000,
+    sameSite: 'lax',
+    secure: (config.get('deployUrl') || '').startsWith('https'),
+};
 
 if (oauthEnabled) {
     passport.use(new GoogleStrategy(
@@ -91,8 +99,8 @@ if (oauthEnabled) {
                 user.setupTokenExpiry = Date.now() + 10 * 60 * 1000;
                 await writeFields(user, ['setupToken', 'setupTokenExpiry']);
                 const suggested = user.suggestedUsername ? encodeURIComponent(user.suggestedUsername) : '';
-                res.cookie('oauth_setup_token', setupToken, { path: '/', httpOnly: false, maxAge: 10 * 60 * 1000 });
-                res.cookie('oauth_setup_suggested', suggested, { path: '/', httpOnly: false, maxAge: 10 * 60 * 1000 });
+                res.cookie('oauth_setup_token', setupToken, setupCookieOptions);
+                res.cookie('oauth_setup_suggested', suggested, setupCookieOptions);
                 return res.redirect('/welcome');
             }
 
