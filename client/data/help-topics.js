@@ -29,6 +29,7 @@ export const HELP_LABELS = {
     publicSearch: 'share.publicSearch',
     publish: 'share.publish',
     allowCopy: 'public.allowCopy',
+    hideSource: 'dash.hideSourceListInfo',
     accountSettings: 'dash.accountSettings',
     downloadData: 'acct.downloadMyData',
     downloadBackup: 'acct.downloadBackup',

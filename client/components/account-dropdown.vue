@@ -22,7 +22,7 @@
                     <a class="accountDropdownItem" role="button" tabindex="0" @click="showAccount" @keydown.enter="showAccount" @keydown.space.prevent="showAccount">{{ $t('dash.accountSettings') }}</a>
                     <router-link class="accountDropdownItem" :to="`/u/${username}`">{{ $t('dash.profileAndLists') }}</router-link>
                     <router-link class="accountDropdownItem" to="/card">{{ $t('card.menu') }}</router-link>
-                    <a class="accountDropdownItem" role="button" tabindex="0" @click="showHelp" @keydown.enter="showHelp" @keydown.space.prevent="showHelp">{{ $t('dash.help') }}</a>
+                    <a class="accountDropdownItem" href="/help" target="_blank" rel="noopener">{{ $t('dash.help') }}</a>
                     <router-link class="accountDropdownItem" to="/changelog">
                         {{ $t('news.title') }}
                         <span v-if="hasUnreadNews" class="accountDropdownNewsDot"><span class="lpSrOnly">{{ $t('news.unread') }}</span></span>
@@ -109,9 +109,6 @@ export default {
     methods: {
         showAccount() {
             openDialog('account');
-        },
-        showHelp() {
-            openDialog('help');
         },
         signout() {
             document.documentElement.classList.add('lpSigningOut');
