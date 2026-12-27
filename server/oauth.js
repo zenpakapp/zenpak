@@ -9,6 +9,7 @@ const { writeFields } = require('./user-field-writes.js');
 const { generateSession } = require('./auth.js');
 const { canonicalEmail, emailLookup } = require('./email-policy.js');
 const { canonicalUsername, isReservedUsername, isValidUsername } = require('./username-policy.js');
+const { signupConsent } = require('./product-updates.js');
 const { Library } = require('../client/dataTypes.js');
 
 const router = express.Router();
@@ -20,6 +21,14 @@ function slugifyEmail(email) {
 const googleClientId = config.get('googleClientId');
 const googleClientSecret = config.get('googleClientSecret');
 const oauthEnabled = !!(googleClientId && googleClientSecret);
+// The welcome page reads these two cookies, so they cannot be httpOnly.
+const setupCookieOptions = {
+    path: '/',
+    httpOnly: false,
+    maxAge: 10 * 60 * 1000,
+    sameSite: 'lax',
+    secure: (config.get('deployUrl') || '').startsWith('https'),
+};
 
 if (oauthEnabled) {
     passport.use(new GoogleStrategy(
@@ -91,8 +100,8 @@ if (oauthEnabled) {
                 user.setupTokenExpiry = Date.now() + 10 * 60 * 1000;
                 await writeFields(user, ['setupToken', 'setupTokenExpiry']);
                 const suggested = user.suggestedUsername ? encodeURIComponent(user.suggestedUsername) : '';
-                res.cookie('oauth_setup_token', setupToken, { path: '/', httpOnly: false, maxAge: 10 * 60 * 1000 });
-                res.cookie('oauth_setup_suggested', suggested, { path: '/', httpOnly: false, maxAge: 10 * 60 * 1000 });
+                res.cookie('oauth_setup_token', setupToken, setupCookieOptions);
+                res.cookie('oauth_setup_suggested', suggested, setupCookieOptions);
                 return res.redirect('/welcome');
             }
 
@@ -126,12 +135,14 @@ if (oauthEnabled) {
             const taken = await db.users.findOne({ username: clean, _id: { $ne: user._id } });
             if (taken) return res.status(409).json({ message: 'Username already taken.' });
 
+            const productUpdates = signupConsent(req.body, 'google');
+
             // generateSession persists only the new session token, so the username and the end of
             // the setup state are written here: the setup token is single use.
             await db.users.updateOne(
                 { _id: user._id },
                 {
-                    $set: { username: clean },
+                    $set: { username: clean, ...(productUpdates && { productUpdates }) },
                     $unset: {
                         setupToken: '', setupTokenExpiry: '', needsUsername: '', suggestedUsername: '',
                     },

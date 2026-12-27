@@ -7,6 +7,7 @@ const { authenticateUser, verifyPassword, generateSession } = require('./auth.js
 const { canonicalEmail, emailLookup } = require('./email-policy.js');
 const { deleteVersionsForOwner } = require('./list-versions.js');
 const { normalizeLanguage } = require('./user-language.js');
+const { consentRecord, hasAccepted } = require('./product-updates.js');
 const db = require('./db.js');
 const { writeFields } = require('./user-field-writes.js');
 const { cancelSubscriptionsForDeletion } = require('./billing.js');
@@ -111,6 +112,22 @@ router.post('/api/account/language', (req, res) => {
             user.language = language;
             await writeFields(user, ['language']);
             return res.json({ language });
+        } catch (err) {
+            return res.status(500).json({ message: 'An error occurred' });
+        }
+    });
+});
+
+// ZenPak news by e-mail: turned on or off from the account settings, without the password.
+router.post('/api/account/product-updates', (req, res) => {
+    authenticateUser(req, res, async (req, res, user) => {
+        const { accepted, language } = req.body || {};
+        if (typeof accepted !== 'boolean') return res.status(400).json({ message: 'Invalid choice.' });
+        if (hasAccepted(user) === accepted) return res.json({ accepted });
+        try {
+            user.productUpdates = consentRecord(accepted, { source: 'settings', language });
+            await writeFields(user, ['productUpdates']);
+            return res.json({ accepted });
         } catch (err) {
             return res.status(500).json({ message: 'An error occurred' });
         }
@@ -227,6 +244,7 @@ async function exportAccount(req, res, user) {
                 language: user.language || null,
                 signInWithGoogle: !!user.googleId,
                 notificationPreferences: user.notificationPrefs || null,
+                productUpdates: user.productUpdates || null,
                 plan: (user.library && user.library.entitlements && user.library.entitlements.plan) || 'free',
                 billing: {
                     provider: billing.provider || null,

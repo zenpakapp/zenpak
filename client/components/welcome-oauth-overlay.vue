@@ -18,6 +18,7 @@
                 :maxlength="limits.oauthUsername"
                 @keyup.enter="submit"
             >
+            <product-updates-checkbox v-model="productUpdates" />
             <div class="lpButtons" style="margin-top: 16px;">
                 <button
                     class="lpButton lpButtonPrimary"
@@ -32,16 +33,22 @@
 </template>
 
 <script>
+import productUpdatesCheckbox from './product-updates-checkbox.vue';
 import { FIELD_LIMITS } from '../services/field-limits';
+import { i18n } from '../i18n';
 
 export default {
     name: 'WelcomeOauthOverlay',
+    components: {
+        productUpdatesCheckbox,
+    },
     data() {
         return {
             limits: FIELD_LIMITS,
             showUsernameSetup: false,
             setupUsername: '',
             setupToken: '',
+            productUpdates: false,
             setupError: '',
             loading: false,
         };
@@ -75,7 +82,12 @@ export default {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     credentials: 'same-origin',
-                    body: JSON.stringify({ username: this.setupUsername, setupToken: this.setupToken }),
+                    body: JSON.stringify({
+                        username: this.setupUsername,
+                        setupToken: this.setupToken,
+                        productUpdates: this.productUpdates,
+                        language: i18n.global.locale,
+                    }),
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(this.localizeError(data.message || 'Error'));
