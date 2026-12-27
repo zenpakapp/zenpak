@@ -1256,6 +1256,7 @@
   "news": {
     "title": "Nouveautés",
     "deck": "Ce qui a changé dans ZenPak, raconté simplement.",
-    "unread": "Non lu"
+    "unread": "Non lu",
+    "allChanges": "Tous les changements techniques sont sur GitHub (en anglais)"
   }
 }

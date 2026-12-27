@@ -17,6 +17,10 @@
                 </li>
             </ul>
         </article>
+
+        <p class="lpNewsAll">
+            <a class="lpHref" href="https://github.com/zenpakapp/zenpak/commits/main" target="_blank" rel="noopener">{{ $t('news.allChanges') }}</a>
+        </p>
         <blackout-footer />
     </div>
 </template>
@@ -79,5 +83,9 @@ export default {
         max-width: 58ch;
         text-wrap: pretty;
     }
+}
+
+.lpReading .lpNewsAll {
+    margin-top: $space-40;
 }
 </style>
