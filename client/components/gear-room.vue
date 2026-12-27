@@ -334,7 +334,7 @@ export default {
                         });
                     this.selected.splice(0, this.selected.length);
                 },
-                { body: `Delete ${count} item${count > 1 ? 's' : ''}? This cannot be undone.` },
+                { body: this.$tc('gearroom.batchDeleteConfirm', count) },
             );
         },
         applyBatchAddToList({ categoryId, itemIds }) {
@@ -364,7 +364,7 @@ export default {
                     });
                     this.selected.splice(0, this.selected.length);
                 },
-                { body: `Merge ${this.selected.length} items into one? The others will be deleted from all lists.` },
+                { body: this.$t('gearroom.batchMergeConfirm', { count: this.selected.length }) },
             );
         },
     },

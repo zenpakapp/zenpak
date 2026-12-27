@@ -187,6 +187,41 @@ test.describe("the gear room", () => {
     await run(page, `store.commit('removeItem', library.getItemById(8))`);
     await expect(rows).toHaveCount(11);
   });
+
+  test.describe("in French", () => {
+    test.use({ locale: "fr-FR" });
+
+    test("confirms a group deletion in the user's language", async ({
+      page,
+    }) => {
+      await openEditor(page);
+      await run(page, `store.commit('setGearRoomOpen', true)`);
+      const rows = page.locator(".lpGearRoomTable tbody tr");
+      const confirm = async (count: number) => {
+        await page
+          .locator(".lpGearRoomBatchBar")
+          .getByRole("button", { name: "Supprimer", exact: true })
+          .click();
+        await expect(page.locator("#speedbump .speedbumpBody")).toHaveText(
+          `Supprimer définitivement ${count} article${count > 1 ? "s" : ""} ? Cette action est irréversible.`,
+        );
+      };
+
+      await rows.nth(0).locator("input[type=checkbox]").check();
+      await confirm(1);
+      await page
+        .locator("#speedbump")
+        .getByRole("button", { name: "Non", exact: true })
+        .click();
+      await rows.nth(1).locator("input[type=checkbox]").check();
+      await confirm(2);
+      await page
+        .locator("#speedbump")
+        .getByRole("button", { name: "Oui", exact: true })
+        .click();
+      await expect(rows).toHaveCount(10);
+    });
+  });
 });
 
 test("deleting a Category is instant and Undo puts it back in place", async ({
@@ -281,4 +316,21 @@ test("an Undo stays longer than a plain message", async ({ page }) => {
   await expect(alert("With undo")).toBeVisible();
   await page.clock.runFor(4000);
   await expect(alert("With undo")).toHaveCount(0);
+});
+
+test.describe("in French", () => {
+  test.use({ locale: "fr-FR" });
+
+  test("the last Category message is in the user's language", async ({
+    page,
+  }) => {
+    await openEditor(page);
+    await run(
+      page,
+      `store.commit('removeCategory', library.getCategoryById(100)); store.commit('removeCategory', library.getCategoryById(2))`,
+    );
+    await expect(page.locator(".lpGlobalAlert")).toContainText(
+      "Impossible de supprimer la dernière catégorie d'une liste.",
+    );
+  });
 });
