@@ -160,6 +160,8 @@
                 <div class="lpContact">
                     <a class="lpHref" href="/about">{{ $t('dash.footerAbout') }}</a>
                     ·
+                    <a class="lpHref" href="/help">{{ $t('dash.help') }}</a>
+                    ·
                     <a class="lpHref" href="https://github.com/zenpakapp/zenpak" target="_blank" rel="noopener noreferrer">{{ $t('dash.footerOpenSource') }}</a>
                     ·
                     <a class="lpHref" href="/pricing">{{ $t('dash.footerPricing') }}</a>
@@ -222,7 +224,6 @@ const lazyDialogs = {
     forkDiff: { component: 'forkDiff', loader: () => import(/* webpackChunkName: "dialog-fork-diff" */ '../components/list-version-diff.vue') },
     deleteAccount: { component: 'accountDelete', loader: () => import(/* webpackChunkName: "dialog-account-delete" */ '../components/account-delete.vue') },
     gearPicker: { component: 'gearPicker', loader: () => import(/* webpackChunkName: "dialog-gear-picker" */ '../components/gear-picker.vue') },
-    help: { component: 'help', loader: () => import(/* webpackChunkName: "dialog-help" */ '../components/help.vue') },
     importCSV: { component: 'importCSV', loader: () => import(/* webpackChunkName: "dialog-import-csv" */ '../components/import-csv.vue') },
     importLP: { component: 'importCSV', loader: () => import(/* webpackChunkName: "dialog-import-csv" */ '../components/import-csv.vue') },
     importText: { component: 'importCSV', loader: () => import(/* webpackChunkName: "dialog-import-csv" */ '../components/import-csv.vue') },

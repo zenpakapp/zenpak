@@ -11,7 +11,7 @@ const assert = require('assert');
 const { shouldTrackPath, beforeSend, trackEvent } = require('../client/utils/analytics.js');
 
 // Public pages are measured.
-['/welcome', '/signin', '/register', '/community', '/community/feed', '/pricing', '/about', '/guide',
+['/welcome', '/signin', '/register', '/community', '/community/feed', '/pricing', '/about', '/help', '/guide',
     '/p/abc123', '/u/zenpak', '/privacy', '/terms'].forEach((path) => {
     assert.strictEqual(shouldTrackPath(path), true, path);
 });
