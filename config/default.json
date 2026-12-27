@@ -10,6 +10,8 @@
     "cloudinaryCloudName": "",
     "cloudinaryApiKey": "",
     "cloudinaryApiSecret": "",
+    "imageCleanupGraceDays": 7,
+    "imageCleanupMaxShare": 0.5,
     "mailpitSmtpPort": 1025,
     "resendAPIKey": "",
     "resendBaseURL": "https://api.resend.com",
