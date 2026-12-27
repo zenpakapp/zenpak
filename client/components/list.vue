@@ -16,7 +16,7 @@
         </div>
 
         <!-- Completion modal -->
-        <div v-if="showCompletionModal" class="lpPackModal" @click.self="showCompletionModal = false">
+        <div v-if="showCompletionModal" class="lpPackModal" @click.self="exitPackingMode">
             <div class="lpPackModalInner">
                 <svg class="lpPackModalCheck" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
                     <circle cx="28" cy="28" r="28" />
@@ -29,11 +29,11 @@
                     {{ $t('list.packTotal', { weight: packTotalWeight }) }}
                 </p>
                 <div class="lpPackModalActions">
-                    <button class="lpPackModalBtn lpPackModalBtnReset" @click="resetPacking">
-                        {{ $t('list.reset') }}
+                    <button class="lpPackModalBtn lpPackModalBtnReview" @click="showCompletionModal = false">
+                        {{ $t('list.packReview') }}
                     </button>
-                    <button class="lpPackModalBtn lpPackModalBtnClose" @click="showCompletionModal = false">
-                        {{ $t('list.close') }}
+                    <button class="lpPackModalBtn lpPackModalBtnClose" @click="exitPackingMode">
+                        {{ $t('list.backToList') }}
                     </button>
                 </div>
             </div>
@@ -330,6 +330,7 @@ export default {
             this.activate(this.list.id, this.allItemIds);
         },
         exitPackingMode() {
+            this.showCompletionModal = false;
             this.deactivate();
         },
         onTogglePack(itemId) {
@@ -342,10 +343,6 @@ export default {
                 this.showCompletionModal = true;
                 this.completionPhrase = this.pickPhrase();
             }
-        },
-        resetPacking() {
-            this.reset();
-            this.showCompletionModal = false;
         },
         pickPhrase() {
             const phrases = PACKING_PHRASES[normalizeLocale(this.$i18n.locale)] || phrasesEn;

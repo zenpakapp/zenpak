@@ -47,8 +47,11 @@ test("packing vibrates, dims the row and ends on a check", async ({ page }) => {
   for (const index of [0, 1, 2]) await rows.nth(index).click();
   await expect(page.locator(".lpPackModalCheck")).toBeVisible();
   expect(await vibrations(page)).toEqual([10, 10, 10, [15, 60, 30]]);
-  await page.locator(".lpPackModalBtnClose").click();
+
+  // Reviewing the bag stays in packing mode.
+  await page.locator(".lpPackModalBtnReview").click();
   await expect(page.locator(".lpPackModal")).toHaveCount(0);
+  await expect(page.locator(".lpPackingBar")).toBeVisible();
 });
 
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
@@ -87,7 +90,7 @@ test("the list remembers how far the bag is, until it is reset", async ({
   await rows.nth(1).click();
   await rows.nth(2).click();
   await page.locator(".lpPackModalBtnClose").click();
-  await page.locator(".lpPackBtnExit").click();
+  await expect(page.locator(".lpPackingBar")).toHaveCount(0);
   await expect(status).toHaveText("Bag ready");
   await expect(pack).toHaveText("Review the bag");
 
@@ -114,4 +117,16 @@ test("an item placed in two categories counts once", async ({ page }) => {
   await page.goto(testRoot);
   await page.locator(".lpTotalsContainer .lpPackBtn").click();
   await expect(page.locator(".lpPackingProgress")).toContainText("0 / 3");
+});
+
+test("a click beside the end message goes back to the list", async ({
+  page,
+}) => {
+  await openPacking(page);
+  const rows = page.locator(".lpItem[data-item-id]");
+  for (const index of [0, 1, 2]) await rows.nth(index).click();
+  await page.locator(".lpPackModal").click({ position: { x: 5, y: 5 } });
+  await expect(page.locator(".lpPackModal")).toHaveCount(0);
+  await expect(page.locator(".lpPackingBar")).toHaveCount(0);
+  await expect(page.locator(".lpPackStatus")).toHaveText("Bag ready");
 });
