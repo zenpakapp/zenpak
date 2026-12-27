@@ -3,9 +3,7 @@
         <HreflangLinks :href="canonicalBase + $route.path" />
         <meta v-if="list && !list.allowSearchIndexing" name="robots" content="noindex">
 
-        <p v-if="isLoading">
-            {{ $t('public.loading') }}
-        </p>
+        <public-skeleton v-if="isLoading" />
         <div v-else-if="error" class="lpPublicUnavailable">
             <section class="lpPublicUnavailableCard">
                 <div class="lpPublicUnavailableIcon">
@@ -271,6 +269,7 @@ import { useTheme } from '../composables/useTheme';
 import ThemeToggle from '../components/theme-toggle.vue';
 import { useBackNav } from '../composables/useBackNav';
 import ReportButton from '../components/report-button.vue';
+import PublicSkeleton from '../components/public-skeleton.vue';
 import LinkifiedText from '../components/linkified-text.vue';
 import PersonAvatar from '../components/person-avatar.vue';
 import { UGC_REL, SPONSORED_REL } from '../utils/linkify';
@@ -297,7 +296,7 @@ async function loadChart() {
 export default {
     name: 'PublicList',
     components: {
-        HreflangLinks, Icon, ListCardTags, ReportButton, LinkifiedText, ThemeToggle, PersonAvatar,
+        HreflangLinks, Icon, ListCardTags, ReportButton, LinkifiedText, ThemeToggle, PersonAvatar, PublicSkeleton,
     },
     setup() {
         useTheme();

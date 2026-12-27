@@ -162,6 +162,9 @@ $transitionDurationDialog: 0.24s;
 $loopDurationSpinner: 0.6s;
 $loopDurationSweep: 1.4s;
 
+// Wait before a loading placeholder shows, so a fast answer never flashes it.
+$skeletonDelay: 0.2s;
+
 @mixin fullBleedLeft() {
     &::before {
         background: inherit;
