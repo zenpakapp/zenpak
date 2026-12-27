@@ -709,6 +709,7 @@
     "categoryTotalQty": "Total quantity in {name}:",
     "categoryName": "Category name",
     "deleteCategory": "Delete category",
+    "categoryDeleted": "Category \"{name}\" deleted.",
     "reorderCategory": "Reorder this category",
     "moveCategoryUp": "Move category up",
     "moveCategoryDown": "Move category down",

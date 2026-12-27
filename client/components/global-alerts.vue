@@ -19,6 +19,8 @@
 import { fetchJson } from '../utils/utils';
 
 const AUTO_DISMISS_MS = 6000;
+// An alert with an action (undo) leaves more time to react.
+const ACTION_DISMISS_MS = 10000;
 
 export default {
     name: 'GlobalAlerts',
@@ -116,7 +118,7 @@ export default {
                 if (!alert.id || this.dismissTimers[alert.id] || !this.shouldAutoDismiss(alert)) return;
                 this.dismissTimers[alert.id] = setTimeout(() => {
                     this.dismiss(alert.id);
-                }, AUTO_DISMISS_MS);
+                }, alert.action ? ACTION_DISMISS_MS : AUTO_DISMISS_MS);
             });
         },
         runAction(alert) {

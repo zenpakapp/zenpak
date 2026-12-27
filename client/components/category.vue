@@ -81,7 +81,7 @@
 import item from './item.vue';
 import Icon from './icon.vue';
 import { openDialog } from '../services/dialogs';
-import { openSpeedbump } from '../services/speedbump';
+import { showGlobalAlert } from '../services/user-feedback';
 import { useUtils } from '../composables/useUtils';
 import { suggestItems } from '../composables/useGearMatcher';
 import { createItem } from '../services/library-creation';
@@ -269,13 +269,18 @@ export default {
             this.$store.commit('updateCategoryName', { id: this.category.id, name: evt.target.value });
         },
         removeCategory(category) {
-            const callback = () => {
-                this.$store.commit('removeCategory', category);
-            };
-            const speedbumpOptions = {
-                body: this.$t('misc.deleteCategory'),
-            };
-            openSpeedbump(callback, speedbumpOptions);
+            const { library } = this.$store.state;
+            const list = library.findListWithCategoryById(category.id);
+            const index = list.categoryIds.indexOf(category.id);
+            this.$store.commit('removeCategory', category);
+            // The last category of a list stays, and the store says so.
+            if (library.getCategoryById(category.id)) return;
+            showGlobalAlert(this.$t('misc.categoryDeleted', { name: category.name || this.$t('gearroom.unnamed') }), {
+                action: {
+                    label: this.$t('misc.undo'),
+                    handler: () => this.$store.commit('restoreCategory', { listId: list.id, category, index }),
+                },
+            });
         },
     },
 };

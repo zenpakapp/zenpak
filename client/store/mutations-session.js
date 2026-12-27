@@ -14,7 +14,8 @@ function pushGlobalAlert(state, alert) {
     const key = alertKey(alert);
     if (!key) return;
 
-    const existingIndex = state.globalAlerts.findIndex((existing) => alertKey(existing) === key);
+    // An alert with an action (undo) never replaces another one: each acts on its own removal.
+    const existingIndex = alert.action ? -1 : state.globalAlerts.findIndex((existing) => alertKey(existing) === key);
     const nextAlert = {
         id: existingIndex >= 0 ? state.globalAlerts[existingIndex].id : `${Date.now()}-${Math.random()}`,
         ...(typeof alert === 'string' ? { message: alert } : alert),

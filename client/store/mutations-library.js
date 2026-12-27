@@ -83,13 +83,25 @@ module.exports = {
         }
     },
     removeCategory(state, category) {
+        const list = state.library.findListWithCategoryById(category.id);
         const removed = state.library.removeCategory(category.id);
+        if (removed && list) list.calculateTotals();
         if (removed === false) {
             state.globalAlerts.push({
                 id: `${Date.now()}-${Math.random()}`,
                 message: "Can't remove the last category in a list!",
             });
         }
+    },
+    // Undo of removeCategory: the same category goes back where it was, minus the items deleted since.
+    restoreCategory(state, { listId, category, index }) {
+        const list = state.library.getListById(listId);
+        if (!list || state.library.getCategoryById(category.id)) return;
+        category.categoryItems = category.categoryItems.filter(({ itemId }) => state.library.getItemById(itemId));
+        state.library.categories.push(category);
+        state.library.idMap[category.id] = category;
+        list.categoryIds.splice(Math.min(index, list.categoryIds.length), 0, category.id);
+        list.calculateTotals();
     },
     removeList(state, { list, removeUnusedItems }) { state.library.removeList(list.id, { removeUnusedItems }); },
     reorderList(state, args) {
