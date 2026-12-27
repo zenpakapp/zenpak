@@ -23,6 +23,10 @@
                     <router-link class="accountDropdownItem" :to="`/u/${username}`">{{ $t('dash.profileAndLists') }}</router-link>
                     <router-link class="accountDropdownItem" to="/card">{{ $t('card.menu') }}</router-link>
                     <a class="accountDropdownItem" href="/help" target="_blank" rel="noopener">{{ $t('dash.help') }}</a>
+                    <router-link class="accountDropdownItem" to="/changelog">
+                        {{ $t('news.title') }}
+                        <span v-if="hasUnreadNews" class="accountDropdownNewsDot"><span class="lpSrOnly">{{ $t('news.unread') }}</span></span>
+                    </router-link>
                     <a class="accountDropdownItem accountDropdownTheme" role="button" tabindex="0" @click="cycleTheme" @keydown.enter="cycleTheme" @keydown.space.prevent="cycleTheme">{{ $t(`theme.short.${mode}`) }}</a>
                     <hr class="accountDropdownDivider">
                     <a class="accountDropdownItem accountDropdownDanger" role="button" tabindex="0" @click="signout" @keydown.enter="signout" @keydown.space.prevent="signout">{{ $t('dash.signOut') }}</a>
@@ -37,6 +41,7 @@ import PopoverHover from './popover-hover.vue';
 import Icon from './icon.vue';
 import { openDialog } from '../services/dialogs';
 import { redirect } from '../services/navigation';
+import { useNews } from '../composables/useNews';
 import { useTheme } from '../composables/useTheme';
 import { avatarColor, avatarInitial } from '../utils/avatar';
 
@@ -48,7 +53,8 @@ export default {
     },
     setup() {
         const { mode, cycleTheme } = useTheme();
-        return { mode, cycleTheme };
+        const { hasUnreadNews } = useNews();
+        return { mode, cycleTheme, hasUnreadNews };
     },
     data() {
         return {
@@ -239,6 +245,13 @@ export default {
             color: $color-danger;
         }
     }
+}
+
+.accountDropdownNewsDot {
+    background: $color-accent;
+    border-radius: $radius-round;
+    height: 8px;
+    width: 8px;
 }
 
 .accountThemeToggle {
