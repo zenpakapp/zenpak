@@ -713,6 +713,7 @@
     "categoryName": "Category name",
     "deleteCategory": "Delete category",
     "categoryDeleted": "Category \"{name}\" deleted.",
+    "lastCategory": "Can't remove the last category in a list!",
     "reorderCategory": "Reorder this category",
     "moveCategoryUp": "Move category up",
     "moveCategoryDown": "Move category down",

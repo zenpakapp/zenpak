@@ -713,6 +713,7 @@
     "categoryName": "Nombre de categoría",
     "deleteCategory": "Eliminar categoría",
     "categoryDeleted": "Categoría «{name}» eliminada.",
+    "lastCategory": "No se puede eliminar la última categoría de una lista.",
     "reorderCategory": "Reordenar esta categoría",
     "moveCategoryUp": "Subir categoría",
     "moveCategoryDown": "Bajar categoría",

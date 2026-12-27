@@ -317,3 +317,20 @@ test("an Undo stays longer than a plain message", async ({ page }) => {
   await page.clock.runFor(4000);
   await expect(alert("With undo")).toHaveCount(0);
 });
+
+test.describe("in French", () => {
+  test.use({ locale: "fr-FR" });
+
+  test("the last Category message is in the user's language", async ({
+    page,
+  }) => {
+    await openEditor(page);
+    await run(
+      page,
+      `store.commit('removeCategory', library.getCategoryById(100)); store.commit('removeCategory', library.getCategoryById(2))`,
+    );
+    await expect(page.locator(".lpGlobalAlert")).toContainText(
+      "Impossible de supprimer la dernière catégorie d'une liste.",
+    );
+  });
+});

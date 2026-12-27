@@ -89,7 +89,7 @@ module.exports = {
         if (removed === false) {
             state.globalAlerts.push({
                 id: `${Date.now()}-${Math.random()}`,
-                message: "Can't remove the last category in a list!",
+                key: 'misc.lastCategory',
             });
         }
     },
