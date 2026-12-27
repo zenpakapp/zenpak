@@ -916,6 +916,8 @@
     "batchAddTagButton": "Add tag",
     "batchAddToListButton": "Add to list",
     "batchDelete": "Delete",
+    "batchDeleteConfirm": "Delete {count} item permanently? This cannot be undone. | Delete {count} items permanently? This cannot be undone.",
+    "batchMergeConfirm": "Merge {count} items into one? The others will be deleted from all lists.",
     "batchCancel": "✕ Cancel",
     "batchMerge": "⇄ Merge",
     "batchCompare": "⇔ Compare",

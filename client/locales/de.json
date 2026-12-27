@@ -916,6 +916,8 @@
     "batchAddTagButton": "Tag hinzufügen",
     "batchAddToListButton": "Zur Liste hinzufügen",
     "batchDelete": "Löschen",
+    "batchDeleteConfirm": "{count} Gegenstand dauerhaft löschen? Das kann nicht rückgängig gemacht werden. | {count} Gegenstände dauerhaft löschen? Das kann nicht rückgängig gemacht werden.",
+    "batchMergeConfirm": "{count} Gegenstände zu einem zusammenführen? Die anderen werden aus allen Listen gelöscht.",
     "batchCancel": "✕ Abbrechen",
     "batchMerge": "⇄ Zusammenführen",
     "batchCompare": "⇔ Vergleichen",

@@ -916,6 +916,8 @@
     "batchAddTagButton": "Ajouter un tag",
     "batchAddToListButton": "Ajouter à la liste",
     "batchDelete": "Supprimer",
+    "batchDeleteConfirm": "Supprimer définitivement {count} article ? Cette action est irréversible. | Supprimer définitivement {count} articles ? Cette action est irréversible.",
+    "batchMergeConfirm": "Fusionner {count} articles en un seul ? Les autres seront supprimés de toutes les listes.",
     "batchCancel": "✕ Annuler",
     "batchMerge": "⇄ Fusionner",
     "batchCompare": "⇔ Comparer",

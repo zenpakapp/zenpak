@@ -916,6 +916,8 @@
     "batchAddTagButton": "Añadir etiqueta",
     "batchAddToListButton": "Añadir a lista",
     "batchDelete": "Eliminar",
+    "batchDeleteConfirm": "¿Eliminar {count} artículo permanentemente? Esto no se puede deshacer. | ¿Eliminar {count} artículos permanentemente? Esto no se puede deshacer.",
+    "batchMergeConfirm": "¿Fusionar {count} artículos en uno solo? Los demás se eliminarán de todas las listas.",
     "batchCancel": "✕ Cancelar",
     "batchMerge": "⇄ Combinar",
     "batchCompare": "⇔ Comparar",
