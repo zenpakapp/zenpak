@@ -29,6 +29,7 @@ const account = {
         provider: 'stripe', plan: 'supporter', status: 'active', interval: 'year', customerId: 'cus_MUST_NOT_LEAK', subscriptionId: 'sub_MUST_NOT_LEAK',
     },
     notificationPrefs: { follow: true, copy: false },
+    productUpdates: { accepted: true, updatedAt: new Date('2026-12-27'), source: 'register' },
     library: {
         entitlements: { plan: 'supporter' },
         publicProfile: { displayName: 'Eve', bio: 'Hiker' },
@@ -88,6 +89,7 @@ new Promise((resolve) => {
     assert.strictEqual(body.account.email, 'eve@example.com');
     assert.strictEqual(body.account.plan, 'supporter');
     assert.strictEqual(body.account.billing.status, 'active');
+    assert.strictEqual(body.account.productUpdates.accepted, true, 'the news consent is exported');
     assert.strictEqual(body.publicProfile.bio, 'Hiker');
     assert.strictEqual(body.library.lists[0].name, 'My list');
     assert.strictEqual(body.library.publicProfile, undefined, 'the profile is not repeated inside the library');

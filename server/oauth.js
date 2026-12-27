@@ -9,6 +9,7 @@ const { writeFields } = require('./user-field-writes.js');
 const { generateSession } = require('./auth.js');
 const { canonicalEmail, emailLookup } = require('./email-policy.js');
 const { canonicalUsername, isReservedUsername, isValidUsername } = require('./username-policy.js');
+const { signupConsent } = require('./product-updates.js');
 const { Library } = require('../client/dataTypes.js');
 
 const router = express.Router();
@@ -134,12 +135,14 @@ if (oauthEnabled) {
             const taken = await db.users.findOne({ username: clean, _id: { $ne: user._id } });
             if (taken) return res.status(409).json({ message: 'Username already taken.' });
 
+            const productUpdates = signupConsent(req.body, 'google');
+
             // generateSession persists only the new session token, so the username and the end of
             // the setup state are written here: the setup token is single use.
             await db.users.updateOne(
                 { _id: user._id },
                 {
-                    $set: { username: clean },
+                    $set: { username: clean, ...(productUpdates && { productUpdates }) },
                     $unset: {
                         setupToken: '', setupTokenExpiry: '', needsUsername: '', suggestedUsername: '',
                     },
