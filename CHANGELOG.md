@@ -1,10 +1,98 @@
 # Changelog
 
-All notable changes to ZenPak are documented here.
+All notable changes to ZenPak are documented here, by month. The [commit history](https://github.com/zenpakapp/zenpak/commits/main) has every change, and the [What's new](https://zenpak.app/changelog) page tells it for the people who use the app.
 
 ---
 
-## [Unreleased] — 2026-07-07
+## December 2026
+
+### Lists & packing
+- **Save status** — the header shows whether the list is saved; a failed save is retried, and at once when the connection is back
+- **Undo** — a deleted category can be put back in place
+- **Weight totals** — read as a cascade: worn, pack weight, consumables, base weight
+- **Packing** — a packed list keeps a "Bag ready" mark; ticks stay with their own list when switching
+- **Drag and drop** — the row that is dragged is the one that moves, even when an item is in the list twice
+
+### Account & emails
+- **Sessions** — an account stays signed in on several devices (10 at most, 30 days each); only a hash of each session token is stored
+- **Product news** — unticked consent box at sign-up and in the account settings, recorded with its date and wording version
+- **Account emails** — sent in the language of the member
+- **Google sign-up** — verifies the email and loads the library; the setup cookies are now `SameSite=Lax` and `Secure` on https
+
+### Pages & community
+- **Help page** — public `/help` in four languages, with a link per question; replaces the help dialog
+- **What's new page** — public `/changelog` in four languages, with a dot in the account menu until it is read
+- **French pages** — pricing, terms, privacy and legal
+- **Filters** — grouped chips on Discover and on public profiles
+- **Loading** — skeletons on slow public pages
+
+### Stack
+- **MongoDB driver 7**, patched vulnerable dependencies
+- **CI** — unit tests, production build and Chromium flows run on each pull request
+- **Cloudinary** — orphaned photos are cleaned up
+
+## November 2026
+
+### Lists & packing
+- **Packing mode** — read-only rows that are ticked with a tap, sticky progress bar with the base weight
+- **Editor rows** — redrawn icons, keyboard access, undo of a removed row, larger touch targets
+- **Phone layout** — item rows, dialogs and dragging reworked for touch
+- **Categories** — can be moved with up and down buttons
+- **Item names** — suggestions from the gear room
+
+### Sharing & community
+- **My card** — `/card` page with a QR code of the public profile
+- **QR code and short links** — for a list, in the share dialog
+- **Discover** — destination and community filters, open tags for public lists
+- **Moderation** — take-downs can be lifted, reports keep the reported text and the decision, new accounts wait before appearing in search
+- **Wayfarer insights** — on the Wayfarer page and per list
+
+### App
+- **Design** — new background, green palette, SVG icons instead of the sprite, one footer everywhere
+- **Dark mode** — covers pricing and legal pages; contrast raised in both themes
+- **Accessibility** — skip link, keyboard popovers, reduced motion, 24 to 44px targets
+
+### Removed
+- `/api/restore` endpoint
+
+## October 2026
+
+### Lists & sharing
+- **Updates for copied lists** — a copy is told when its source has a new version, shows the differences and can apply them, with an undo
+- **Templates** — a list can start from a template: bikepacking, light travel, via ferrata, trail running and others
+- **Discover search** — runs in the database, by relevance, and covers item descriptions
+- **Descriptions** — clickable links, folded when long
+- **Import review** — duplicates are matched whatever the name convention, with a choice of merge direction
+- **List deletion** — option to delete the items no other list uses
+
+### Account & moderation
+- **My data** — download of all account data, erasure of the account and its photos
+- **Moderation** — in-app ban, unpublish and offered plans, with a notification to the members concerned
+- **Visit statistics** — optional, with Umami
+
+### Security
+- Several audit rounds on sessions, sharing, billing, image uploads and link handling
+- Sessions end when the password is reset
+
+## August and September 2026
+
+- **Published versions** — a shared list serves its last published version; later edits stay private until they are published
+- **Optional items** — quantity 0 keeps an item in the list without counting it, with a toggle in the editor
+- **Performance** — faster editor, item library and gear room on large accounts
+- **Charts** — category share shown on hover
+
+## July 2026, after the 7th
+
+- **Pricing page** and Stripe customer portal
+- **Keyboard shortcuts** — with a dialog that lists them
+- **Without an account** — settings available to guests
+- **Copy toggle** — an owner chooses whether an unlisted list can be copied
+- **Weight units** — one unit per library, with a converter
+- **Virtualised item library** — and an animated loading shell for the editor
+- **Emails** — sent with Resend
+- **Security** — secure cookies, rate limits on sign-in routes, blocked unsafe link protocols
+
+## Until 7 July 2026
 
 ### Database & performance
 - **Public list projections** — Discover/Community now reads denormalized `public_lists` instead of scanning every user library
