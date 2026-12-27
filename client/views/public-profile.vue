@@ -16,9 +16,7 @@
             </span>
         </nav>
 
-        <p v-if="isLoading">
-            {{ $t('public.loading') }}
-        </p>
+        <public-skeleton v-if="isLoading" variant="profile" />
         <div v-else-if="error" class="lpPublicError">
             <div class="lpPublicErrorIcon">
                 ×
@@ -185,6 +183,7 @@ import { tierLabel } from '../services/tier-labels';
 import { useBackNav } from '../composables/useBackNav';
 import { avatarColor, avatarInitial } from '../utils/avatar';
 import ReportButton from '../components/report-button.vue';
+import PublicSkeleton from '../components/public-skeleton.vue';
 import HreflangLinks from '../components/hreflang-links.vue';
 import Icon from '../components/icon.vue';
 import ListCardTags from '../components/list-card-tags.vue';
@@ -204,7 +203,7 @@ const TAG_FIELDS = [
 export default {
     name: 'PublicProfile',
     components: {
-        HreflangLinks, Icon, ListCardTags, ReportButton, ThemeToggle,
+        HreflangLinks, Icon, ListCardTags, PublicSkeleton, ReportButton, ThemeToggle,
     },
     setup() {
         useTheme();
