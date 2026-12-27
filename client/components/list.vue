@@ -16,8 +16,12 @@
         </div>
 
         <!-- Completion modal -->
-        <div v-if="showCompletionModal" class="lpPackModal" @click.self="showCompletionModal = false">
+        <div v-if="showCompletionModal" class="lpPackModal" @click.self="exitPackingMode">
             <div class="lpPackModalInner">
+                <svg class="lpPackModalCheck" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                    <circle cx="28" cy="28" r="28" />
+                    <path d="M17 29l8 8 15-17" pathLength="1" />
+                </svg>
                 <p class="lpPackModalPhrase">
                     {{ completionPhrase }}
                 </p>
@@ -25,11 +29,11 @@
                     {{ $t('list.packTotal', { weight: packTotalWeight }) }}
                 </p>
                 <div class="lpPackModalActions">
-                    <button class="lpPackModalBtn lpPackModalBtnReset" @click="resetPacking">
-                        {{ $t('list.reset') }}
+                    <button class="lpPackModalBtn lpPackModalBtnReview" @click="showCompletionModal = false">
+                        {{ $t('list.packReview') }}
                     </button>
-                    <button class="lpPackModalBtn lpPackModalBtnClose" @click="showCompletionModal = false">
-                        {{ $t('list.close') }}
+                    <button class="lpPackModalBtn lpPackModalBtnClose" @click="exitPackingMode">
+                        {{ $t('list.backToList') }}
                     </button>
                 </div>
             </div>
@@ -49,9 +53,16 @@
             </p>
         </div>
         <list-summary v-if="!isListNew && !isPackingMode" class="lpEditorSummary" :list="list">
+            <p v-if="savedPacking.ready" class="lpPackStatus">
+                <icon name="check" />
+                {{ $t('list.packReady') }}
+            </p>
             <button v-if="!isPackingMode" type="button" class="lpPackBtn" @click="enterPackingMode">
                 <icon name="backpack" filled />
-                {{ $t('list.packThis') }}
+                {{ packButtonLabel }}
+            </button>
+            <button v-if="savedPacking.ready" type="button" class="lpAddListDescription lpPackReset" @click="reset(list.id)">
+                {{ $t('list.reset') }}
             </button>
             <button v-if="!library.optionalFields['listDescription']" type="button" class="lpAddListDescription" @click="addListDescription">
                 + {{ $t('list.addListDescription') }}
@@ -139,10 +150,10 @@ export default {
     },
     setup() {
         const {
-            isPackingMode, packedItemIds, activate, deactivate, toggleItem, reset,
+            isPackingMode, packedItemIds, readPacked, activate, deactivate, toggleItem, reset,
         } = usePackingMode();
         return {
-            isPackingMode, packedItemIds, activate, deactivate, toggleItem, reset,
+            isPackingMode, packedItemIds, readPacked, activate, deactivate, toggleItem, reset,
         };
     },
     data() {
@@ -218,13 +229,24 @@ export default {
             return this.list.totalWeight === 0 && !this.categoryItemStats.hasContent;
         },
         allItemIds() {
-            return this.categoryItemStats.itemIds;
+            // An item placed in two categories is one item to pack.
+            return [...new Set(this.categoryItemStats.itemIds)];
         },
         packingProgress() {
             return {
                 packed: this.packedItemIds ? this.packedItemIds.size : 0,
                 total: this.allItemIds.length,
             };
+        },
+        // What the list shows once packing mode is closed: started, or ready to go.
+        savedPacking() {
+            // Storage is not reactive: packedItemIds, replaced on every check and reset, triggers the read.
+            const packed = this.packedItemIds && this.readPacked(this.list.id, this.allItemIds).size;
+            return { packed, ready: packed > 0 && packed === this.allItemIds.length };
+        },
+        packButtonLabel() {
+            if (this.savedPacking.ready) return this.$t('list.packReview');
+            return this.$t(this.savedPacking.packed ? 'list.packResume' : 'list.packThis');
         },
         packingProgressPct() {
             const { packed, total } = this.packingProgress;
@@ -308,18 +330,19 @@ export default {
             this.activate(this.list.id, this.allItemIds);
         },
         exitPackingMode() {
+            this.showCompletionModal = false;
             this.deactivate();
         },
         onTogglePack(itemId) {
             this.toggleItem(itemId);
-            if (!this.showCompletionModal && this.packingProgress.packed === this.packingProgress.total && this.packingProgress.total > 0) {
+            const isPacked = this.packedItemIds.has(itemId);
+            const isComplete = this.packingProgress.packed === this.packingProgress.total && this.packingProgress.total > 0;
+            // A light tick under the finger, a longer one for the last item. Safari has no vibration.
+            if (isPacked && navigator.vibrate) navigator.vibrate(isComplete ? [15, 60, 30] : 10);
+            if (!this.showCompletionModal && isComplete) {
                 this.showCompletionModal = true;
                 this.completionPhrase = this.pickPhrase();
             }
-        },
-        resetPacking() {
-            this.reset();
-            this.showCompletionModal = false;
         },
         pickPhrase() {
             const phrases = PACKING_PHRASES[normalizeLocale(this.$i18n.locale)] || phrasesEn;

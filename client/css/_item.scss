@@ -115,8 +115,43 @@
     cursor: default;
 }
 
-.lpHidePacked .lpItemPacked {
+@keyframes lpPackWash {
+    from {
+        background-color: rgba(var(--color-accent-rgb), 0.22);
+        opacity: 1;
+    }
+}
+
+@keyframes lpPackCheck {
+    from { transform: scale(0.7); }
+}
+
+@keyframes lpPackLeave {
+    to { opacity: 0; }
+}
+
+// The gesture itself: the row lights up for a moment and the check settles, with no bounce.
+.lpItemJustPacked {
+    animation: lpPackWash $transitionDurationSlow ease-out;
+
+    .lpPackCheckbox {
+        animation: lpPackCheck $transitionDuration cubic-bezier(0.2, 0, 0, 1);
+    }
+}
+
+// With packed rows hidden, a row just packed fades out first, so the tap gets an answer.
+.lpHidePacked .lpItemJustPacked {
+    animation: lpPackLeave $transitionDurationSlow ease-in forwards;
+}
+
+.lpHidePacked .lpItemPacked:not(.lpItemJustPacked) {
     display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lpItemJustPacked .lpPackCheckbox {
+        animation: none;
+    }
 }
 
 .lpItemOptionalBadge {

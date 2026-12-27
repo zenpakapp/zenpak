@@ -35,6 +35,10 @@ module.exports = {
         ],
         fillable: false,
     },
+    check: {
+        paths: ['M20 6 9 17l-5-5'],
+        fillable: false,
+    },
     plus: {
         paths: ['M5 12h14', 'M12 5v14'],
         fillable: false,
