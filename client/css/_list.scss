@@ -558,6 +558,17 @@ input.lpCategoryName { /* specificity */
     }
 }
 
+// Above the pack button, once everything is packed.
+.lpPackStatus {
+    align-items: center;
+    color: $color-accent-text;
+    display: flex;
+    font-size: $fontSize-sm;
+    font-weight: $fontWeight-bold;
+    gap: $space-6;
+    margin: 0 0 $space-8;
+}
+
 // Folded by default: the title and the start of the text take one line, the field opens on demand.
 #listDescriptionContainer {
     // The summary above already leaves 20px; a little less below, so the line reads as part of

@@ -69,3 +69,49 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await expect(row).not.toHaveClass(/lpItemJustPacked/);
   });
 }
+
+test("the list remembers how far the bag is, until it is reset", async ({
+  page,
+}) => {
+  await openPacking(page);
+  const rows = page.locator(".lpItem[data-item-id]");
+  const pack = page.locator(".lpTotalsContainer .lpPackBtn");
+  const status = page.locator(".lpPackStatus");
+
+  await rows.nth(0).click();
+  await page.locator(".lpPackBtnExit").click();
+  await expect(pack).toHaveText("Resume packing");
+  await expect(status).toHaveCount(0);
+
+  await pack.click();
+  await rows.nth(1).click();
+  await rows.nth(2).click();
+  await page.locator(".lpPackModalBtnClose").click();
+  await page.locator(".lpPackBtnExit").click();
+  await expect(status).toHaveText("Bag ready");
+  await expect(pack).toHaveText("Review the bag");
+
+  // Still ready after a reload.
+  await page.reload();
+  await expect(status).toHaveText("Bag ready");
+
+  // Reset starts over for the next trip, and stays reset.
+  await page.locator(".lpPackReset").click();
+  await expect(status).toHaveCount(0);
+  await expect(pack).toHaveText("Pack this list");
+  await page.reload();
+  await expect(pack).toHaveText("Pack this list");
+});
+
+test("an item placed in two categories counts once", async ({ page }) => {
+  const library = createEditorLibrary(3, 3);
+  const second = JSON.parse(JSON.stringify(library.categories[0]));
+  second.id = 100;
+  second.categoryItems = [second.categoryItems[0]];
+  library.categories.push(second);
+  library.lists[0].categoryIds.push(100);
+  await mockSuccessfulEditorInitialization(page, library);
+  await page.goto(testRoot);
+  await page.locator(".lpTotalsContainer .lpPackBtn").click();
+  await expect(page.locator(".lpPackingProgress")).toContainText("0 / 3");
+});

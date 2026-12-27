@@ -53,9 +53,16 @@
             </p>
         </div>
         <list-summary v-if="!isListNew && !isPackingMode" class="lpEditorSummary" :list="list">
+            <p v-if="savedPacking.ready" class="lpPackStatus">
+                <icon name="check" />
+                {{ $t('list.packReady') }}
+            </p>
             <button v-if="!isPackingMode" type="button" class="lpPackBtn" @click="enterPackingMode">
                 <icon name="backpack" filled />
-                {{ $t('list.packThis') }}
+                {{ packButtonLabel }}
+            </button>
+            <button v-if="savedPacking.ready" type="button" class="lpAddListDescription lpPackReset" @click="reset(list.id)">
+                {{ $t('list.reset') }}
             </button>
             <button v-if="!library.optionalFields['listDescription']" type="button" class="lpAddListDescription" @click="addListDescription">
                 + {{ $t('list.addListDescription') }}
@@ -143,10 +150,10 @@ export default {
     },
     setup() {
         const {
-            isPackingMode, packedItemIds, activate, deactivate, toggleItem, reset,
+            isPackingMode, packedItemIds, readPacked, activate, deactivate, toggleItem, reset,
         } = usePackingMode();
         return {
-            isPackingMode, packedItemIds, activate, deactivate, toggleItem, reset,
+            isPackingMode, packedItemIds, readPacked, activate, deactivate, toggleItem, reset,
         };
     },
     data() {
@@ -222,13 +229,24 @@ export default {
             return this.list.totalWeight === 0 && !this.categoryItemStats.hasContent;
         },
         allItemIds() {
-            return this.categoryItemStats.itemIds;
+            // An item placed in two categories is one item to pack.
+            return [...new Set(this.categoryItemStats.itemIds)];
         },
         packingProgress() {
             return {
                 packed: this.packedItemIds ? this.packedItemIds.size : 0,
                 total: this.allItemIds.length,
             };
+        },
+        // What the list shows once packing mode is closed: started, or ready to go.
+        savedPacking() {
+            // Storage is not reactive: packedItemIds, replaced on every check and reset, triggers the read.
+            const packed = this.packedItemIds && this.readPacked(this.list.id, this.allItemIds).size;
+            return { packed, ready: packed > 0 && packed === this.allItemIds.length };
+        },
+        packButtonLabel() {
+            if (this.savedPacking.ready) return this.$t('list.packReview');
+            return this.$t(this.savedPacking.packed ? 'list.packResume' : 'list.packThis');
         },
         packingProgressPct() {
             const { packed, total } = this.packingProgress;

@@ -17,8 +17,8 @@ function persist() {
     localStorage.setItem(storageKey(currentListId), JSON.stringify([...packedItemIds.value]));
 }
 
-function activate(listId, allItemIds) {
-    currentListId = listId;
+// What is packed in a list according to this device, limited to the items the list still counts.
+function readPacked(listId, allItemIds) {
     const raw = localStorage.getItem(storageKey(listId));
     let saved = [];
     try {
@@ -28,7 +28,12 @@ function activate(listId, allItemIds) {
         localStorage.removeItem(storageKey(listId));
     }
     const validSet = new Set(allItemIds);
-    packedItemIds.value = new Set(saved.filter((id) => validSet.has(id)));
+    return new Set(saved.filter((id) => validSet.has(id)));
+}
+
+function activate(listId, allItemIds) {
+    currentListId = listId;
+    packedItemIds.value = readPacked(listId, allItemIds);
     isPackingMode.value = true;
 }
 
@@ -48,16 +53,16 @@ function toggleItem(itemId) {
     persist();
 }
 
-function reset() {
+function reset(listId = currentListId) {
     // Clears packed state but stays in packing mode — user starts over without exiting.
-    packedItemIds.value = new Set();
-    if (currentListId) {
-        localStorage.removeItem(storageKey(currentListId));
+    if (listId) {
+        localStorage.removeItem(storageKey(listId));
     }
+    packedItemIds.value = new Set();
 }
 
 export function usePackingMode() {
     return {
-        isPackingMode, packedItemIds, activate, deactivate, toggleItem, reset,
+        isPackingMode, packedItemIds, readPacked, activate, deactivate, toggleItem, reset,
     };
 }
