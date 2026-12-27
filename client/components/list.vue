@@ -18,6 +18,10 @@
         <!-- Completion modal -->
         <div v-if="showCompletionModal" class="lpPackModal" @click.self="showCompletionModal = false">
             <div class="lpPackModalInner">
+                <svg class="lpPackModalCheck" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                    <circle cx="28" cy="28" r="28" />
+                    <path d="M17 29l8 8 15-17" pathLength="1" />
+                </svg>
                 <p class="lpPackModalPhrase">
                     {{ completionPhrase }}
                 </p>
@@ -312,7 +316,11 @@ export default {
         },
         onTogglePack(itemId) {
             this.toggleItem(itemId);
-            if (!this.showCompletionModal && this.packingProgress.packed === this.packingProgress.total && this.packingProgress.total > 0) {
+            const isPacked = this.packedItemIds.has(itemId);
+            const isComplete = this.packingProgress.packed === this.packingProgress.total && this.packingProgress.total > 0;
+            // A light tick under the finger, a longer one for the last item. Safari has no vibration.
+            if (isPacked && navigator.vibrate) navigator.vibrate(isComplete ? [15, 60, 30] : 10);
+            if (!this.showCompletionModal && isComplete) {
                 this.showCompletionModal = true;
                 this.completionPhrase = this.pickPhrase();
             }

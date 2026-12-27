@@ -1,5 +1,5 @@
 <template>
-    <li :id="item.id" :data-item-id="item.id" :class="itemRowClasses" @click="onRowClick" @dblclick="!isPackingMode && openDetail()">
+    <li :id="item.id" :data-item-id="item.id" :class="itemRowClasses" @click="onRowClick" @dblclick="!isPackingMode && openDetail()" @animationend.self="justPacked = false">
         <span class="lpHandleCell">
             <input
                 v-if="isPackingMode && isCountable"
@@ -84,6 +84,7 @@ export default {
     data() {
         return {
             lastAction: null,
+            justPacked: false,
             priceFocused: false,
             displayWeight: 0,
             displayPrice: 0,
@@ -149,6 +150,7 @@ export default {
                 {
                     lpQtyZero: parseFloat(this.categoryItem.qty) <= 0,
                     lpItemPacked: this.isPacked,
+                    lpItemJustPacked: this.isPacked && this.justPacked,
                     lpItemPacking: this.isPackingMode,
                 },
             ];
@@ -417,6 +419,8 @@ export default {
             buttons[next].focus();
         },
         onPackCheckbox() {
+            // Only the gesture animates, not the rows found packed when the mode opens.
+            this.justPacked = !this.isPacked;
             this.$emit('toggle-pack', this.item.id);
         },
         onRowClick() {
