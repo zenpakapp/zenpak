@@ -17,7 +17,8 @@ export function showGlobalAlert(message, options = {}) {
 
     const key = getAlertKey(message);
     const now = Date.now();
-    if (key === lastAlertKey && now - lastAlertAt < 1000) return;
+    // Each undo brings back its own removal: never drop one as a repeat.
+    if (!options.action && key === lastAlertKey && now - lastAlertAt < 1000) return;
     lastAlertKey = key;
     lastAlertAt = now;
 

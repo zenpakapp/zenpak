@@ -709,6 +709,7 @@
     "categoryTotalQty": "Gesamtmenge in {name}:",
     "categoryName": "Kategoriename",
     "deleteCategory": "Kategorie löschen",
+    "categoryDeleted": "Kategorie „{name}“ gelöscht.",
     "reorderCategory": "Diese Kategorie neu anordnen",
     "moveCategoryUp": "Kategorie nach oben",
     "moveCategoryDown": "Kategorie nach unten",

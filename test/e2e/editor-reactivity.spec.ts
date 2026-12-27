@@ -188,3 +188,97 @@ test.describe("the gear room", () => {
     await expect(rows).toHaveCount(11);
   });
 });
+
+test("deleting a Category is instant and Undo puts it back in place", async ({
+  page,
+}) => {
+  await openEditor(page);
+  const categories = page.locator(".lpCategory");
+  const first = categories.first();
+  const name = await first.locator("input.lpCategoryName").inputValue();
+  const totalWeight = () =>
+    run(page, "return library.getListById(library.defaultListId).totalWeight");
+  const before = await totalWeight();
+
+  await first.locator(".lpHeader").first().hover();
+  await first.locator(".lpRemoveCategory").click();
+  await expect(page.locator("#speedbump")).toBeHidden();
+  await expect(categories).toHaveCount(1);
+  expect(await totalWeight()).toBeLessThan(before);
+
+  // An item deleted from the library in the meantime does not come back.
+  await run(page, `store.commit('removeItem', library.getItemById(3))`);
+
+  const toast = page
+    .locator(".lpGlobalAlert")
+    .filter({ hasText: `Category "${name}" deleted.` });
+  await toast.getByRole("button", { name: "Undo" }).click();
+  await expect(categories).toHaveCount(2);
+  await expect(first.locator("input.lpCategoryName")).toHaveValue(name);
+  await expect(first.locator(".lpItem[data-item-id]")).toHaveCount(3);
+  await expect(row(page, 3)).toHaveCount(0);
+
+  // The restored rows still follow the library.
+  await run(page, `store.commit('removeItem', library.getItemById(4))`);
+  await expect(row(page, 4)).toHaveCount(0);
+});
+
+test("two unnamed Categories deleted in a row each keep their Undo", async ({
+  page,
+}) => {
+  await openEditor(page);
+  await run(
+    page,
+    `const list = library.getListById(library.defaultListId); store.commit('newCategory', list); store.commit('newCategory', list)`,
+  );
+  const categories = page.locator(".lpCategory");
+  await expect(categories).toHaveCount(4);
+  for (const left of [3, 2]) {
+    await categories.last().locator(".lpHeader").first().hover();
+    await categories.last().locator(".lpRemoveCategory").click();
+    await expect(categories).toHaveCount(left);
+  }
+  const undo = page
+    .locator(".lpGlobalAlert")
+    .getByRole("button", { name: "Undo" });
+  await expect(undo).toHaveCount(2);
+  await undo.first().click();
+  await undo.first().click();
+  await expect(categories).toHaveCount(4);
+});
+
+test("the last Category of a list stays, with no Undo", async ({ page }) => {
+  await openEditor(page);
+  await run(
+    page,
+    `store.commit('removeCategory', library.getCategoryById(100))`,
+  );
+  const category = page.locator(".lpCategory");
+  await expect(category).toHaveCount(1);
+  await category.locator(".lpHeader").first().hover();
+  await category.locator(".lpRemoveCategory").click();
+  await expect(page.locator(".lpGlobalAlert")).toContainText(
+    "Can't remove the last category",
+  );
+  await expect(
+    page.locator(".lpGlobalAlert").getByRole("button", { name: "Undo" }),
+  ).toHaveCount(0);
+  await expect(category).toHaveCount(1);
+});
+
+test("an Undo stays longer than a plain message", async ({ page }) => {
+  await page.clock.install();
+  await openEditor(page);
+  await run(
+    page,
+    `store.commit('pushGlobalAlert', { message: 'Plain message' }); store.commit('pushGlobalAlert', { message: 'With undo', action: { label: 'Undo', handler() {} } })`,
+  );
+  const alert = (text: string) =>
+    page.locator(".lpGlobalAlert").filter({ hasText: text });
+  await expect(alert("With undo")).toBeVisible();
+  await page.clock.runFor(7000);
+  await expect(alert("Plain message")).toHaveCount(0);
+  await expect(alert("With undo")).toBeVisible();
+  await page.clock.runFor(4000);
+  await expect(alert("With undo")).toHaveCount(0);
+});
