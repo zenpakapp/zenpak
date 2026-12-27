@@ -8,6 +8,8 @@
             ·
             <a class="lpHref" href="/help">{{ $t('dash.help') }}</a>
             ·
+            <a class="lpHref" href="/changelog">{{ $t('news.title') }}</a>
+            ·
             <a class="lpHref" href="https://github.com/zenpakapp/zenpak" target="_blank" rel="noopener noreferrer">{{ $t('dash.footerOpenSource') }}</a>
             ·
             <a class="lpHref" href="/pricing">{{ $t('dash.footerPricing') }}</a>

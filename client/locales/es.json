@@ -1258,5 +1258,10 @@
     "plansA": "El plan gratuito incluye toda la aplicación: listas ilimitadas, biblioteca, preparación de la mochila, compartir, importar y exportar.\nKin apoya el proyecto y añade a tu perfil una foto, una bio, un nombre de ruta y una insignia.\nWayfarer es para creadores: todo lo de Kin, más enlaces de afiliado, códigos promocionales y estadísticas de tus listas.",
     "myDataQ": "¿Cómo recupero mis datos o elimino mi cuenta?",
     "myDataA": "En «{accountSettings}»:\n«{downloadData}»: un archivo con todo lo que contiene tu cuenta.\n«{downloadBackup}»: tu biblioteca y tus listas, para restaurarlas más tarde si hace falta.\n«{deleteAccount}»: la eliminación es inmediata y definitiva. También termina tu suscripción. Las copias de tus listas hechas por otras personas se quedan con ellas.\nPara una sola lista, usa «{exportCsv}» en «{share}»."
+  },
+  "news": {
+    "title": "Novedades",
+    "deck": "Lo que ha cambiado en ZenPak, explicado con sencillez.",
+    "unread": "Sin leer"
   }
 }

@@ -1,6 +1,6 @@
 <template>
-    <div class="lpHelp">
-        <nav class="lpHelpNav">
+    <div class="lpReading lpHelp">
+        <nav class="lpReadingNav">
             <router-link to="/">
                 {{ $t('misc.backToZenPak') }}
             </router-link>
@@ -58,60 +58,9 @@ export default {
 </script>
 
 <style lang="scss">
-@import "../css/_globals";
+@import "../css/_reading";
 
 .lpHelp {
-    #lpWelcomeFooter {
-        background: none;
-        border-top: 1px solid $color-border;
-        color: $color-text-muted;
-        display: block;
-        font-size: $fontSize-ui;
-        margin-top: 60px; // space-exempt: a layout size, not a step of the scale
-        padding: $space-20 0 0;
-        position: static;
-        text-align: center;
-        z-index: auto;
-    }
-
-    margin: 0 auto;
-    max-width: $width-reading;
-    padding: $space-40 $space-20 80px; // space-exempt: a layout size, not a step of the scale
-
-    h1 {
-        font-size: $fontSize-3xl;
-        font-weight: $fontWeight-bold;
-        margin-bottom: $space-8;
-    }
-
-    h2 {
-        font-size: $fontSize-lg;
-        font-weight: $fontWeight-heavy;
-        margin: $space-32 0 $space-8;
-        scroll-margin-top: $space-24;
-        text-wrap: balance;
-    }
-
-    p {
-        color: $color-text-muted;
-        font-size: $fontSize-md;
-        line-height: 1.6;
-        max-width: 58ch;
-        text-wrap: pretty;
-    }
-
-    .lpHelpNav {
-        margin-bottom: $space-20;
-
-        a {
-            color: $color-text-muted;
-            font-size: $fontSize-ui;
-            text-decoration: none;
-
-            &:hover { color: $color-text; }
-        }
-    }
-
     .lpHelpContents {
         border-bottom: 1px solid $color-border;
         list-style: none;

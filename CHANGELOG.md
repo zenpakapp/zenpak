@@ -79,7 +79,6 @@ All notable changes to ZenPak are documented here.
 
 ### Stack modernisation
 - **Vue 3** — full migration from Vue 2 (Composition API, `setup()`, composables)
-- **Vite** — replaced Webpack as bundler
 - **SCSS design tokens** — global variable system (`$color-*`, `$fontSize-*`, `$radius-*`) via `_globals.scss`, all surfaces migrated
 - **Cloudinary** — shared helper for upload and automatic image optimisation
 - **`mongojs` removed** — consolidated Mongo access layer, compatible with modern Node

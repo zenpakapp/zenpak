@@ -66,7 +66,7 @@ router.beforeEach(async (to, from) => {
     return true;
 });
 
-const PUBLIC_PATHS = ['/welcome', '/forgot-password', '/reset-password', '/verify-email', '/community', '/community/people', '/guide', '/about', '/help'];
+const PUBLIC_PATHS = ['/welcome', '/forgot-password', '/reset-password', '/verify-email', '/community', '/community/people', '/guide', '/about', '/help', '/changelog'];
 
 function isPublicPath(pathname) {
     return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith('/u/') || pathname.startsWith('/p/'));

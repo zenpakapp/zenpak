@@ -1258,5 +1258,10 @@
     "plansA": "The free plan is the whole app: unlimited lists, library, packing, sharing, import and export.\nKin supports the project and adds a photo, a bio, a trail name and a badge to your profile.\nWayfarer is for creators: everything in Kin, plus affiliate links, promo codes and statistics on your lists.",
     "myDataQ": "How do I get my data or delete my account?",
     "myDataA": "In “{accountSettings}”:\n“{downloadData}”: one file with everything your account holds.\n“{downloadBackup}”: your library and lists, to restore later if needed.\n“{deleteAccount}”: deletion is immediate and permanent. It also ends your subscription. Copies of your lists made by other people stay with them.\nFor a single list, use “{exportCsv}” in “{share}”."
+  },
+  "news": {
+    "title": "What's new",
+    "deck": "What has changed in ZenPak, in plain words.",
+    "unread": "Unread"
   }
 }

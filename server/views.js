@@ -101,6 +101,7 @@ const vueRoutes = [ /* TODO - get this from same data source as Vue */
     { path: '/p/:externalId' },
     { path: '/about' },
     { path: '/help' },
+    { path: '/changelog' },
     { path: '/guide' },
     { path: '/verify-email' },
 ];
