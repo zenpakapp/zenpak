@@ -1234,5 +1234,29 @@
     "showHelp": "Afficher les raccourcis",
     "newItem": "Ajouter un article",
     "toggleSidebar": "Afficher/masquer la barre latérale"
+  },
+  "help": {
+    "link": "Toutes les réponses",
+    "deck": "Les réponses aux questions les plus courantes. Chaque question a son propre lien, facile à partager.",
+    "firstListQ": "Comment créer ma première liste ?",
+    "firstListA": "Dans la colonne de gauche, ouvrez « {newList} » : partez d'une liste vide ou d'un modèle. Ajoutez des catégories (abri, couchage, cuisine…), puis vos articles avec leur poids et leur quantité. Les totaux se calculent au fur et à mesure.\nVous pouvez essayer sans compte : la liste reste alors dans ce navigateur. Créez un compte pour la retrouver sur vos autres appareils et la partager.",
+    "importQ": "Comment importer une liste existante ?",
+    "importA": "Dans la colonne de gauche, ouvrez « {newList} », puis choisissez :\n« {importLighterpack} » : collez le lien de votre liste publique.\n« {importCsv} » : choisissez un fichier exporté depuis une autre application.\n« {pasteList} » : collez un texte, par exemple la description d'une vidéo. L'exemple affiché montre le format attendu.",
+    "weightsQ": "Quelle différence entre poids de base, porté et consommable ?",
+    "weightsA": "Porté : ce que vous avez sur vous, comme vos chaussures.\nConsommable : ce qui diminue en route, comme la nourriture, l'eau ou le gaz.\n« {baseWeight} » : tout le reste. C'est le chiffre à comparer d'une sortie à l'autre.\n« {packWeight} » : le poids de base plus les consommables, donc ce que pèse votre sac au départ.\nUn article ne peut pas être à la fois porté et consommable.",
+    "quantitiesQ": "Comment compter une paire portée, ou un article en option ?",
+    "quantitiesA": "Pour une paire que vous portez (bâtons, gants), mettez la quantité 1 et le poids de la paire. Un article porté ne compte qu'un exemplaire comme porté : les autres sont des rechanges dans le sac.\nPour un article en option, mettez la quantité 0 : il reste visible dans la liste, sans compter dans le poids.",
+    "libraryQ": "À quoi sert la bibliothèque ?",
+    "libraryA": "Elle contient tout votre matériel. Un même article peut servir dans plusieurs listes.\nSi vous changez son nom, sa marque ou son poids, le changement apparait dans toutes les listes où il se trouve. La quantité et les marques « porté » et « consommable » restent propres à chaque liste.\nAttention : supprimer un article de la bibliothèque le retire de toutes vos listes.",
+    "packingQ": "Comment préparer mon sac avec ZenPak ?",
+    "packingA": "Ouvrez votre liste et choisissez « {pack} ». Touchez chaque ligne au moment où l'article entre dans le sac. ZenPak vous dit quand tout y est.\nLes articles cochés sont gardés sur l'appareil que vous utilisez : ils ne passent pas du téléphone à l'ordinateur.",
+    "sharingQ": "Qui peut voir ma liste ?",
+    "sharingA": "Vous le choisissez dans « {share} » :\n« {private} » : vous seul.\n« {unlisted} » : les personnes qui ont le lien.\n« {public} » : tout le monde, sur votre profil et dans la communauté.\n« {publicSearch} » : comme ci-dessus, et la liste peut apparaitre dans les moteurs de recherche.\nIl faut avoir vérifié votre adresse e-mail pour partager. Les visiteurs voient la dernière version publiée : après une modification, choisissez « {publish} ».",
+    "copiesQ": "Que se passe-t-il quand quelqu'un copie ma liste ?",
+    "copiesA": "La copie lui appartient. Ses changements ne touchent pas votre liste, et les vôtres ne modifient pas sa copie. Si vous publiez une nouvelle version, ZenPak peut lui proposer de la reprendre.\nUne liste « {public} » ou « {publicSearch} » peut toujours être copiée. Une liste « {unlisted} » ne peut l'être que si vous cochez « {allowCopy} ». Vos prix ne sont copiés que si vous les affichez.\nLes copies déjà faites restent, même si vous rendez ensuite la liste privée ou la supprimez.",
+    "plansQ": "Que m'apportent Kin et Wayfarer ?",
+    "plansA": "L'offre gratuite contient toute l'application : listes illimitées, bibliothèque, préparation du sac, partage, import et export.\nKin soutient le projet et ajoute une photo, une bio, un nom de voyage et un badge à votre profil.\nWayfarer s'adresse aux créateurs : tout ce que contient Kin, plus les liens d'affiliation, les codes promo et les statistiques de vos listes.",
+    "myDataQ": "Comment récupérer mes données ou supprimer mon compte ?",
+    "myDataA": "Dans « {accountSettings} » :\n« {downloadData} » : un fichier avec tout ce que contient votre compte.\n« {downloadBackup} » : votre bibliothèque et vos listes, à restaurer plus tard si besoin.\n« {deleteAccount} » : la suppression est immédiate et définitive. Elle arrête aussi votre abonnement. Les copies de vos listes faites par d'autres personnes restent chez elles.\nPour une seule liste, utilisez « {exportCsv} » dans « {share} »."
   }
 }

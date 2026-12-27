@@ -1234,5 +1234,29 @@
     "showHelp": "Mostrar atajos de teclado",
     "newItem": "Agregar nuevo artículo",
     "toggleSidebar": "Alternar barra lateral"
+  },
+  "help": {
+    "link": "Todas las respuestas",
+    "deck": "Respuestas a las preguntas más frecuentes. Cada pregunta tiene su propio enlace, fácil de compartir.",
+    "firstListQ": "¿Cómo creo mi primera lista?",
+    "firstListA": "En la columna izquierda, abre «{newList}» y empieza con una lista vacía o una plantilla. Añade categorías (refugio, dormir, cocina…) y después tus artículos con su peso y cantidad. Los totales se calculan sobre la marcha.\nPuedes probar sin cuenta: la lista se queda entonces en este navegador. Crea una cuenta para encontrarla en tus otros dispositivos y compartirla.",
+    "importQ": "¿Cómo importo una lista que ya tengo?",
+    "importA": "En la columna izquierda, abre «{newList}» y elige:\n«{importLighterpack}»: pega el enlace de tu lista pública.\n«{importCsv}»: elige un archivo exportado desde otra aplicación.\n«{pasteList}»: pega un texto, por ejemplo la descripción de un vídeo. El ejemplo en pantalla muestra el formato esperado.",
+    "weightsQ": "¿Qué diferencia hay entre peso base, llevado y consumible?",
+    "weightsA": "Llevado: lo que tienes puesto, como tus zapatillas.\nConsumible: lo que va disminuyendo por el camino, como la comida, el agua o el gas.\n«{baseWeight}»: todo lo demás. Es la cifra que puedes comparar de una salida a otra.\n«{packWeight}»: el peso base más los consumibles, es decir, lo que pesa tu mochila al salir.\nUn artículo no puede ser llevado y consumible a la vez.",
+    "quantitiesQ": "¿Cómo cuento un par que llevo puesto o un artículo opcional?",
+    "quantitiesA": "Para un par que llevas (bastones, guantes), pon cantidad 1 y el peso del par. En un artículo llevado solo una unidad cuenta como llevada: las demás son repuestos en la mochila.\nPara un artículo opcional, pon cantidad 0: sigue visible en la lista sin sumar peso.",
+    "libraryQ": "¿Para qué sirve la biblioteca?",
+    "libraryA": "Contiene todo tu equipo. Un mismo artículo puede servir en varias listas.\nSi cambias su nombre, marca o peso, el cambio aparece en todas las listas que lo usan. La cantidad y las marcas «llevado» y «consumible» son propias de cada lista.\nCuidado: si eliminas un artículo de la biblioteca, desaparece de todas tus listas.",
+    "packingQ": "¿Cómo preparo mi mochila con ZenPak?",
+    "packingA": "Abre tu lista y elige «{pack}». Toca cada fila cuando el artículo entre en la mochila. ZenPak te avisa cuando está todo.\nLos artículos marcados se guardan en el dispositivo que usas: no pasan del teléfono al ordenador.",
+    "sharingQ": "¿Quién puede ver mi lista?",
+    "sharingA": "Lo decides en «{share}»:\n«{private}»: solo tú.\n«{unlisted}»: las personas que tienen el enlace.\n«{public}»: todo el mundo, en tu perfil y en la comunidad.\n«{publicSearch}»: igual que la anterior, y la lista puede aparecer en los motores de búsqueda.\nPara compartir necesitas haber verificado tu correo. Los visitantes ven la última versión publicada: después de un cambio, elige «{publish}».",
+    "copiesQ": "¿Qué pasa cuando alguien copia mi lista?",
+    "copiesA": "La copia es suya. Sus cambios no afectan a tu lista y los tuyos no modifican su copia. Si publicas una nueva versión, ZenPak puede ofrecérsela.\nUna lista «{public}» o «{publicSearch}» siempre se puede copiar. Una lista «{unlisted}» solo si marcas «{allowCopy}». Tus precios solo se copian si los muestras.\nLas copias ya hechas se mantienen, aunque después pongas la lista en privado o la elimines.",
+    "plansQ": "¿Qué me aportan Kin y Wayfarer?",
+    "plansA": "El plan gratuito incluye toda la aplicación: listas ilimitadas, biblioteca, preparación de la mochila, compartir, importar y exportar.\nKin apoya el proyecto y añade a tu perfil una foto, una bio, un nombre de ruta y una insignia.\nWayfarer es para creadores: todo lo de Kin, más enlaces de afiliado, códigos promocionales y estadísticas de tus listas.",
+    "myDataQ": "¿Cómo recupero mis datos o elimino mi cuenta?",
+    "myDataA": "En «{accountSettings}»:\n«{downloadData}»: un archivo con todo lo que contiene tu cuenta.\n«{downloadBackup}»: tu biblioteca y tus listas, para restaurarlas más tarde si hace falta.\n«{deleteAccount}»: la eliminación es inmediata y definitiva. También termina tu suscripción. Las copias de tus listas hechas por otras personas se quedan con ellas.\nPara una sola lista, usa «{exportCsv}» en «{share}»."
   }
 }

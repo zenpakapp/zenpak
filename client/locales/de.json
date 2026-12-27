@@ -1234,5 +1234,29 @@
     "showHelp": "Tastaturkürzel anzeigen",
     "newItem": "Neuen Artikel hinzufügen",
     "toggleSidebar": "Seitenleiste umschalten"
+  },
+  "help": {
+    "link": "Alle Antworten",
+    "deck": "Antworten auf die häufigsten Fragen. Jede Frage hat ihren eigenen Link, den du leicht teilen kannst.",
+    "firstListQ": "Wie erstelle ich meine erste Liste?",
+    "firstListA": "Öffne in der linken Spalte „{newList}“ und beginne mit einer leeren Liste oder einer Vorlage. Füge Kategorien hinzu (Unterkunft, Schlafen, Küche …), dann deine Gegenstände mit Gewicht und Menge. Die Summen werden laufend berechnet.\nDu kannst es ohne Konto ausprobieren: Die Liste bleibt dann in diesem Browser. Erstelle ein Konto, um sie auf deinen anderen Geräten zu finden und zu teilen.",
+    "importQ": "Wie importiere ich eine vorhandene Liste?",
+    "importA": "Öffne in der linken Spalte „{newList}“ und wähle:\n„{importLighterpack}“: Füge den Link deiner öffentlichen Liste ein.\n„{importCsv}“: Wähle eine Datei, die du aus einer anderen App exportiert hast.\n„{pasteList}“: Füge einen Text ein, zum Beispiel eine Videobeschreibung. Das angezeigte Beispiel zeigt das erwartete Format.",
+    "weightsQ": "Was ist der Unterschied zwischen Basisgewicht, getragen und Verbrauch?",
+    "weightsA": "Getragen: was du am Körper hast, zum Beispiel deine Schuhe.\nVerbrauch: was unterwegs weniger wird, zum Beispiel Essen, Wasser oder Gas.\n„{baseWeight}“: alles andere. Diese Zahl vergleichst du von Tour zu Tour.\n„{packWeight}“: Basisgewicht plus Verbrauch, also das Gewicht deines Rucksacks beim Start.\nEin Gegenstand kann nicht zugleich getragen und Verbrauch sein.",
+    "quantitiesQ": "Wie zähle ich ein getragenes Paar oder einen optionalen Gegenstand?",
+    "quantitiesA": "Für ein getragenes Paar (Stöcke, Handschuhe) gib Menge 1 und das Gewicht des Paares an. Bei getragenen Gegenständen zählt nur ein Exemplar als getragen, die übrigen sind Ersatz im Rucksack.\nFür einen optionalen Gegenstand gib Menge 0 an: Er bleibt in der Liste sichtbar, zählt aber nicht zum Gewicht.",
+    "libraryQ": "Wozu dient die Bibliothek?",
+    "libraryA": "Sie enthält deine gesamte Ausrüstung. Ein Gegenstand kann in mehreren Listen vorkommen.\nWenn du Name, Marke oder Gewicht änderst, gilt das in allen Listen, die ihn enthalten. Die Menge und die Markierungen „getragen“ und „Verbrauch“ gelten nur für die jeweilige Liste.\nAchtung: Wenn du einen Gegenstand aus der Bibliothek löschst, verschwindet er aus allen deinen Listen.",
+    "packingQ": "Wie packe ich meinen Rucksack mit ZenPak?",
+    "packingA": "Öffne deine Liste und wähle „{pack}“. Tippe auf jede Zeile, sobald der Gegenstand im Rucksack ist. ZenPak sagt dir, wenn alles drin ist.\nAbgehakte Gegenstände werden auf dem Gerät gespeichert, das du gerade benutzt: Sie wandern nicht vom Handy zum Computer.",
+    "sharingQ": "Wer kann meine Liste sehen?",
+    "sharingA": "Das legst du unter „{share}“ fest:\n„{private}“: nur du.\n„{unlisted}“: alle, die den Link haben.\n„{public}“: alle, auf deinem Profil und in der Community.\n„{publicSearch}“: wie oben, und die Liste kann in Suchmaschinen erscheinen.\nZum Teilen brauchst du eine bestätigte E-Mail-Adresse. Besucher sehen die zuletzt veröffentlichte Version: Wähle nach einer Änderung „{publish}“.",
+    "copiesQ": "Was passiert, wenn jemand meine Liste kopiert?",
+    "copiesA": "Die Kopie gehört dieser Person. Ihre Änderungen betreffen deine Liste nicht, und deine ändern ihre Kopie nicht. Wenn du eine neue Version veröffentlichst, kann ZenPak sie ihr anbieten.\nEine Liste mit „{public}“ oder „{publicSearch}“ kann immer kopiert werden. Eine Liste mit „{unlisted}“ nur, wenn du „{allowCopy}“ ankreuzt. Deine Preise werden nur kopiert, wenn du sie anzeigst.\nBereits erstellte Kopien bleiben bestehen, auch wenn du die Liste später auf privat stellst oder löschst.",
+    "plansQ": "Was bringen mir Kin und Wayfarer?",
+    "plansA": "Der kostenlose Plan enthält die ganze App: unbegrenzte Listen, Bibliothek, Packen, Teilen, Import und Export.\nKin unterstützt das Projekt und ergänzt dein Profil um Foto, Bio, Trailname und ein Abzeichen.\nWayfarer ist für Creator: alles aus Kin, dazu Affiliate-Links, Promo-Codes und Statistiken zu deinen Listen.",
+    "myDataQ": "Wie bekomme ich meine Daten oder lösche mein Konto?",
+    "myDataA": "Unter „{accountSettings}“:\n„{downloadData}“: eine Datei mit allem, was dein Konto enthält.\n„{downloadBackup}“: deine Bibliothek und deine Listen, bei Bedarf später wiederherstellbar.\n„{deleteAccount}“: Das Löschen gilt sofort und endgültig. Es beendet auch dein Abonnement. Kopien deiner Listen, die andere erstellt haben, bleiben bei ihnen.\nFür eine einzelne Liste nutze „{exportCsv}“ unter „{share}“."
   }
 }

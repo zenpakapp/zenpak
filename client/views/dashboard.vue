@@ -160,6 +160,8 @@
                 <div class="lpContact">
                     <a class="lpHref" href="/about">{{ $t('dash.footerAbout') }}</a>
                     ·
+                    <a class="lpHref" href="/help">{{ $t('dash.help') }}</a>
+                    ·
                     <a class="lpHref" href="https://github.com/zenpakapp/zenpak" target="_blank" rel="noopener noreferrer">{{ $t('dash.footerOpenSource') }}</a>
                     ·
                     <a class="lpHref" href="/pricing">{{ $t('dash.footerPricing') }}</a>

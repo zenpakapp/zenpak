@@ -15,6 +15,7 @@
         <strong>{{ $t('misc.helpLinkedItemsTitle') }}</strong>
         <p>{{ $t('misc.helpLinkedItemsText') }}</p>
         <hr>
+        <p><a class="lpHref" href="/help" target="_blank">{{ $t('help.link') }}</a></p>
         <p><a class="lpHref" href="mailto:support@zenpak.app">{{ $t('misc.helpEmailCta') }}</a></p>
     </modal>
 </template>

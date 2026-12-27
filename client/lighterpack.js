@@ -20,7 +20,9 @@ if (typeof window !== 'undefined') {
 const router = createRouter({
     history: createWebHistory(),
     routes,
-    scrollBehavior() {
+    scrollBehavior(to) {
+        // A link to one question of the help (/help#import) opens on it.
+        if (to.path === '/help' && to.hash) return { el: to.hash, top: 24 };
         return { top: 0 };
     },
 });
@@ -64,7 +66,7 @@ router.beforeEach(async (to, from) => {
     return true;
 });
 
-const PUBLIC_PATHS = ['/welcome', '/forgot-password', '/reset-password', '/verify-email', '/community', '/community/people', '/guide', '/about'];
+const PUBLIC_PATHS = ['/welcome', '/forgot-password', '/reset-password', '/verify-email', '/community', '/community/people', '/guide', '/about', '/help'];
 
 function isPublicPath(pathname) {
     return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith('/u/') || pathname.startsWith('/p/'));

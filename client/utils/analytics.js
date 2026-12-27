@@ -1,7 +1,7 @@
 // The browser side of the visit statistics (Umami, see server/analytics.js). Only public pages are
 // counted as visits: the editor and the account are not. A named event (sign-up, copy, publish)
 // always goes through, even from a private page, and carries no data of the person.
-const PUBLIC_PATHS = ['/welcome', '/signin', '/register', '/community', '/pricing', '/about', '/guide', '/privacy', '/terms', '/legal'];
+const PUBLIC_PATHS = ['/welcome', '/signin', '/register', '/community', '/pricing', '/about', '/help', '/guide', '/privacy', '/terms', '/legal'];
 const PUBLIC_PREFIXES = ['/p/', '/u/', '/community/'];
 
 export function shouldTrackPath(pathname) {

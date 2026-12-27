@@ -8,6 +8,7 @@ const communityView = () => import(/* webpackChunkName: "view-community" */ './v
 const guideView = () => import(/* webpackChunkName: "view-guide" */ './views/guide.vue');
 const myCardView = () => import(/* webpackChunkName: "view-my-card" */ './views/my-card.vue');
 const aboutView = () => import(/* webpackChunkName: "view-about" */ './views/about.vue');
+const helpView = () => import(/* webpackChunkName: "view-help" */ './views/help.vue');
 const notFound = () => import(/* webpackChunkName: "view-not-found" */ './views/not-found.vue');
 const verifyEmail = () => import(/* webpackChunkName: "view-verify-email" */ './views/verify-email.vue');
 
@@ -29,6 +30,7 @@ export default [
     { path: '/card', component: myCardView },
     { path: '/guide', component: guideView },
     { path: '/about', component: aboutView },
+    { path: '/help', component: helpView },
     { path: '/verify-email', component: verifyEmail },
     { path: '/:pathMatch(.*)*', component: notFound },
 ];
