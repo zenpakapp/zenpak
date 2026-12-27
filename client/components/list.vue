@@ -267,6 +267,8 @@ export default {
     watch: {
         'list.id': function (id, oldId) {
             if (!oldId || id === oldId) return;
+            // Each list has its own packed items: load those of the list now shown.
+            if (this.isPackingMode) this.enterPackingMode();
             this.isSwitchingList = true;
             requestAnimationFrame(() => {
                 this.isSwitchingList = false;

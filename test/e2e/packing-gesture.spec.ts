@@ -130,3 +130,47 @@ test("a click beside the end message goes back to the list", async ({
   await expect(page.locator(".lpPackingBar")).toHaveCount(0);
   await expect(page.locator(".lpPackStatus")).toHaveText("Bag ready");
 });
+
+test("each list keeps its own packed items when switching in packing mode", async ({
+  page,
+}) => {
+  // Both lists hold the same items, so a check that leaks from one to the other shows.
+  const library = createEditorLibrary(3, 3);
+  const category = JSON.parse(JSON.stringify(library.categories[0]));
+  category.id = 100;
+  library.categories.push(category);
+  const list = JSON.parse(JSON.stringify(library.lists[0]));
+  list.id = 101;
+  list.name = "Second list";
+  list.categoryIds = [100];
+  library.lists.push(list);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await mockSuccessfulEditorInitialization(page, library);
+  await page.goto(testRoot);
+  await page.locator(".lpTotalsContainer .lpPackBtn").click();
+  const rows = page.locator(".lpItem[data-item-id]");
+  const progress = page.locator(".lpPackingProgress");
+  await rows.nth(0).click();
+  await expect(progress).toContainText("1 / 3");
+
+  const lists = page.locator("#lists .lpLibraryList");
+  await lists
+    .filter({ hasText: "Second list" })
+    .locator(".lpLibraryListSwitch")
+    .click();
+  await expect(
+    page.locator("#lists .lpLibraryList.lpActive"),
+  ).toContainText("Second list");
+  await expect(progress).toContainText("0 / 3");
+  await rows.nth(1).click();
+  await rows.nth(2).click();
+  await expect(progress).toContainText("2 / 3");
+
+  // Back on the first list: its own check is there, and nothing from the other one.
+  await lists
+    .filter({ hasNotText: "Second list" })
+    .locator(".lpLibraryListSwitch")
+    .click();
+  await expect(progress).toContainText("1 / 3");
+  await expect(rows.nth(0)).toHaveClass(/lpItemPacked/);
+});
