@@ -7,5 +7,9 @@
   "consumable": "Consumible",
   "baseWeight": "Peso base",
   "packWeight": "Mochila cargada",
-  "description": "Descripción"
+  "description": "Descripción",
+  "homeTitle": "Prepara tu mochila. Sal con la mente despejada.",
+  "homeDescription": "Listas de equipo de código abierto para tus salidas al aire libre. Controla el peso, prepara cada salida y comparte con la comunidad. Lo esencial es gratis.",
+  "communityTitle": "Listas de equipo de la comunidad",
+  "communityDescription": "Explora las listas de equipo que la comunidad comparte en ZenPak y encuentra ideas para tu próxima salida al aire libre."
 }

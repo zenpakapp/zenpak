@@ -101,6 +101,7 @@ Public community projections
 | `app.js` | Express entry — middleware, routes, webpack dev integration |
 | `server/endpoints.js` | Central router — assembles all sub-routers |
 | `server/views.js` | SPA shell + server-rendered `/r/:id` (share), `/e/:id` (embed), `/csv/:id` |
+| `server/page-meta.js` | Title, description and canonical address in the first HTML · `/sitemap.xml` · `/robots.txt` |
 | `server/auth.js` | `authenticateUser()` · bcrypt + legacy SHA3 migration · `generateSession()` |
 | `server/auth-endpoints.js` | `/register` · `/signin` · `/forgotPassword` · `/resetPassword` · `/verify-email` |
 | `server/library-endpoints.js` | `POST /saveLibrary` (syncToken, server-fields protection) · backup/restore · LP importer |

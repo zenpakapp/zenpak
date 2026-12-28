@@ -32,6 +32,9 @@ const {
     isSearchIndexable, listIsIndexable, profileIsIndexable, setRobotsHeader, robotsHeader,
 } = require('./search-robots.js');
 const { analyticsConfig, analyticsTag } = require('./analytics.js');
+const {
+    absoluteUrl, addCanonical, composeAppPage, renderSitemap, renderRobots,
+} = require('./page-meta.js');
 
 const { findUserBySession } = require('./sessions.js');
 const { loadPublishedLibraryByExternalId, getPublishedOwner, findLiveList } = require('./list-versions.js');
@@ -155,20 +158,31 @@ router.get('/u/:username', robotsHeader((req) => profileIsIndexable(req.params.u
 
 for (let i = 0; i < vueRoutes.length; i++) {
     router.get(vueRoutes[i].path, (req, res) => {
-        res.send(index);
+        res.vary('Accept-Language');
+        res.send(composeAppPage(index, { origin: getDeployUrl(req), pathname: req.path, lang: resolveLocale(req) }));
     });
 }
+
+router.get('/robots.txt', (req, res) => {
+    res.type('text/plain').send(renderRobots(getDeployUrl(req)));
+});
+
+router.get('/sitemap.xml', (req, res) => {
+    res.type('application/xml').send(renderSitemap(getDeployUrl(req)));
+});
 
 // English or French by ?lang or the browser; the answer changes with the header, so caches must know.
 function staticPage(name, getTemplate, loading) {
     return (req, res) => {
         res.set('Vary', 'Accept-Language');
         const english = getTemplate();
+        // The French version has its own address, ?lang=fr; the plain one follows the browser.
+        const canonical = absoluteUrl(getDeployUrl(req), `/${name}${req.query.lang === 'fr' ? '?lang=fr' : ''}`);
         if (english && frenchPages[name] && pageLanguage(req) === 'fr') {
-            res.send(composeFrench(english, frenchPages[name]));
+            res.send(addCanonical(composeFrench(english, frenchPages[name]), canonical));
             return;
         }
-        res.send(english || loading);
+        res.send(english ? addCanonical(english, canonical) : loading);
     };
 }
 

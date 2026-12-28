@@ -12,6 +12,7 @@ import { registerFocusDirectives } from './utils/focus';
 import { initGlobalShortcuts } from './services/shortcuts';
 import store from './store/store';
 import { i18n, initLocale } from './i18n';
+import { canonicalPath } from '../shared/canonical-path';
 
 if (typeof window !== 'undefined') {
     window.history.scrollRestoration = 'manual';
@@ -28,6 +29,16 @@ const router = createRouter({
 });
 
 setRouter(router);
+
+// The server wrote the title and the canonical address of the first page: moving to another page must not
+// keep them, share menus on phones send the canonical address. A page with its own title sets it when it opens.
+router.afterEach((to, from, failure) => {
+    if (failure) return;
+    const page = canonicalPath(to.path);
+    const link = document.querySelector('link[rel="canonical"]');
+    if (link) link.href = window.location.origin + page;
+    if (from.matched.length && canonicalPath(from.path) !== page) document.title = 'ZenPak';
+});
 
 router.onError((error, to) => {
     recoverRouteChunkError(error, to && to.fullPath);
