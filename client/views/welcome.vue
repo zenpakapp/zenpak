@@ -1,5 +1,5 @@
 <template>
-    <HreflangLinks :href="canonicalBase + $route.path" />
+    <HreflangLinks :href="canonicalBase + '/'" />
     <div id="lpWelcomeContainer">
         <section class="lpWelcomeHero">
             <div class="lpContainer lpWelcomeHeroInner">

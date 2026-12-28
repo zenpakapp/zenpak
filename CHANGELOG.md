@@ -23,6 +23,7 @@ All notable changes to ZenPak are documented here, by month. The [commit history
 - **Help page** — public `/help` in four languages, with a link per question; replaces the help dialog
 - **What's new page** — public `/changelog` in four languages, with a dot in the account menu until it is read
 - **French pages** — pricing, terms, privacy and legal
+- **Search engines** — public pages have their own title, description and canonical address; `/sitemap.xml` and `/robots.txt` added
 - **Filters** — grouped chips on Discover and on public profiles
 - **Loading** — skeletons on slow public pages
 

@@ -1,6 +1,6 @@
 // The pages the server renders itself (pricing, privacy, terms, legal) come in English and French. The English
-// template is the reference and holds the head and the style; the French file holds only its <title> and its
-// <body>, so the style exists once. English is the default: only French has a translation for now.
+// template is the reference and holds the head and the style; the French file holds only its <title>, its
+// description and its <body>, so the style exists once. English is the default: only French has a translation for now.
 const fs = require('fs');
 const path = require('path');
 
@@ -26,16 +26,18 @@ function loadFrenchPages(dir) {
     return pages;
 }
 
-// The English head with the French title and language, then the French body.
+// The English head with the French title, description and language, then the French body.
 function composeFrench(english, french) {
     const title = french.match(/<title>[\s\S]*?<\/title>/);
+    const description = french.match(/<meta name="description"[^>]*>/);
     const bodyAt = french.indexOf('<body>');
     const headEnd = english.indexOf('<body>');
-    if (!title || bodyAt === -1 || headEnd === -1) return english;
+    if (!title || !description || bodyAt === -1 || headEnd === -1) return english;
     const head = english
         .slice(0, headEnd)
         .replace('<html lang="en">', '<html lang="fr">')
-        .replace(/<title>[\s\S]*?<\/title>/, () => title[0]);
+        .replace(/<title>[\s\S]*?<\/title>/, () => title[0])
+        .replace(/<meta name="description"[^>]*>/, () => description[0]);
     return `${head}${french.slice(bodyAt).trimEnd()}\n</html>\n`;
 }
 

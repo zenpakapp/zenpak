@@ -7,5 +7,9 @@
   "consumable": "Verbrauchsmaterial",
   "baseWeight": "Basisgewicht",
   "packWeight": "Gepackter Rucksack",
-  "description": "Beschreibung"
+  "description": "Beschreibung",
+  "homeTitle": "Rucksack bereit. Geh unbeschwert.",
+  "homeDescription": "Open-Source-Ausrüstungslisten für deine Outdoor-Touren. Gewicht im Blick, Tour für Tour packen, mit der Community teilen. Im Kern kostenlos.",
+  "communityTitle": "Ausrüstungslisten der Community",
+  "communityDescription": "Entdecke die Ausrüstungslisten, die die Community auf ZenPak teilt, und finde Ideen für dein nächstes Outdoor-Abenteuer."
 }

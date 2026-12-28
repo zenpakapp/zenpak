@@ -7,5 +7,9 @@
   "consumable": "Consommable",
   "baseWeight": "Poids de base",
   "packWeight": "Sac chargé",
-  "description": "Description"
+  "description": "Description",
+  "homeTitle": "Préparez votre sac, partez l'esprit léger",
+  "homeDescription": "Listes de matériel open source pour vos sorties en plein air. Suivez le poids, préparez chaque départ, partagez avec la communauté. L'essentiel est gratuit.",
+  "communityTitle": "Listes de matériel de la communauté",
+  "communityDescription": "Parcourez les listes de matériel que la communauté partage sur ZenPak et trouvez des idées pour votre prochaine sortie en plein air."
 }

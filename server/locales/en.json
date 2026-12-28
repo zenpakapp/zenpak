@@ -7,5 +7,9 @@
   "consumable": "Consumable",
   "baseWeight": "Base Weight",
   "packWeight": "Loaded Pack",
-  "description": "Description"
+  "description": "Description",
+  "homeTitle": "Pack ready. Leave light.",
+  "homeDescription": "Open-source gear lists for outdoor trips. Track weight, pack trip by trip, share with the community. Free core, hosted at zenpak.app.",
+  "communityTitle": "Community gear lists",
+  "communityDescription": "Browse the gear lists the community shares on ZenPak, and find ideas for your next outdoor trip."
 }
