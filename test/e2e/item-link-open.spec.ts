@@ -66,3 +66,24 @@ test("the detail view link opens in a new tab without referrer", async ({
   await expect(link).toHaveAttribute("href", "https://example.com/tent");
   await expect(link).toHaveAttribute("rel", "noopener noreferrer");
 });
+
+test("the link button and dialog say whether the item has a link", async ({
+  page,
+}) => {
+  const row = await openEditor(page, "https://example.com/tent");
+  const withLink = row.locator(".lpLink");
+  await expect(withLink).toHaveAttribute("title", "Edit or open the link");
+  await expect(withLink).toHaveAccessibleName("Edit or open the link");
+  await withLink.click();
+  await expect(page.locator("#itemLinkDialog h2")).toHaveText(
+    "Edit this item's link",
+  );
+  await page.locator("#itemLinkDialog .close").click();
+
+  const withoutLink = page.locator('li.lpItem[data-item-id="4"] .lpLink');
+  await expect(withoutLink).toHaveAttribute("title", "Add a link");
+  await withoutLink.click();
+  await expect(page.locator("#itemLinkDialog h2")).toHaveText(
+    "Add a link for this item",
+  );
+});

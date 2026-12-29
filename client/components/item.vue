@@ -32,7 +32,7 @@
         </span>
         <span v-if="!isPackingMode" ref="actions" class="lpActionsCell" role="toolbar" tabindex="0" :aria-label="$t('item.rowActionsLabel')" @focus.self="enterActions" @focusin="onActionsFocusIn" @focusout="onActionsFocusOut" @keydown="onActionsKeydown">
             <button type="button" class="lpActionBtn lpCamera" tabindex="-1" :title="$t('item.imageTitle')" :aria-label="$t('item.imageTitle')" @click="updateItemImage"><icon name="camera" /></button>
-            <button type="button" class="lpActionBtn lpLink" tabindex="-1" :class="{lpActive: item.url}" :title="$t('item.linkTitle')" :aria-label="$t('item.linkTitle')" @click="updateItemLink"><icon name="link" /></button>
+            <button type="button" class="lpActionBtn lpLink" tabindex="-1" :class="{lpActive: item.url}" :title="linkLabel" :aria-label="linkLabel" @click="updateItemLink"><icon name="link" /></button>
             <button v-if="library.optionalFields['worn']" type="button" class="lpActionBtn lpWorn" tabindex="-1" :class="{lpActive: categoryItem.worn}" :title="categoryItem.consumable ? $t('item.wornBlocked') : $t('item.wornTitle')" :aria-label="$t('item.wornTitle')" :aria-pressed="!!categoryItem.worn" :aria-disabled="!!categoryItem.consumable" @click="toggleWorn"><icon name="shirt" :filled="!!categoryItem.worn" /></button>
             <button v-if="library.optionalFields['consumable']" type="button" class="lpActionBtn lpConsumable" tabindex="-1" :class="{lpActive: categoryItem.consumable}" :title="categoryItem.worn ? $t('item.consumableBlocked') : $t('item.consumableTitle')" :aria-label="$t('item.consumableTitle')" :aria-pressed="!!categoryItem.consumable" :aria-disabled="!!categoryItem.worn" @click="toggleConsumable"><icon name="utensils" :filled="!!categoryItem.consumable" /></button>
             <button type="button" tabindex="-1" :class="'lpSprite lpActionBtn lpStar lpStar' + categoryItem.star" :title="ratingLabel" :aria-label="ratingLabel" @click="cycleStar" />
@@ -125,6 +125,9 @@ export default {
         },
         itemLabel() {
             return this.item.name || this.$t('gearroom.unnamedItem');
+        },
+        linkLabel() {
+            return this.item.url ? this.$t('item.linkTitleEdit') : this.$t('item.linkTitle');
         },
         // "Rate this item", plus the current rating when there is one: the icon is stars, not a colour.
         ratingLabel() {

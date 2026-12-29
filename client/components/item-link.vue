@@ -1,6 +1,6 @@
 <template>
     <modal id="itemLinkDialog" :shown="shown" @hide="shown = false">
-        <h2>{{ $t('item.linkDialogTitle') }}</h2>
+        <h2>{{ item && item.url ? $t('item.linkDialogTitleEdit') : $t('item.linkDialogTitle') }}</h2>
         <form id="itemLinkForm" @submit.prevent="addLink">
             <div class="lpModalBody">
                 <div>
