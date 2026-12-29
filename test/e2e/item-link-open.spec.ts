@@ -87,3 +87,16 @@ test("the link button and dialog say whether the item has a link", async ({
     "Add a link for this item",
   );
 });
+
+test("the photo button says whether the item has a photo", async ({ page }) => {
+  const library = createEditorLibrary(4, 2);
+  library.items[0].imageUrl = "https://example.com/tent.jpg";
+  await mockSuccessfulEditorInitialization(page, library);
+  await page.goto(testRoot);
+  const withPhoto = page.locator('li.lpItem[data-item-id="3"] .lpCamera');
+  await expect(withPhoto).toHaveAttribute("title", "Change or remove the photo");
+  await expect(withPhoto).toHaveAccessibleName("Change or remove the photo");
+  await expect(
+    page.locator('li.lpItem[data-item-id="4"] .lpCamera'),
+  ).toHaveAttribute("title", "Upload a photo or use a photo from the web");
+});

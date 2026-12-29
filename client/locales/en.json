@@ -1098,6 +1098,7 @@
     "namePlaceholder": "Name",
     "descriptionPlaceholder": "Description",
     "imageTitle": "Upload a photo or use a photo from the web",
+    "imageTitleEdit": "Change or remove the photo",
     "linkTitle": "Add a link",
     "linkTitleEdit": "Edit or open the link",
     "metaTitle": "Edit brand, type and tags",

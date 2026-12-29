@@ -955,6 +955,7 @@
     "namePlaceholder": "Nom",
     "descriptionPlaceholder": "Description",
     "imageTitle": "Ajouter une photo ou utiliser une photo du web",
+    "imageTitleEdit": "Changer ou retirer la photo",
     "linkTitle": "Ajouter un lien",
     "linkTitleEdit": "Modifier ou ouvrir le lien",
     "metaTitle": "Modifier la marque, le type et les tags",
