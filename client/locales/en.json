@@ -1192,6 +1192,7 @@
     "linkPlaceholder": "https://example.com/gear-item",
     "linkButtonSave": "Save link",
     "linkButtonCancel": "Cancel",
+    "linkOpensNewTab": "(opens in a new tab)",
     "metaDialogTitle": "Edit gear details",
     "metaLabelBrand": "Brand",
     "metaLabelType": "Type",

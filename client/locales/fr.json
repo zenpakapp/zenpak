@@ -1049,6 +1049,7 @@
     "linkPlaceholder": "https://example.com/gear-item",
     "linkButtonSave": "Enregistrer le lien",
     "linkButtonCancel": "Annuler",
+    "linkOpensNewTab": "(s'ouvre dans un nouvel onglet)",
     "metaDialogTitle": "Éditer les détails de l'équipement",
     "metaLabelBrand": "Marque",
     "metaLabelType": "Type",

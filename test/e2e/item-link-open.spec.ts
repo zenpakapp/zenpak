@@ -1,0 +1,68 @@
+import { test, expect } from "@playwright/test";
+
+import {
+  createEditorLibrary,
+  mockSuccessfulEditorInitialization,
+} from "./editor-fixture";
+import { testRoot } from "./utils";
+
+// The owner can open an item's link from the editor (lighterpack#144): the link dialog shows a
+// link to the typed address, in a new tab, when it is an http(s) address. The item detail view
+// follows the same rule, so a "javascript:" address is never a link.
+test.use({ locale: "en-US", viewport: { width: 1280, height: 900 } });
+
+async function openEditor(page, url) {
+  const library = createEditorLibrary(4, 2);
+  library.items[0].url = url;
+  await mockSuccessfulEditorInitialization(page, library);
+  await page.goto(testRoot);
+  const row = page.locator('li.lpItem[data-item-id="3"]');
+  await row.waitFor();
+  return row;
+}
+
+test("the link dialog opens the typed address in a new tab", async ({
+  page,
+}) => {
+  const row = await openEditor(page, "https://example.com/tent");
+  await row.locator(".lpLink").click();
+  const dialog = page.locator("#itemLinkDialog");
+  const open = dialog.locator("a.itemLinkOpen");
+
+  await expect(open).toHaveAttribute("href", "https://example.com/tent");
+  await expect(open).toHaveAttribute("target", "_blank");
+  await expect(open).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(open).toHaveAccessibleName(
+    /View product page.*opens in a new tab/,
+  );
+
+  // Reached with Tab from the field.
+  await dialog.locator("#itemLink").focus();
+  await page.keyboard.press("Tab");
+  await expect(open).toBeFocused();
+
+  // It follows the field, before the address is saved.
+  await dialog.locator("#itemLink").fill("  https://example.org/stove  ");
+  await expect(open).toHaveAttribute("href", "https://example.org/stove");
+  await dialog.locator("#itemLink").fill("javascript:alert(1)");
+  await expect(open).toHaveCount(0);
+  await dialog.locator("#itemLink").fill("");
+  await expect(open).toHaveCount(0);
+});
+
+test("the detail view links only to an http(s) address", async ({ page }) => {
+  const row = await openEditor(page, "javascript:alert(1)");
+  await row.locator(".lpHandleCell").dblclick();
+  await expect(page.locator(".itemDetailSectionLabel").first()).toBeVisible();
+  await expect(page.locator("a.itemDetailLink")).toHaveCount(0);
+});
+
+test("the detail view link opens in a new tab without referrer", async ({
+  page,
+}) => {
+  const row = await openEditor(page, "https://example.com/tent");
+  await row.locator(".lpHandleCell").dblclick();
+  const link = page.locator("a.itemDetailLink");
+  await expect(link).toHaveAttribute("href", "https://example.com/tent");
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+});
