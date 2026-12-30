@@ -13,7 +13,10 @@
                     <button type="button" class="lpMoveBtn lpMoveCategoryDown" :disabled="categoryIndex < 0 || categoryIndex >= categoryCount - 1" :title="$t('misc.moveCategoryDown')" :aria-label="$t('misc.moveCategoryDown')" @click="moveCategory(1)"><icon name="chevron-down" :size="12" /></button>
                 </span>
                 <span v-if="library.optionalFields['price']" class="lpPriceCell">{{ $t('public.price') }}</span>
-                <span class="lpWeightCell">{{ $t('public.weight') }} <span class="lpHeaderUnit">({{ library.itemUnit }})</span></span>
+                <span class="lpWeightCell">
+                    <button v-if="!isPackingMode && itemContainers.length > 1" type="button" class="lpSortWeight" :title="sortByWeightLabel" :aria-label="sortByWeightLabel" @click="sortByWeight">{{ $t('public.weight') }} <span class="lpHeaderUnit">({{ library.itemUnit }})</span><icon name="sort-desc" :size="12" class="lpSortWeightIcon" /></button>
+                    <template v-else>{{ $t('public.weight') }} <span class="lpHeaderUnit">({{ library.itemUnit }})</span></template>
+                </span>
                 <span class="lpQtyCell">{{ $t('public.qty') }}</span>
                 <span class="lpRemoveCell"><a v-if="!isPackingMode" class="lpRemove lpRemoveCategory" role="button" tabindex="0" :title="$t('misc.deleteCategory')" @click="removeCategory(category)" @keydown.enter="removeCategory(category)" @keydown.space.prevent="removeCategory(category)"><icon name="x" :size="12" /></a></span>
             </li>
@@ -125,6 +128,12 @@ export default {
         },
         categoryCount() {
             return this.categoryIds.length;
+        },
+        categoryLabel() {
+            return this.category.name || this.$t('gearroom.unnamed');
+        },
+        sortByWeightLabel() {
+            return this.$t('misc.sortByWeight', { name: this.categoryLabel });
         },
         itemContainers() {
             return this.category.categoryItems
@@ -268,6 +277,24 @@ export default {
         updateCategoryName(evt) {
             this.$store.commit('updateCategoryName', { id: this.category.id, name: evt.target.value });
         },
+        // A one-shot sort, saved like a drag, that the alert can undo.
+        sortByWeight() {
+            const categoryId = this.category.id;
+            const itemIds = this.category.categoryItems.map(({ itemId }) => itemId);
+            this.$store.commit('sortCategoryByWeight', { categoryId });
+            const sorted = this.category.categoryItems.map(({ itemId }) => itemId);
+            const name = this.categoryLabel;
+            if (sorted.every((id, index) => id === itemIds[index])) {
+                showGlobalAlert(this.$t('misc.categoryAlreadySorted', { name }));
+                return;
+            }
+            showGlobalAlert(this.$t('misc.categorySorted', { name }), {
+                action: {
+                    label: this.$t('misc.undo'),
+                    handler: () => this.$store.commit('restoreCategoryOrder', { categoryId, itemIds }),
+                },
+            });
+        },
         removeCategory(category) {
             const { library } = this.$store.state;
             const list = library.findListWithCategoryById(category.id);
@@ -324,6 +351,43 @@ export default {
     align-items: center;
     display: flex;
     flex: 0 0 auto;
+}
+
+// The weight header sorts the category: it reads as the header it is, and shows it is a button on
+// hover and focus.
+.lpSortWeight {
+    align-items: center;
+    background: none;
+    border: none;
+    border-radius: $radius-md;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    gap: $space-4;
+    padding: 0 $space-4;
+
+    // A visible sign that the header sorts, in both themes: the border colour is too close to the
+    // dark header to show a hover, the accent text is not.
+    .lpSortWeightIcon {
+        color: $color-text-muted;
+        flex: 0 0 auto;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background: $color-border;
+        color: $color-accent-text;
+
+        .lpSortWeightIcon {
+            color: inherit;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-accent;
+        outline-offset: 1px;
+    }
 }
 
 .lpMoveBtn {
