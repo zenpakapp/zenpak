@@ -283,6 +283,8 @@
     "option": "Option",
     "downloadCsv": "Exporter en CSV",
     "copyList": "Copier la liste",
+    "copyCategoryLink": "Copier le lien vers « {name} »",
+    "linkCopied": "Lien copié",
     "copying": "Copie en cours…",
     "copied": "Copié !",
     "copyOwnList": "Vous ne pouvez pas copier votre propre liste.",

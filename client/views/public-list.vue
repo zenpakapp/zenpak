@@ -214,14 +214,23 @@
                 </div>
             </aside>
 
+            <p class="lpSrOnly" role="status">
+                {{ copiedAnchor ? $t('public.linkCopied') : '' }}
+            </p>
+
             <!-- Items par catégorie -->
             <section class="lpPublicListCategories">
-                <div v-for="category in categoriesWithColors" :key="category.id || category.name" class="lpPublicListCategory">
+                <div v-for="category in categoriesWithColors" :id="category.anchor" :key="category.id || category.name" class="lpPublicListCategory">
                     <div class="lpPublicListCategoryHeader">
-                        <h2>
-                            <span class="lpPublicListCategorySwatch" :style="{ background: category.color }" />
-                            {{ category.name }}
-                        </h2>
+                        <div class="lpPublicListCategoryTitle">
+                            <h2>
+                                <span class="lpPublicListCategorySwatch" :style="{ background: category.color }" />
+                                {{ category.name }}
+                            </h2>
+                            <button type="button" class="lpPublicListAnchor noprint" :title="copyAnchorLabel(category)" :aria-label="copyAnchorLabel(category)" @click="copyAnchor(category)">
+                                <icon :name="copiedAnchor === category.anchor ? 'check' : 'link'" :size="14" />
+                            </button>
+                        </div>
                         <div class="lpPublicListCategoryTotals">
                             <span v-if="publicFields.price">{{ currencySymbol }}{{ formatPrice(category.subtotalPrice) }}</span>
                             <span><strong>{{ displayWeight(category.subtotalWeight) }}</strong> {{ totalUnit }}</span>
@@ -276,6 +285,7 @@ import { UGC_REL, SPONSORED_REL } from '../utils/linkify';
 
 const weightUtils = require('../utils/weight.js');
 const colorUtils = require('../utils/color.js');
+const { slugify, categoryAnchors } = require('../utils/category-anchor.js');
 const { donutDatasetStyle, donutOptions } = require('../services/donut-settings');
 
 let chartModulePromise = null;
@@ -309,6 +319,7 @@ export default {
     data() {
         return {
             isLoading: true,
+            copiedAnchor: '',
             error: null,
             errorType: null,
             username: null,
@@ -394,11 +405,13 @@ export default {
             return this.categoryViews.categoriesWithColors;
         },
         categoryViews() {
+            const anchors = categoryAnchors(this.categories.map((cat) => cat.name));
             const chartCategories = [];
             const categoriesWithColors = this.categories.map((cat, i) => {
                 const category = {
                     ...cat,
                     color: colorUtils.rgbToString(colorUtils.getColor(i)),
+                    anchor: anchors[i],
                 };
                 if (category.subtotalWeight > 0) chartCategories.push(category);
                 return category;
@@ -407,6 +420,13 @@ export default {
         },
     },
     watch: {
+        '$route.hash': function onHashChange() {
+            this.scrollToAnchor();
+        },
+        // The page is drawn once the list has arrived, too late for the browser's own jump.
+        isLoading() {
+            this.$nextTick(this.scrollToAnchor);
+        },
         categories() {
             this.$nextTick(() => {
                 this.$nextTick(() => {
@@ -461,6 +481,31 @@ export default {
     },
     methods: {
         tierLabel,
+        copyAnchorLabel(category) {
+            return this.$t('public.copyCategoryLink', { name: category.name || this.$t('gearroom.unnamed') });
+        },
+        async copyAnchor(category) {
+            const url = new URL(window.location.pathname, window.location.origin);
+            url.hash = category.anchor;
+            try {
+                await navigator.clipboard.writeText(url.href);
+            } catch (err) {
+                // No clipboard access (insecure address): the address bar gets the link instead.
+                this.$router.replace({ path: this.$route.path, query: this.$route.query, hash: `#${category.anchor}` });
+                return;
+            }
+            this.copiedAnchor = category.anchor;
+            clearTimeout(this.copiedTimer);
+            this.copiedTimer = setTimeout(() => { this.copiedAnchor = ''; }, FEEDBACK_MS);
+        },
+        // Exact anchor first, then the hash read as a name (#Clothing).
+        scrollToAnchor() {
+            const hash = this.$route.hash.slice(1);
+            if (!hash) return;
+            const anchors = this.categoriesWithColors.map((category) => category.anchor);
+            const anchor = anchors.includes(hash) ? hash : anchors.find((a) => a === slugify(hash));
+            if (anchor) document.getElementById(anchor).scrollIntoView();
+        },
         setDisplayUnit(unit) {
             this.totalUnit = unit;
             localStorage.setItem('lpGuestUnit', unit);

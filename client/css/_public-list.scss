@@ -408,6 +408,35 @@ $public-chart-table-width: 420px;
     padding-bottom: $space-6;
 }
 
+.lpPublicListCategoryTitle {
+    align-items: center;
+    display: flex;
+    gap: $space-8;
+    min-width: 0;
+}
+
+.lpPublicListAnchor {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-radius: $radius-md;
+    color: $color-text-muted;
+    cursor: pointer;
+    line-height: 0;
+    // 14px icon + 2 x 5px = a 24px target (WCAG 2.5.8).
+    padding: 5px; // space-exempt: completes a 24px target
+
+    &:hover,
+    &:focus-visible {
+        color: $color-accent-text;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-accent;
+        outline-offset: 1px;
+    }
+}
+
 .lpPublicListCategory h2 {
     align-items: center;
     display: flex;

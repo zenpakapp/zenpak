@@ -62,6 +62,7 @@ async function runLegacyView(req, res, view) {
 }
 
 const weightUtils = require('../client/utils/weight.js');
+const { categoryAnchors } = require('../client/utils/category-anchor.js');
 const { formatDisplayPrice } = require('../client/utils/currency.js');
 const { renderLibraryTotals, renderUnitSelect } = require('./list-totals-view.js');
 
@@ -213,6 +214,7 @@ router.get('/r/:id', (req, res) => {
             optionalFields: library.optionalFields,
             unitSelectTemplate: templates.t_unitSelect,
             currencySymbol: library.currencySymbol,
+            namedAnchors: true,
         });
 
         const t = serverLocales[resolveLocale(req)];
@@ -528,7 +530,7 @@ const renderItem = function (item, args) {
     return Mustache.render(args.itemTemplate, out);
 };
 
-const renderCategory = function (category, args) {
+const renderCategory = function (category, anchor, args) {
     let items = '';
     for (const categoryItem of Object.values(category.categoryItems || {})) {
         const item = category.library.getItemById(categoryItem.itemId);
@@ -545,7 +547,7 @@ const renderCategory = function (category, args) {
     category.subtotalWeightDisplay = weightUtils.MgToWeight(category.subtotalWeight, args.totalUnit);
     category.subtotalPriceDisplay = formatDisplayPrice(category.subtotalPrice || 0, args.currencySymbol);
     const temp = {
-        ...category, items, subtotalUnit: args.totalUnit, showPrices: args.showPrices,
+        ...category, anchor, items, subtotalUnit: args.totalUnit, showPrices: args.showPrices,
     };
 
     return Mustache.render(args.categoryTemplate, temp);
@@ -558,12 +560,14 @@ const renderList = function (list, args) {
     args.showPrices = Boolean(list.library.optionalFields.price && shared.price);
     args.showImages = Boolean(list.library.optionalFields.images && shared.images);
     args.showLinks = Boolean(shared.links);
-    let out = '';
-    for (const categoryId of Object.values(list.categoryIds || {})) {
-        const category = list.library.getCategoryById(categoryId);
-        if (category) out += renderCategory(category, args);
-    }
-    return out;
+    const categories = Object.values(list.categoryIds || {})
+        .map((categoryId) => list.library.getCategoryById(categoryId))
+        .filter(Boolean);
+    // Named anchors on /r/ only: the embed goes into another site, where they could clash.
+    const anchors = args.namedAnchors
+        ? categoryAnchors(categories.map((category) => category.name))
+        : categories.map((category) => category.id);
+    return categories.map((category, i) => renderCategory(category, anchors[i], args)).join('');
 };
 
 var renderLibrary = function (library, args) {

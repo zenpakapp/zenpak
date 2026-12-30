@@ -24,6 +24,8 @@ const router = createRouter({
     scrollBehavior(to) {
         // A link to one question of the help (/help#import) opens on it.
         if (to.path === '/help' && to.hash) return { el: to.hash, top: 24 };
+        // A category anchor on a public list: the page scrolls to it once it is drawn.
+        if (to.path.startsWith('/p/') && to.hash) return false;
         return { top: 0 };
     },
 });
