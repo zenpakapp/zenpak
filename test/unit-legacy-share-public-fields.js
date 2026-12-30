@@ -80,11 +80,13 @@ function publish() {
     };
 }
 
-async function embed() {
+const embed = () => render('/e/:id');
+
+async function render(path) {
     const router = require('../server/views.js');
     // The templates are read from disk when the module loads: wait until they are there.
     await new Promise((resolve) => { setTimeout(resolve, 500); });
-    const route = router.stack.find((layer) => layer.route && layer.route.path === '/e/:id' && layer.route.methods.get);
+    const route = router.stack.find((layer) => layer.route && layer.route.path === path && layer.route.methods.get);
     let body = null;
     await new Promise((resolve) => {
         const req = { params: { id: 'ext-1' }, cookies: {}, headers: {}, get() { return ''; } };
@@ -96,7 +98,7 @@ async function embed() {
         route.route.stack[0].handle(req, res);
     });
     // The rendered list is escape()d into the embed script.
-    return unescape(body);
+    return path === '/e/:id' ? unescape(body) : body;
 }
 
 (async () => {
@@ -128,6 +130,10 @@ async function embed() {
     assert.ok(!html.includes('lpPriceCell'), 'the owner display toggle still hides the price');
     assert.ok(!html.includes('class="lpItemImage"'), 'the owner display toggle still hides the images');
     assert.ok(original);
+
+    // /r/ anchors a category by its name (lighterpack#201); the embed keeps its own ids.
+    assert.ok((await render('/r/:id')).includes('<li class="lpCategory" id="category">'), '/r/ anchors by name');
+    assert.ok(!html.includes('id="category"'), 'the embed keeps the category id');
 
     // A category colour is forced to numbers, so it cannot add CSS declarations.
     fields = { price: true, images: true, links: true };
