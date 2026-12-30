@@ -57,7 +57,7 @@ function trimUrl(raw) {
     return url;
 }
 
-function isHttpUrl(value) {
+export function isHttpUrl(value) {
     try {
         const url = new URL(value);
         return (url.protocol === 'http:' || url.protocol === 'https:') && Boolean(url.hostname);
