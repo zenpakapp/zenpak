@@ -6,103 +6,109 @@
                 {{ chartReadout }}
             </p>
         </div>
-        <div ref="totals" class="lpTotalsContainer">
+        <div ref="totals" class="lpTotalsContainer" :class="{ lpTotalsThree: categoryColumns.length > 1 && !library.optionalFields['price'] }">
             <button type="button" class="lpCategoriesToggle" :aria-expanded="categoriesOpen ? 'true' : 'false'" @click="categoriesOpen = !categoriesOpen">
                 {{ $t('list.categoriesToggle', { count: categories.length }) }}
             </button>
-            <ul class="lpTotals lpTable lpDataTable" :class="{ lpCategoriesFolded: !categoriesOpen }">
-                <li class="lpRow lpHeader">
-                    <span class="lpCell">&nbsp;</span>
-                    <span class="lpCell">
-                        {{ $t('public.category') }}
-                    </span>
-                    <span v-if="library.optionalFields['price']" class="lpCell">
-                        {{ $t('public.price') }}
-                    </span>
-                    <span class="lpCell lpNumber">
-                        {{ $t('public.weight') }}
-                    </span>
-                    <span class="lpCell" />
-                </li>
-                <li v-for="category in categories" :key="category.id" :class="{'hover': hoveredCategoryId === category.id, 'lpTotalCategory lpRow': true}">
-                    <span class="lpCell lpLegendCell">
-                        <colorPicker v-if="category.displayColor && category.subtotalWeight > 0" :color="colorToHex(category.displayColor)" @colorChange="updateColor(category, $event)" />
-                    </span>
-                    <span class="lpCell">
-                        {{ category.name }}
-                    </span>
-                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber">
-                        {{ displayPrice(category.subtotalPrice, library.currencySymbol) }}
-                    </span>
-                    <span class="lpCell lpNumber">
-                        <span class="lpDisplaySubtotal" :mg="category.subtotalWeight">{{ displayWeight(category.subtotalWeight, displayUnit) }}</span>
-                    </span>
-                    <span class="lpCell lpSummaryWeightUnit">{{ displayUnit }}</span>
-                </li>
-                <li class="lpRow lpFooter lpTotal">
-                    <span class="lpCell" />
-                    <span class="lpCell lpSubtotal" :title="list.totalQty + ' ' + $t('public.items')">
-                        {{ $t('public.total') }}
-                    </span>
-                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpSubtotal" :title="list.totalQty + ' ' + $t('public.items')">
-                        {{ displayPrice(list.totalPrice, library.currencySymbol) }}
-                    </span>
-                    <span class="lpCell lpNumber lpSubtotal">
-                        <span class="lpTotalValue" :title="list.totalQty + ' ' + $t('public.items')">
-                            {{ displayWeight(list.totalWeight, displayUnit) }}
+            <div class="lpTotals lpTable lpDataTable" :class="{ lpCategoriesFolded: !categoriesOpen }">
+                <div class="lpTotalsCategories">
+                    <ul v-for="(column, index) in categoryColumns" :key="index" class="lpTotalsGroup">
+                        <li class="lpRow lpHeader">
+                            <span class="lpCell">&nbsp;</span>
+                            <span class="lpCell">
+                                {{ $t('public.category') }}
+                            </span>
+                            <span v-if="library.optionalFields['price']" class="lpCell">
+                                {{ $t('public.price') }}
+                            </span>
+                            <span class="lpCell lpNumber">
+                                {{ $t('public.weight') }}
+                            </span>
+                            <span class="lpCell" />
+                        </li>
+                        <li v-for="category in column" :key="category.id" :class="{'hover': hoveredCategoryId === category.id, 'lpTotalCategory lpRow': true}">
+                            <span class="lpCell lpLegendCell">
+                                <colorPicker v-if="category.displayColor && category.subtotalWeight > 0" :color="colorToHex(category.displayColor)" @colorChange="updateColor(category, $event)" />
+                            </span>
+                            <span class="lpCell">
+                                {{ category.name }}
+                            </span>
+                            <span v-if="library.optionalFields['price']" class="lpCell lpNumber">
+                                {{ displayPrice(category.subtotalPrice, library.currencySymbol) }}
+                            </span>
+                            <span class="lpCell lpNumber">
+                                <span class="lpDisplaySubtotal" :mg="category.subtotalWeight">{{ displayWeight(category.subtotalWeight, displayUnit) }}</span>
+                            </span>
+                            <span class="lpCell lpSummaryWeightUnit">{{ displayUnit }}</span>
+                        </li>
+                    </ul>
+                </div>
+                <ul class="lpTotalsGroup lpTotalsWeights">
+                    <li class="lpRow lpFooter lpTotal">
+                        <span class="lpCell" />
+                        <span class="lpCell lpSubtotal" :title="list.totalQty + ' ' + $t('public.items')">
+                            {{ $t('public.total') }}
                         </span>
-                    </span>
-                    <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
-                </li>
-                <li v-if="list.totalWornWeight" data-weight-type="worn" class="lpRow lpFooter lpBreakdown lpWornWeight">
-                    <span class="lpCell" />
-                    <span class="lpCell lpSubtotal">
-                        {{ $t('public.worn') }}
-                    </span>
-                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
-                    <span class="lpCell lpNumber lpSubtotal">
-                        <span class="lpDisplaySubtotal" :mg="list.totalWornWeight">{{ displayWeight(list.totalWornWeight, displayUnit) }}</span>
-                    </span>
-                    <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
-                </li>
-                <li v-if="list.totalWornWeight && list.totalConsumableWeight" data-weight-type="pack" class="lpRow lpFooter lpBreakdown lpPackWeight">
-                    <span class="lpCell" />
-                    <span class="lpCell lpSubtotal">
-                        {{ $t('public.packWeight') }}
-                    </span>
-                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
-                    <span class="lpCell lpNumber lpSubtotal">
-                        <span class="lpDisplaySubtotal" :mg="list.totalPackWeight">{{ displayWeight(list.totalPackWeight, displayUnit) }}</span>
-                    </span>
-                    <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
-                </li>
-                <li v-if="list.totalConsumableWeight" data-weight-type="consumable" class="lpRow lpFooter lpBreakdown lpConsumableWeight">
-                    <span class="lpCell" />
-                    <span class="lpCell lpSubtotal">
-                        {{ $t('public.consumable') }}
-                    </span>
-                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpSubtotal">
-                        {{ displayPrice(list.totalConsumablePrice, library.currencySymbol) }}
-                    </span>
-                    <span class="lpCell lpNumber lpSubtotal">
-                        <span class="lpDisplaySubtotal" :mg="list.totalConsumableWeight">{{ displayWeight(list.totalConsumableWeight, displayUnit) }}</span>
-                    </span>
-                    <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
-                </li>
-                <li v-if="list.totalWornWeight || list.totalConsumableWeight" data-weight-type="base" class="lpRow lpFooter lpBreakdown lpBaseWeight">
-                    <span class="lpCell" />
-                    <span class="lpCell lpSubtotal">
-                        {{ $t('public.baseWeight') }}
-                    </span>
-                    <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
-                    <span class="lpCell lpNumber lpSubtotal">
-                        <span class="lpDisplaySubtotal" :mg="list.totalBaseWeight">
-                            {{ displayWeight(list.totalBaseWeight, displayUnit) }}
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpSubtotal" :title="list.totalQty + ' ' + $t('public.items')">
+                            {{ displayPrice(list.totalPrice, library.currencySymbol) }}
                         </span>
-                    </span>
-                    <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
-                </li>
-            </ul>
+                        <span class="lpCell lpNumber lpSubtotal">
+                            <span class="lpTotalValue" :title="list.totalQty + ' ' + $t('public.items')">
+                                {{ displayWeight(list.totalWeight, displayUnit) }}
+                            </span>
+                        </span>
+                        <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
+                    </li>
+                    <li v-if="list.totalWornWeight" data-weight-type="worn" class="lpRow lpFooter lpBreakdown lpWornWeight">
+                        <span class="lpCell" />
+                        <span class="lpCell lpSubtotal">
+                            {{ $t('public.worn') }}
+                        </span>
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
+                        <span class="lpCell lpNumber lpSubtotal">
+                            <span class="lpDisplaySubtotal" :mg="list.totalWornWeight">{{ displayWeight(list.totalWornWeight, displayUnit) }}</span>
+                        </span>
+                        <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
+                    </li>
+                    <li v-if="list.totalWornWeight && list.totalConsumableWeight" data-weight-type="pack" class="lpRow lpFooter lpBreakdown lpPackWeight">
+                        <span class="lpCell" />
+                        <span class="lpCell lpSubtotal">
+                            {{ $t('public.packWeight') }}
+                        </span>
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
+                        <span class="lpCell lpNumber lpSubtotal">
+                            <span class="lpDisplaySubtotal" :mg="list.totalPackWeight">{{ displayWeight(list.totalPackWeight, displayUnit) }}</span>
+                        </span>
+                        <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
+                    </li>
+                    <li v-if="list.totalConsumableWeight" data-weight-type="consumable" class="lpRow lpFooter lpBreakdown lpConsumableWeight">
+                        <span class="lpCell" />
+                        <span class="lpCell lpSubtotal">
+                            {{ $t('public.consumable') }}
+                        </span>
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpSubtotal">
+                            {{ displayPrice(list.totalConsumablePrice, library.currencySymbol) }}
+                        </span>
+                        <span class="lpCell lpNumber lpSubtotal">
+                            <span class="lpDisplaySubtotal" :mg="list.totalConsumableWeight">{{ displayWeight(list.totalConsumableWeight, displayUnit) }}</span>
+                        </span>
+                        <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
+                    </li>
+                    <li v-if="list.totalWornWeight || list.totalConsumableWeight" data-weight-type="base" class="lpRow lpFooter lpBreakdown lpBaseWeight">
+                        <span class="lpCell" />
+                        <span class="lpCell lpSubtotal">
+                            {{ $t('public.baseWeight') }}
+                        </span>
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
+                        <span class="lpCell lpNumber lpSubtotal">
+                            <span class="lpDisplaySubtotal" :mg="list.totalBaseWeight">
+                                {{ displayWeight(list.totalBaseWeight, displayUnit) }}
+                            </span>
+                        </span>
+                        <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
+                    </li>
+                </ul>
+            </div>
             <div v-if="$slots.default" class="lpTotalsActions">
                 <slot />
             </div>
@@ -121,6 +127,8 @@ import { useUtils } from '../composables/useUtils';
 const colorUtils = require('../utils/color.js');
 
 const { displayWeight, displayPrice } = useUtils();
+
+const SPLIT_CATEGORIES_FROM = 6;
 
 function scheduleIdle(callback) {
     if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
@@ -162,6 +170,13 @@ export default {
             return this.list.categoryIds
                 .map((id) => this.library.getCategoryById(id))
                 .filter(Boolean);
+        },
+        // Two halves, shown side by side when there is room; a short list stays whole.
+        categoryColumns() {
+            const { categories } = this;
+            if (categories.length < SPLIT_CATEGORIES_FROM) return [categories];
+            const half = Math.ceil(categories.length / 2);
+            return [categories.slice(0, half), categories.slice(half)];
         },
         // Everything the donut draws, read from the model: its slices (one per category, with their weights
         // and colours). When any of it changes, the donut is drawn again. The list totals alone cannot say:
@@ -321,6 +336,122 @@ export default {
     .lpDisplaySubtotal,
     .lpTotalValue {
         padding-right: 0;
+    }
+
+    // Total opens its own group, but in the single table it still follows the categories.
+    .lpRow.lpTotal > .lpCell {
+        border-top: 1px solid $color-border;
+    }
+}
+
+// Every group feeds the rows of one table, so the columns line up when stacked. The second half of
+// the categories then follows the first: no second header, and the usual line between two rows.
+.lpTotalsCategories,
+.lpTotalsGroup {
+    display: contents;
+}
+
+.lpTotalsGroup + .lpTotalsGroup {
+    .lpHeader {
+        display: none;
+    }
+
+    .lpHeader + .lpRow > .lpCell {
+        border-top: 1px dotted $color-border;
+    }
+}
+
+// Categories in two columns, then the totals: about 1040px with the donut.
+@mixin lpTotalsThreeColumns() {
+    .lpTotalsThree {
+        flex: 1;
+        grid-template-columns: auto auto auto;
+        justify-content: space-between;
+
+        .lpRow:not(.lpBaseWeight) > .lpCell {
+            padding-bottom: $space-4;
+            padding-top: $space-4;
+        }
+
+        .lpTotalsCategories {
+            display: contents;
+        }
+
+        .lpTotalsGroup {
+            display: table;
+            grid-row: 1 / span 2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .lpTotalsGroup + .lpTotalsGroup {
+            .lpHeader {
+                display: table-row;
+            }
+
+            .lpHeader + .lpRow > .lpCell {
+                border-top: none;
+            }
+        }
+
+        .lpTotalsWeights {
+            grid-row: 1;
+        }
+
+        .lpTotalsWeights,
+        .lpTotalsActions {
+            grid-column: 3;
+        }
+    }
+}
+
+// Wide screens: the categories on the left, the totals and the pack button on the right.
+// Editor only: the share and embed pages load this CSS too, with a single list of totals.
+@media (min-width: $bp-wide) {
+    .lpEditorSummary .lpChartContainer {
+        flex-shrink: 0;
+    }
+
+    .lpEditorSummary .lpTotalsContainer {
+        align-items: start;
+        column-gap: $space-32;
+        display: grid;
+        grid-template-rows: auto 1fr;
+
+        .lpTotals {
+            display: contents;
+        }
+
+        .lpTotalsCategories {
+            display: table;
+            grid-row: 1 / span 2;
+        }
+
+        .lpTotalsWeights {
+            display: table;
+            margin: 0;
+            padding: 0;
+        }
+
+        .lpTotalsWeights,
+        .lpTotalsActions {
+            grid-column: 2;
+        }
+
+        .lpRow.lpTotal > .lpCell {
+            border-top: none;
+        }
+    }
+
+    #main:not(.lpHasSidebar) .lpEditorSummary {
+        @include lpTotalsThreeColumns();
+    }
+}
+
+// The open sidebar takes 320px and the editor's padding 40px, so three columns fit from here.
+@media (min-width: 1440px) {
+    #main.lpHasSidebar .lpEditorSummary {
+        @include lpTotalsThreeColumns();
     }
 }
 
