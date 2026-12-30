@@ -11,6 +11,7 @@ const sandbox = {
     require(name) {
         if (name === '../utils/utils') return { arrayMove: (arr) => arr };
         if (name === '../utils/fork-apply.js') return { applyUpdate: () => {}, undoUpdate: () => {} };
+        if (name === '../utils/category-sort.js') return require('../client/utils/category-sort.js');
         return require(name);
     },
 };

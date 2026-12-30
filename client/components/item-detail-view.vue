@@ -64,13 +64,13 @@
                 </div>
             </div>
 
-            <hr v-if="item.url" class="itemDetailDivider">
+            <hr v-if="safeUrl" class="itemDetailDivider">
 
-            <div v-if="item.url" class="itemDetailSection">
+            <div v-if="safeUrl" class="itemDetailSection">
                 <div class="itemDetailSectionLabel">
                     {{ $t('item.viewLabelLink') }}
                 </div>
-                <a :href="item.url" target="_blank" rel="noopener" class="itemDetailLink">
+                <a :href="safeUrl" target="_blank" rel="noopener noreferrer" class="itemDetailLink">
                     {{ $t('item.viewLinkText') }}
                 </a>
             </div>
@@ -129,6 +129,7 @@ import ItemDetailHeader from './item-detail-header.vue';
 import { openSpeedbump } from '../services/speedbump';
 import { openDialog } from '../services/dialogs';
 import { gearCategoryLabel } from '../data/gear-categories';
+import { isHttpUrl } from '../utils/linkify';
 
 const weightUtils = require('../utils/weight.js');
 
@@ -150,6 +151,11 @@ export default {
         };
     },
     computed: {
+        // Only an http(s) address is a link, as on the public page: "javascript:" would run code.
+        safeUrl() {
+            const value = String(this.item.url || '').trim();
+            return isHttpUrl(value) ? value : '';
+        },
         categoryLabel() { return gearCategoryLabel(this.item && this.item.category); },
         thumbnailImage() {
             if (!this.item) return null;

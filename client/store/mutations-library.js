@@ -1,5 +1,6 @@
 const { arrayMove } = require('../utils/utils');
 const { applyUpdate, undoUpdate } = require('../utils/fork-apply.js');
+const { sortCategoryItemsByWeight, orderCategoryItems } = require('../utils/category-sort.js');
 
 function recalculateListsForItem(library, itemId) {
     const affectedCategoryIds = new Set();
@@ -111,6 +112,17 @@ module.exports = {
         const list = state.library.getListById(args.list.id);
         list.categoryIds = arrayMove(list.categoryIds, args.before, args.after);
         list.calculateTotals();
+    },
+    sortCategoryByWeight(state, { categoryId }) {
+        const category = state.library.getCategoryById(categoryId);
+        if (!category) return;
+        category.categoryItems = sortCategoryItemsByWeight(category.categoryItems, (id) => state.library.getItemById(id));
+    },
+    // Undo of sortCategoryByWeight: the rows go back to the order of itemIds.
+    restoreCategoryOrder(state, { categoryId, itemIds }) {
+        const category = state.library.getCategoryById(categoryId);
+        if (!category) return;
+        category.categoryItems = orderCategoryItems(category.categoryItems, itemIds);
     },
     reorderItem(state, args) {
         const item = state.library.getItemById(args.itemId);
