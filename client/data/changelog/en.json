@@ -5,6 +5,7 @@
     "items": [
       "On a large screen, the summary takes less room, so your items show higher up.",
       "Click a category in the summary to go straight to it in the list.",
+      "On a public list too, the summary takes less room and leads to each category.",
       "Sort a category by weight, heaviest first, with a click on “Weight”. An “Undo” button brings back the previous order.",
       "On a public list, copy the link of a category to send someone straight to it.",
       "When you drag an item, the page scrolls on its own near the edges of the screen.",
