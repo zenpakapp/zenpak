@@ -53,7 +53,7 @@ function buildDataset(categories) {
 }
 
 export default async function renderListChart({
-    chart, canvas, processedData, hoverCallback, unit,
+    chart, canvas, processedData, hoverCallback, clickCallback, unit,
 }) {
     if (!canvas || !processedData) return chart;
 
@@ -97,6 +97,12 @@ export default async function renderListChart({
                         },
                     },
                 },
+            },
+            // Phones and touch screens: a tap already names the slice, it must not scroll the page away.
+            onClick(event, elements, c) {
+                if (!clickCallback || !elements.length || window.matchMedia(`(hover: none), (max-width: ${breakpoints.phone}px)`).matches) return;
+                const cat = c.lpCategories?.[elements[0].index];
+                if (cat) clickCallback(cat);
             },
             onHover(event, elements, c) {
                 const cat = elements.length > 0 ? (c.lpCategories?.[elements[0].index] ?? null) : null;

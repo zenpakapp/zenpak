@@ -31,7 +31,7 @@
                                 <colorPicker v-if="category.displayColor && category.subtotalWeight > 0" :color="colorToHex(category.displayColor)" @colorChange="updateColor(category, $event)" />
                             </span>
                             <span class="lpCell">
-                                {{ category.name }}
+                                <a class="lpCategoryLink" :href="`#${category.id}`" @click.prevent="goToCategory(category.id)">{{ category.name || $t('misc.categoryName') }}</a>
                             </span>
                             <span v-if="library.optionalFields['price']" class="lpCell lpNumber">
                                 {{ displayPrice(category.subtotalPrice, library.currencySymbol) }}
@@ -120,7 +120,7 @@
 import { SUMMARY_IDLE_MS, TOTALS_GROWTH_MS } from '../services/timings';
 import { markRaw } from 'vue';
 import colorPicker from './colorpicker.vue';
-import { prefersReducedMotion } from '../utils/motion';
+import { prefersReducedMotion, scrollBehavior } from '../utils/motion';
 import renderListChart from '../services/list-chart';
 import { useUtils } from '../composables/useUtils';
 
@@ -129,6 +129,7 @@ const colorUtils = require('../utils/color.js');
 const { displayWeight, displayPrice } = useUtils();
 
 const SPLIT_CATEGORIES_FROM = 6;
+const CATEGORY_SCROLL_GAP = 16;
 
 function scheduleIdle(callback) {
     if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
@@ -278,6 +279,7 @@ export default {
                     canvas: this.$refs.chartCanvas,
                     processedData: chartData,
                     hoverCallback: this.chartHover,
+                    clickCallback: (category) => this.goToCategory(category.id),
                     unit: this.displayUnit,
                 }));
             }
@@ -296,6 +298,18 @@ export default {
             } else {
                 this.hoveredCategoryId = null;
             }
+        },
+        // The focus follows, so the keyboard goes on from the category and not from the summary.
+        goToCategory(id) {
+            const target = document.querySelector(`.lpCategory[data-category-id="${id}"]`);
+            if (!target) return;
+            target.tabIndex = -1;
+            target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+            target.focus({ preventScroll: true });
+            // The header sticks to the top of the screen: stop just below it.
+            const header = document.getElementById('header');
+            target.style.scrollMarginTop = `${(header ? header.offsetHeight : 0) + CATEGORY_SCROLL_GAP}px`;
+            target.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
         },
         updateColor(category, color) {
             category.color = colorUtils.hexToRgb(color);
@@ -341,6 +355,16 @@ export default {
     // Total opens its own group, but in the single table it still follows the categories.
     .lpRow.lpTotal > .lpCell {
         border-top: 1px solid $color-border;
+    }
+}
+
+.lpCategoryLink {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration: underline;
     }
 }
 
