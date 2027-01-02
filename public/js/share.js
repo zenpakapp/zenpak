@@ -19,6 +19,8 @@ window.zenpakDrawDonut = function (canvas, chartData, onHover) {
                 data: categories.map((c) => c.total),
                 backgroundColor: categories.map((c, i) => colorUtils.rgbToString(c.color || colorUtils.getColor(i))),
                 ...donutDatasetStyle(),
+                // The embed is a white card, whatever colours the host page defines.
+                borderColor: '#fff',
             }],
         },
         options: {

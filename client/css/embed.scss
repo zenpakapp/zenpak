@@ -1,0 +1,417 @@
+// A list embedded in another site (templates/embed.mustache), drawn like the public list page.
+// Every rule is under .lpEmbed: this file must not change anything on the page that hosts the list.
+// It is always light, since the host's background is unknown.
+@import "globals";
+
+.lpEmbed {
+    // The light values of _theme-vars.scss, which sets them on :root.
+    --color-surface: #fff;
+    --color-overlay: rgba(15, 23, 42, 0.34);
+    --color-highlight: rgba(239, 160, 38, 0.22);
+    --color-accent: #2d7a4f;
+    --color-accent-solid: #2d7a4f;
+    --color-accent-text: #246040;
+    --color-star: #2d7a4f;
+    --color-text: #1a1a1a;
+    --color-text-muted: #62665e;
+    --color-border: #e4e7e1;
+    --shadow-popover: 0 12px 28px rgba(15, 23, 42, 0.16);
+    --shadow-modal: 0 24px 56px rgba(15, 23, 42, 0.24);
+
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-sizing: border-box;
+    color: $color-text;
+    color-scheme: light;
+    font-family: $font-family-base;
+    font-size: $fontSize-base;
+    line-height: $lineHeight-base;
+    margin: $space-24 0;
+    padding: $space-24 $space-20;
+    text-align: left;
+
+    // Drops what the host sets on plain elements (h2, ul, li, a...). Not in the icons: their
+    // attributes would go too.
+    *:not(svg):not(path) {
+        all: revert;
+        box-sizing: border-box;
+    }
+
+    .lpListName {
+        font-size: $fontSize-2xl;
+        font-weight: $fontWeight-heavy;
+        letter-spacing: $letterSpacing-tight;
+        line-height: 1.25;
+        margin: 0 0 $space-20;
+    }
+
+    // The donut goes above the totals when the column of the host is too narrow for both.
+    .lpListSummary {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-24;
+        justify-content: center;
+        margin-bottom: $space-32;
+    }
+
+    .lpChart {
+        display: block;
+    }
+
+    .lpTotalsContainer {
+        flex: 1 1 260px;
+        max-width: 420px;
+        min-width: 0;
+    }
+
+    .lpTotals {
+        display: table;
+        font-size: $fontSize-ui;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .lpRow {
+        display: table-row;
+    }
+
+    .lpCell {
+        border-bottom: 1px solid $color-border;
+        display: table-cell;
+        overflow-wrap: anywhere;
+        padding: $space-6 $space-8;
+        vertical-align: middle;
+    }
+
+    .lpRow:last-child .lpCell {
+        border-bottom: 0;
+    }
+
+    .lpHeader .lpCell {
+        color: $color-text-muted;
+        font-size: $fontSize-xs;
+        font-weight: $fontWeight-bold;
+        text-transform: uppercase;
+
+        &:nth-child(n+3) {
+            text-align: right;
+        }
+    }
+
+    .lpNumber {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .lpFooter .lpCell {
+        font-weight: $fontWeight-bold;
+    }
+
+    .lpTotal .lpCell,
+    .lpBaseWeight .lpCell {
+        color: $color-accent-text;
+    }
+
+    .lpBaseWeight .lpDisplaySubtotal {
+        font-size: $fontSize-md;
+    }
+
+    .hover .lpCell {
+        background: $color-highlight;
+    }
+
+    .lpLegend {
+        border-radius: $radius-xs;
+        display: inline-block;
+        flex-shrink: 0;
+        height: 10px;
+        width: 10px;
+    }
+
+    .lpLegendCell {
+        padding-right: 0;
+        width: 18px;
+    }
+
+    .lpListDescription {
+        color: $color-text-muted;
+        margin: 0 0 $space-24;
+        overflow-wrap: anywhere;
+    }
+
+    .lpCategories,
+    .lpItems {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .lpCategory {
+        display: block;
+        margin: 0 0 $space-24;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .lpItemsHeader {
+        align-items: baseline;
+        border-bottom: 1px solid $color-border;
+        display: flex;
+        gap: $space-12;
+        padding-bottom: $space-6;
+    }
+
+    .lpCategoryName {
+        flex: 1;
+        font-size: $fontSize-base;
+        font-weight: $fontWeight-heavy;
+        line-height: 1.35;
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+
+        .lpLegend {
+            margin-right: $space-6;
+        }
+    }
+
+    .lpPriceSubtotal,
+    .lpSubtotal {
+        color: $color-text-muted;
+        font-size: $fontSize-sm;
+    }
+
+    .lpTotals .lpSubtotal {
+        color: inherit;
+        font-size: inherit;
+    }
+
+    .lpItemsHeader .lpDisplaySubtotal {
+        color: $color-text;
+        font-weight: $fontWeight-bold;
+    }
+
+    // The name and its description share a column; the figures keep a fixed width to stay aligned.
+    .lpItem {
+        align-items: center;
+        border-bottom: 1px solid $color-border;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto 76px;
+        padding: $space-8 0;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    .lpImageCell {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        height: 36px;
+        margin-right: $space-10;
+        width: 36px;
+    }
+
+    .lpItemImage {
+        border-radius: $radius-sm;
+        cursor: pointer;
+        display: block;
+        height: 36px;
+        object-fit: cover;
+        width: 36px;
+    }
+
+    .lpName {
+        font-size: $fontSize-ui;
+        font-weight: $fontWeight-bold;
+        grid-column: 2;
+        grid-row: 1;
+        overflow-wrap: anywhere;
+    }
+
+    .lpHref {
+        color: $color-accent-text;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+
+    .lpDescription {
+        color: $color-text-muted;
+        font-size: $fontSize-sm;
+        grid-column: 2;
+        grid-row: 2;
+        overflow-wrap: anywhere;
+    }
+
+    .lpActionsCell {
+        align-items: center;
+        color: $color-accent;
+        display: flex;
+        gap: $space-6;
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        margin-left: $space-8;
+    }
+
+    // Only what applies to the item is drawn.
+    .lpWorn,
+    .lpConsumable {
+        display: none;
+        line-height: 0;
+
+        &.lpActive {
+            display: block;
+        }
+    }
+
+    .lpStar {
+        color: $color-star;
+        font-style: normal;
+        line-height: 1;
+
+        &.lpStar1::before {
+            content: "\2605";
+        }
+
+        &.lpStar2::before {
+            content: "\2605\2605";
+        }
+
+        &.lpStar3::before {
+            content: "\2605\2605\2605";
+        }
+    }
+
+    .lpPriceCell {
+        color: $color-text-muted;
+        font-size: $fontSize-sm;
+        grid-column: 4;
+        grid-row: 1 / span 2;
+        margin-left: $space-8;
+        min-width: 56px;
+    }
+
+    .lpWeightCell {
+        font-size: $fontSize-sm;
+        font-weight: $fontWeight-bold;
+        grid-column: 5;
+        grid-row: 1;
+    }
+
+    .lpQtyCell {
+        color: $color-text-muted;
+        font-size: $fontSize-sm;
+        grid-column: 5;
+        grid-row: 2;
+
+        &::before {
+            content: "\00d7";
+        }
+
+        &[qty1] {
+            display: none;
+        }
+    }
+
+    .lpQtyZero {
+        opacity: 0.6;
+    }
+
+    .lpUnitSelect {
+        cursor: pointer;
+        display: inline-block;
+        position: relative;
+    }
+
+    .lpInvisible {
+        display: none;
+    }
+
+    .lpExpand {
+        display: inline-block;
+        vertical-align: -2px;
+    }
+
+    // One arrow per item would be noise: the unit of an item stays clickable without it.
+    .lpItem .lpExpand {
+        display: none;
+    }
+
+    .lpItem .lpUnitSelect:hover {
+        text-decoration: underline;
+    }
+
+    .lpUnitDropdown {
+        background: $color-surface;
+        border: 1px solid $color-border;
+        border-radius: $radius-md;
+        box-shadow: $shadow-popover;
+        color: $color-text;
+        display: none;
+        font-size: $fontSize-ui;
+        font-weight: $fontWeight-normal;
+        list-style: none;
+        margin: 0;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        z-index: $aboveSidebar;
+
+        li {
+            cursor: pointer;
+            display: block;
+            padding: $space-6 $space-16;
+        }
+    }
+
+    .lpUnitDropdown .oz:hover,
+    .lpUnitDropdown .lb:hover,
+    .lpUnitDropdown .g:hover,
+    .lpUnitDropdown .kg:hover {
+        background: $color-accent-solid;
+        color: $color-on-solid;
+    }
+
+    .lpOpen .lpUnitDropdown {
+        display: block;
+    }
+
+    .lpModalOverlay {
+        background: $color-overlay;
+        display: none;
+        inset: 0;
+        position: fixed;
+        z-index: $belowDialog;
+    }
+
+    .lpDialog {
+        background: $color-surface;
+        border-radius: $radius-md;
+        box-shadow: $shadow-modal;
+        display: none;
+        left: 50%;
+        padding: $space-8;
+        position: fixed;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: $dialog;
+
+        img {
+            display: block;
+            max-height: 85vh;
+            max-width: min(800px, 85vw);
+        }
+    }
+}

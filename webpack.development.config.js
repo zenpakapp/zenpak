@@ -21,7 +21,7 @@ module.exports = {
         ],
         share: [
             './public/js/share.js',
-            './client/css/share.scss',
+            './client/css/embed.scss',
         ],
     },
     output: {

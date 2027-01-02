@@ -55,5 +55,14 @@ test("a list embedded in another site shows its items, totals and donut", async 
     await blog.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.5);
     await expect(blog.locator(".lpTotalCategory").first()).toHaveClass(/hover/, { timeout: 500 });
   }).toPass({ timeout: 6000 });
+
+  // The styles of the list stay in the list: a dark system must not darken the blog around it.
+  await blog.emulateMedia({ colorScheme: "dark" });
+  expect(await blog.locator("body > h1").evaluate((h1) => getComputedStyle(h1).color)).toBe("rgb(0, 0, 0)");
+
+  // On a phone the name of an item keeps a readable width and nothing overflows.
+  await blog.setViewportSize({ width: 390, height: 844 });
+  expect((await blog.locator(".lpItem .lpName").first().boundingBox())!.width).toBeGreaterThan(150);
+  expect(await blog.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
