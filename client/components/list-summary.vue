@@ -3,7 +3,7 @@
         <div class="lpChartContainer">
             <canvas ref="chartCanvas" class="lpChart" height="260" width="260" />
             <p class="lpChartReadout" aria-live="polite">
-                {{ chartReadout }}
+                <a v-if="readoutCategory" class="lpChartReadoutLink" :href="`#${readoutCategory.id}`" @click.prevent="goToCategory(readoutCategory.id)">{{ readoutCategory.name || $t('misc.categoryName') }} · {{ displayWeight(readoutCategory.subtotalWeight, displayUnit) }} {{ displayUnit }}</a>
             </p>
         </div>
         <div ref="totals" class="lpTotalsContainer" :class="{ lpTotalsThree: categoryColumns.length > 1 && !library.optionalFields['price'] }">
@@ -151,6 +151,7 @@ export default {
         return {
             chart: null,
             hoveredCategoryId: null,
+            readoutCategoryId: null,
             chartFrame: null,
             chartScheduled: false,
             themeObserver: null,
@@ -162,10 +163,8 @@ export default {
             return this.$store.state.library;
         },
         // Phones: the canvas tooltip is too small to read, so the touched slice is named here instead.
-        chartReadout() {
-            const category = this.categories.find((c) => c.id === this.hoveredCategoryId);
-            if (!category) return '';
-            return `${category.name} · ${displayWeight(category.subtotalWeight, this.displayUnit)} ${this.displayUnit}`;
+        readoutCategory() {
+            return this.categories.find((c) => c.id === this.readoutCategoryId);
         },
         categories() {
             return this.list.categoryIds
@@ -295,6 +294,8 @@ export default {
         chartHover(chartItem) {
             if (chartItem && chartItem.id) {
                 this.hoveredCategoryId = chartItem.id;
+                // Kept when the finger leaves the donut, or the link would vanish under the tap.
+                this.readoutCategoryId = chartItem.id;
             } else {
                 this.hoveredCategoryId = null;
             }
@@ -365,6 +366,14 @@ export default {
     .lpRow.lpTotal > .lpCell {
         border-top: 1px solid $color-border;
     }
+}
+
+// The padding makes a finger-sized target, the margin gives its height back to the page.
+.lpChartReadoutLink {
+    color: $color-accent-text;
+    display: inline-block;
+    margin: (-$space-12) 0;
+    padding: $space-12 $space-8;
 }
 
 .lpCategoryLink {

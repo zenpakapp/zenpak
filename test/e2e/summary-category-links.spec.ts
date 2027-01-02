@@ -113,7 +113,7 @@ test.describe("with a mouse", () => {
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
 
-  test("a slice names itself without scrolling, a name scrolls", async ({ page }) => {
+  test("a slice names itself without scrolling, its text and a name scroll", async ({ page }) => {
     await openEditor(page);
     // The donut is drawn at 260px and shown at 120px: each tap must still name its own slice.
     for (let index = 0; index < COUNT; index += 1) {
@@ -121,6 +121,9 @@ test.describe("on a phone", () => {
       await expect(page.locator(".lpChartReadout")).toContainText(`Part ${index + 1} `);
     }
     expect(await scrollY(page)).toBe(0);
+    await page.locator(".lpChartReadoutLink").tap();
+    await expectJustUnderHeader(page, 1000 + COUNT - 1);
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.locator(".lpCategoriesToggle").tap();
     await page.locator(".lpCategoryLink", { hasText: "Part 6" }).tap();
     await expectJustUnderHeader(page, 1005);
