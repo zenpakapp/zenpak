@@ -1,7 +1,7 @@
 const colorUtils = require('../utils/color.js');
 const weightUtils = require('../utils/weight.js');
 const breakpoints = require('../utils/breakpoints.js');
-const { donutDatasetStyle, donutOptions } = require('./donut-settings');
+const { donutDatasetStyle, donutOptions, scaledPointer } = require('./donut-settings');
 
 let chartModulePromise = null;
 
@@ -53,7 +53,7 @@ function buildDataset(categories) {
 }
 
 export default async function renderListChart({
-    chart, canvas, processedData, hoverCallback, unit,
+    chart, canvas, processedData, hoverCallback, clickCallback, unit,
 }) {
     if (!canvas || !processedData) return chart;
 
@@ -74,6 +74,7 @@ export default async function renderListChart({
 
     const newChart = new Chart(canvas, {
         type: 'doughnut',
+        plugins: [scaledPointer],
         data: {
             labels: categories.map((c) => c.name),
             datasets: [buildDataset(categories)],
@@ -97,6 +98,12 @@ export default async function renderListChart({
                         },
                     },
                 },
+            },
+            // Phones and touch screens: a tap already names the slice, it must not scroll the page away.
+            onClick(event, elements, c) {
+                if (!clickCallback || !elements.length || window.matchMedia(`(hover: none), (max-width: ${breakpoints.phone}px)`).matches) return;
+                const cat = c.lpCategories?.[elements[0].index];
+                if (cat) clickCallback(cat);
             },
             onHover(event, elements, c) {
                 const cat = elements.length > 0 ? (c.lpCategories?.[elements[0].index] ?? null) : null;

@@ -39,7 +39,7 @@ assert.deepStrictEqual(offenders, [], `write a breakpoint variable, not a width:
 
 // The SCSS and the JavaScript carry the same numbers.
 const globals = fs.readFileSync(path.join(root, 'css/_globals.scss'), 'utf8');
-const names = { phone: 'phone', tabletS: 'tablet-s', tablet: 'tablet', desktopS: 'desktop-s', wide: 'wide' };
+const names = { phone: 'phone', tabletS: 'tablet-s', tablet: 'tablet', desktopS: 'desktop-s', wide: 'wide', wideSidebar: 'wide-sidebar' };
 Object.keys(names).forEach((key) => {
     const m = new RegExp(`^\\$bp-${names[key]}: (\\d+)px;`, 'm').exec(globals);
     assert(m, `$bp-${names[key]} is defined`);

@@ -23,7 +23,7 @@ test("pack button is under the totals and starts packing mode", async ({
   const pack = page.locator(".lpTotalsContainer .lpPackBtn");
   await expect(pack).toBeVisible({ timeout: 15000 });
 
-  const table = await page.locator(".lpTotals").boundingBox();
+  const table = await page.locator(".lpTotalsWeights").boundingBox();
   const button = await pack.boundingBox();
   expect(button!.y).toBeGreaterThanOrEqual(table!.y + table!.height);
 

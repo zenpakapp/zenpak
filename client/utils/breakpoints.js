@@ -6,4 +6,5 @@ module.exports = {
     tablet: 768,
     desktopS: 980,
     wide: 1240,
+    wideSidebar: 1440,
 };
