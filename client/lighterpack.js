@@ -64,7 +64,8 @@ function isPrivatePath(pathname) {
 }
 
 router.beforeEach(async (to, from) => {
-    setPreviousRoute(from.path);
+    // An anchor on the same page is not a page to go back to.
+    if (to.path !== from.path) setPreviousRoute(from.path);
 
     if (isPrivatePath(to.path) && store.state.loggedIn && !store.state.library) {
         try {

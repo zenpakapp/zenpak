@@ -131,69 +131,72 @@
                 <div class="lpPublicChartPlot">
                     <canvas ref="chartCanvas" class="lpPublicChartCanvas" width="200" height="200" />
                 </div>
-                <table class="lpPublicChartTable" :class="{ lpPublicChartTableFolded: !categoriesOpen }">
+                <!-- The roles keep it a table for screen readers once the CSS lays its groups side by side. -->
+                <table role="table" class="lpPublicChartTable" :class="{ lpPublicChartTableFolded: !categoriesOpen, lpPublicChartTableSplit: categoryColumns.length > 1 }">
                     <caption class="lpPublicChartCaption">
                         <button
                             type="button"
                             class="lpPublicChartToggle"
                             :aria-expanded="categoriesOpen"
-                            aria-controls="public-chart-categories"
+                            :aria-controls="categoryColumns.map((column, index) => `public-chart-categories-${index + 1}`).join(' ')"
                             @click="categoriesOpen = !categoriesOpen"
                         >
                             {{ $t('list.categoriesToggle', { count: chartCategories.length }) }}
                             <icon :name="categoriesOpen ? 'chevron-up' : 'chevron-down'" class="lpIconCompact" />
                         </button>
                     </caption>
-                    <thead>
-                        <tr>
-                            <th>{{ $t('public.category') }}</th>
-                            <th v-if="publicFields.price">
+                    <tbody v-for="(column, index) in categoryColumns" :id="`public-chart-categories-${index + 1}`" :key="index" role="rowgroup">
+                        <tr role="row" class="lpPublicChartHeader">
+                            <th role="columnheader" scope="col">{{ $t('public.category') }}</th>
+                            <th v-if="publicFields.price" role="columnheader" scope="col" class="lpPublicChartPrice">
                                 {{ $t('public.price') }}
                             </th>
-                            <th>{{ $t('public.weight') }}</th>
+                            <th role="columnheader" scope="col">{{ $t('public.weight') }}</th>
                         </tr>
-                    </thead>
-                    <tbody id="public-chart-categories">
-                        <tr v-for="(cat, i) in chartCategories" :key="cat.id || cat.name" :class="{ lpPublicChartRowActive: hoveredCategoryIdx === i }">
-                            <td>
+                        <tr v-for="cat in column" :key="cat.id || cat.name" role="row" :class="{ lpPublicChartRowActive: chartCategories[hoveredCategoryIdx] === cat }">
+                            <td role="cell">
                                 <span class="lpPublicChartSwatch" :style="{ background: cat.color }" />
-                                {{ cat.name }}
+                                <a class="lpPublicChartLink" :href="`#${cat.anchor}`">{{ cat.name || $t('gearroom.unnamed') }}</a>
                             </td>
-                            <td v-if="publicFields.price">
+                            <td v-if="publicFields.price" role="cell" class="lpPublicChartPrice">
                                 {{ currencySymbol }}{{ formatPrice(cat.subtotalPrice) }}
                             </td>
-                            <td><strong>{{ displayWeight(cat.subtotalWeight) }}</strong> {{ totalUnit }}</td>
+                            <td role="cell"><strong>{{ displayWeight(cat.subtotalWeight) }}</strong> {{ totalUnit }}</td>
                         </tr>
                     </tbody>
-                    <tfoot>
-                        <tr>
-                            <td>{{ $t('public.total') }}</td>
-                            <td v-if="publicFields.price">
+                    <tfoot role="rowgroup">
+                        <tr role="row">
+                            <td role="cell">{{ $t('public.total') }}</td>
+                            <td v-if="publicFields.price" role="cell" class="lpPublicChartPrice">
                                 {{ currencySymbol }}{{ formatPrice(list.totalPrice) }}
                             </td>
-                            <td><strong>{{ displayWeight(list.totalWeight) }}</strong> {{ totalUnit }}</td>
+                            <td role="cell"><strong>{{ displayWeight(list.totalWeight) }}</strong> {{ totalUnit }}</td>
                         </tr>
-                        <tr v-if="list.totalWornWeight">
-                            <td>{{ $t('public.worn') }}</td>
-                            <td v-if="publicFields.price" />
-                            <td><strong>{{ displayWeight(list.totalWornWeight) }}</strong> {{ totalUnit }}</td>
+                        <tr v-if="publicFields.price" role="row" class="lpPublicChartPriceRow">
+                            <td role="cell">{{ $t('public.price') }}</td>
+                            <td role="cell"><strong>{{ currencySymbol }}{{ formatPrice(list.totalPrice) }}</strong></td>
                         </tr>
-                        <tr v-if="list.totalWornWeight && list.totalConsumableWeight" class="lpPublicPackWeight">
-                            <td>{{ $t('public.packWeight') }}</td>
-                            <td v-if="publicFields.price" />
-                            <td><strong>{{ displayWeight(list.totalPackWeight) }}</strong> {{ totalUnit }}</td>
+                        <tr v-if="list.totalWornWeight" role="row">
+                            <td role="cell">{{ $t('public.worn') }}</td>
+                            <td v-if="publicFields.price" role="cell" class="lpPublicChartPrice" />
+                            <td role="cell"><strong>{{ displayWeight(list.totalWornWeight) }}</strong> {{ totalUnit }}</td>
                         </tr>
-                        <tr v-if="list.totalConsumableWeight">
-                            <td>{{ $t('public.consumable') }}</td>
-                            <td v-if="publicFields.price">
+                        <tr v-if="list.totalWornWeight && list.totalConsumableWeight" role="row" class="lpPublicPackWeight">
+                            <td role="cell">{{ $t('public.packWeight') }}</td>
+                            <td v-if="publicFields.price" role="cell" class="lpPublicChartPrice" />
+                            <td role="cell"><strong>{{ displayWeight(list.totalPackWeight) }}</strong> {{ totalUnit }}</td>
+                        </tr>
+                        <tr v-if="list.totalConsumableWeight" role="row">
+                            <td role="cell">{{ $t('public.consumable') }}</td>
+                            <td v-if="publicFields.price" role="cell" class="lpPublicChartPrice">
                                 {{ currencySymbol }}{{ formatPrice(list.totalConsumablePrice) }}
                             </td>
-                            <td><strong>{{ displayWeight(list.totalConsumableWeight) }}</strong> {{ totalUnit }}</td>
+                            <td role="cell"><strong>{{ displayWeight(list.totalConsumableWeight) }}</strong> {{ totalUnit }}</td>
                         </tr>
-                        <tr v-if="list.totalWornWeight || list.totalConsumableWeight" class="lpPublicBaseWeight">
-                            <td>{{ $t('public.baseWeight') }}</td>
-                            <td v-if="publicFields.price" />
-                            <td><strong>{{ displayWeight(list.totalBaseWeight) }}</strong> {{ totalUnit }}</td>
+                        <tr v-if="list.totalWornWeight || list.totalConsumableWeight" role="row" class="lpPublicBaseWeight">
+                            <td role="cell">{{ $t('public.baseWeight') }}</td>
+                            <td v-if="publicFields.price" role="cell" class="lpPublicChartPrice" />
+                            <td role="cell"><strong>{{ displayWeight(list.totalBaseWeight) }}</strong> {{ totalUnit }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -285,8 +288,11 @@ import { UGC_REL, SPONSORED_REL } from '../utils/linkify';
 
 const weightUtils = require('../utils/weight.js');
 const colorUtils = require('../utils/color.js');
+const breakpoints = require('../utils/breakpoints.js');
 const { slugify, categoryAnchors } = require('../utils/category-anchor.js');
 const { donutDatasetStyle, donutOptions } = require('../services/donut-settings');
+
+const SPLIT_CATEGORIES_FROM = 6;
 
 let chartModulePromise = null;
 
@@ -400,6 +406,13 @@ export default {
         },
         chartCategories() {
             return this.categoryViews.chartCategories;
+        },
+        // Two halves, shown side by side when there is room; a short list stays whole.
+        categoryColumns() {
+            const { chartCategories } = this;
+            if (chartCategories.length < SPLIT_CATEGORIES_FROM) return [chartCategories];
+            const half = Math.ceil(chartCategories.length / 2);
+            return [chartCategories.slice(0, half), chartCategories.slice(half)];
         },
         categoriesWithColors() {
             return this.categoryViews.categoriesWithColors;
@@ -587,6 +600,11 @@ export default {
                                 },
                             },
                         },
+                    },
+                    // Phones and touch screens: a tap names the slice, it must not scroll the page away.
+                    onClick: (event, elements) => {
+                        if (!elements.length || window.matchMedia(`(hover: none), (max-width: ${breakpoints.phone}px)`).matches) return;
+                        window.location.hash = categories[elements[0].index].anchor;
                     },
                     onHover: (event, elements) => {
                         this.hoveredCategoryIdx = elements.length > 0 ? elements[0].index : null;

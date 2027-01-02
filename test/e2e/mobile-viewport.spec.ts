@@ -404,7 +404,7 @@ test("public list fits a phone", async ({ page }) => {
   await expect(baseWeight.locator("strong")).toHaveText("0.0012");
   await expect(chartCanvas).toHaveCSS("width", "136px");
   const toggle = page.getByRole("button", { name: "Catégories (2)" });
-  const chartRows = page.locator("#public-chart-categories");
+  const chartRows = page.locator("#public-chart-categories-1");
   const totals = page.locator(".lpPublicChartTable tfoot");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(chartRows).toBeHidden();
