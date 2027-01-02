@@ -6,7 +6,7 @@
                 <a v-if="readoutCategory" class="lpChartReadoutLink" :href="`#${readoutCategory.id}`" @click.prevent="goToCategory(readoutCategory.id)">{{ readoutCategory.name || $t('misc.categoryName') }} · {{ displayWeight(readoutCategory.subtotalWeight, displayUnit) }} {{ displayUnit }}</a>
             </p>
         </div>
-        <div ref="totals" class="lpTotalsContainer" :class="{ lpTotalsThree: categoryColumns.length > 1 && !library.optionalFields['price'] }">
+        <div ref="totals" class="lpTotalsContainer" :class="{ lpTotalsThree: categoryColumns.length > 1 }">
             <button type="button" class="lpCategoriesToggle" :aria-expanded="categoriesOpen ? 'true' : 'false'" @click="categoriesOpen = !categoriesOpen">
                 {{ $t('list.categoriesToggle', { count: categories.length }) }}
             </button>
@@ -18,7 +18,7 @@
                             <span class="lpCell">
                                 {{ $t('public.category') }}
                             </span>
-                            <span v-if="library.optionalFields['price']" class="lpCell">
+                            <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpTotalsPrice">
                                 {{ $t('public.price') }}
                             </span>
                             <span class="lpCell lpNumber">
@@ -33,7 +33,7 @@
                             <span class="lpCell">
                                 <a class="lpCategoryLink" :href="`#${category.id}`" @click.prevent="goToCategory(category.id)">{{ category.name || $t('misc.categoryName') }}</a>
                             </span>
-                            <span v-if="library.optionalFields['price']" class="lpCell lpNumber">
+                            <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpTotalsPrice">
                                 {{ displayPrice(category.subtotalPrice, library.currencySymbol) }}
                             </span>
                             <span class="lpCell lpNumber">
@@ -49,7 +49,7 @@
                         <span class="lpCell lpSubtotal" :title="list.totalQty + ' ' + $t('public.items')">
                             {{ $t('public.total') }}
                         </span>
-                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpSubtotal" :title="list.totalQty + ' ' + $t('public.items')">
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpSubtotal lpTotalsPrice" :title="list.totalQty + ' ' + $t('public.items')">
                             {{ displayPrice(list.totalPrice, library.currencySymbol) }}
                         </span>
                         <span class="lpCell lpNumber lpSubtotal">
@@ -59,12 +59,22 @@
                         </span>
                         <span class="lpCell lpSubtotal lpSummaryWeightUnit">{{ displayUnit }}</span>
                     </li>
+                    <li v-if="library.optionalFields['price']" class="lpRow lpFooter lpTotalsPriceRow">
+                        <span class="lpCell" />
+                        <span class="lpCell lpSubtotal">
+                            {{ $t('public.price') }}
+                        </span>
+                        <span class="lpCell lpNumber lpSubtotal">
+                            {{ displayPrice(list.totalPrice, library.currencySymbol) }}
+                        </span>
+                        <span class="lpCell" />
+                    </li>
                     <li v-if="list.totalWornWeight" data-weight-type="worn" class="lpRow lpFooter lpBreakdown lpWornWeight">
                         <span class="lpCell" />
                         <span class="lpCell lpSubtotal">
                             {{ $t('public.worn') }}
                         </span>
-                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpTotalsPrice" />
                         <span class="lpCell lpNumber lpSubtotal">
                             <span class="lpDisplaySubtotal" :mg="list.totalWornWeight">{{ displayWeight(list.totalWornWeight, displayUnit) }}</span>
                         </span>
@@ -75,7 +85,7 @@
                         <span class="lpCell lpSubtotal">
                             {{ $t('public.packWeight') }}
                         </span>
-                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpTotalsPrice" />
                         <span class="lpCell lpNumber lpSubtotal">
                             <span class="lpDisplaySubtotal" :mg="list.totalPackWeight">{{ displayWeight(list.totalPackWeight, displayUnit) }}</span>
                         </span>
@@ -86,7 +96,7 @@
                         <span class="lpCell lpSubtotal">
                             {{ $t('public.consumable') }}
                         </span>
-                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpSubtotal">
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpSubtotal lpTotalsPrice">
                             {{ displayPrice(list.totalConsumablePrice, library.currencySymbol) }}
                         </span>
                         <span class="lpCell lpNumber lpSubtotal">
@@ -99,7 +109,7 @@
                         <span class="lpCell lpSubtotal">
                             {{ $t('public.baseWeight') }}
                         </span>
-                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber" />
+                        <span v-if="library.optionalFields['price']" class="lpCell lpNumber lpTotalsPrice" />
                         <span class="lpCell lpNumber lpSubtotal">
                             <span class="lpDisplaySubtotal" :mg="list.totalBaseWeight">
                                 {{ displayWeight(list.totalBaseWeight, displayUnit) }}
@@ -386,6 +396,11 @@ export default {
     }
 }
 
+// The total price gets its own row only where the price column has no room.
+.lpTotalsPriceRow {
+    display: none;
+}
+
 // Every group feeds the rows of one table, so the columns line up when stacked. The second half of
 // the categories then follows the first: no second header, and the usual line between two rows.
 .lpTotalsCategories,
@@ -403,12 +418,21 @@ export default {
     }
 }
 
-// Categories in two columns, then the totals: about 1040px with the donut.
+// Categories in two columns, then the totals: about 1040px with the donut. A price column in each
+// would not fit, so the total price moves to a row and the prices per category stay in the list.
 @mixin lpTotalsThreeColumns() {
     .lpTotalsThree {
         flex: 1;
         grid-template-columns: auto auto auto;
         justify-content: space-between;
+
+        .lpTotalsPrice {
+            display: none;
+        }
+
+        .lpTotalsPriceRow {
+            display: table-row;
+        }
 
         .lpRow:not(.lpBaseWeight) > .lpCell {
             padding-bottom: $space-4;
