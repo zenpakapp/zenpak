@@ -1,5 +1,18 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "Las listas largas se recorren más rápido",
+    "items": [
+      "En pantallas grandes, el resumen ocupa menos espacio: tus artículos aparecen más arriba.",
+      "Haz clic en una categoría del resumen para ir directamente a ella en la lista.",
+      "Ordena una categoría por peso, del más pesado al más ligero, con un clic en «Peso». El botón «Deshacer» recupera el orden anterior.",
+      "En una lista pública, copia el enlace de una categoría para enviar a alguien directamente a ella.",
+      "Cuando mueves un artículo, la página se desplaza sola cerca de los bordes de la pantalla.",
+      "Abre la página de un producto desde la ventana donde editas su enlace.",
+      "Las listas integradas en otro sitio web vuelven a mostrarse."
+    ]
+  },
+  {
     "date": "2026-12-27",
     "title": "Mochila mejor preparada, listas más seguras",
     "items": [

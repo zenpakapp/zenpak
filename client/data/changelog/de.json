@@ -1,5 +1,18 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "In langen Listen kommst du schneller ans Ziel",
+    "items": [
+      "Auf großen Bildschirmen braucht die Übersicht weniger Platz: Deine Artikel stehen weiter oben.",
+      "Klicke in der Übersicht auf eine Kategorie, um in der Liste direkt dorthin zu springen.",
+      "Sortiere eine Kategorie mit einem Klick auf „Gewicht“, das Schwerste zuerst. Mit „Rückgängig“ kommt die vorherige Reihenfolge zurück.",
+      "In einer öffentlichen Liste kannst du den Link zu einer Kategorie kopieren und jemanden direkt dorthin schicken.",
+      "Wenn du einen Artikel verschiebst, scrollt die Seite nahe am Bildschirmrand von selbst.",
+      "Öffne die Seite eines Produkts aus dem Fenster, in dem du seinen Link bearbeitest.",
+      "Listen, die in eine andere Website eingebettet sind, werden wieder angezeigt."
+    ]
+  },
+  {
     "date": "2026-12-27",
     "title": "Besser packen, Listen sicherer aufbewahrt",
     "items": [
