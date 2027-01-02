@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 
+import { createEditorLibrary, mockSuccessfulEditorInitialization } from "./editor-fixture";
 import { testRoot } from "./utils";
 
 test.use({ locale: "fr-FR" });
@@ -15,7 +16,7 @@ const NAMES = [
 
 // The summary of a public list saves height on wide screens: two columns of categories and the totals
 // beside them. A short list keeps one column of categories; narrower, all is stacked.
-async function openList(page, { width, count = 17, price = false, breakdown = true }) {
+async function openList(page, { width, count = 17, price = false, breakdown = true, items = 0 }) {
   await page.setViewportSize({ width, height: 900 });
   const categories = Array.from({ length: count }, (_, i) => ({
     id: i + 1,
@@ -23,7 +24,7 @@ async function openList(page, { width, count = 17, price = false, breakdown = tr
     subtotalWeight: 12345000,
     subtotalPrice: 1234.5,
     subtotalQty: 1,
-    items: [],
+    items: Array.from({ length: items }, (_, n) => ({ id: i * 100 + n, name: `Article ${n}`, weight: 1000, qty: 1 })),
   }));
   await page.route("**/api/public/list/*", (route) =>
     route.fulfill({
@@ -162,4 +163,68 @@ test("a phone folds both halves of the categories and keeps the totals", async (
   await toggle.click();
   await expect(halves).toHaveCount(2);
   await expect(page.locator(".lpPublicChartHeader:visible")).toHaveCount(1);
+});
+
+// The summary doubles as a table of contents, through the anchors of the categories.
+const LINKED = { width: 1280, count: 6, items: 20 };
+const cooking = (page) => page.locator("#cuisine-et-hydratation h2");
+
+// The middle of the ring for the fifth of six equal slices, clockwise from the top.
+async function cookingSlice(page) {
+  // The donut opens over 400ms; until then its slices are not where they will be.
+  await page.waitForTimeout(800);
+  const box = (await page.locator(".lpPublicChartCanvas").boundingBox())!;
+  const angle = (4.5 / 6) * 2 * Math.PI;
+  const radius = box.width * 0.4;
+  return [box.x + box.width / 2 + radius * Math.sin(angle), box.y + box.height / 2 - radius * Math.cos(angle)] as const;
+}
+
+test("a category name goes to its category, again after scrolling back, and Back returns", async ({ page }) => {
+  await openList(page, LINKED);
+  const link = page.getByRole("table").getByRole("link", { name: "Cuisine et hydratation" });
+  await expect(cooking(page)).not.toBeInViewport();
+  await link.click();
+  await expect(cooking(page)).toBeInViewport();
+  await expect(page).toHaveURL(/\/p\/abc123#cuisine-et-hydratation$/);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await link.click();
+  await expect(cooking(page)).toBeInViewport();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/p\/abc123$/);
+  await expect(page.locator(".lpPublicListCategory")).toHaveCount(6);
+});
+
+test("a slice of the donut goes to its category", async ({ page }) => {
+  await openList(page, LINKED);
+  await page.mouse.click(...(await cookingSlice(page)));
+  await expect(cooking(page)).toBeInViewport();
+});
+
+test("following a category keeps the way back to Discover", async ({ page }) => {
+  await mockSuccessfulEditorInitialization(page, createEditorLibrary(4, 4));
+  await openList(page, LINKED);
+  const push = (path) => page.evaluate((to) => window.LighterPack.$router.push(to), path);
+  await page.goto(testRoot);
+  await expect(page.locator("#header")).toBeVisible();
+  await push("/community");
+  await push("/p/abc123");
+  const back = page.locator(".lpPublicNavLeft a[href='/community']");
+  await expect(back).toBeVisible();
+  await page.getByRole("table").getByRole("link", { name: "Cuisine et hydratation" }).click();
+  await expect(page).toHaveURL(/#cuisine-et-hydratation$/);
+  await expect(back).toHaveCount(1);
+});
+
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test("a slice names itself without scrolling, a name goes to its category", async ({ page }) => {
+    await openList(page, { ...LINKED, width: 375 });
+    await page.touchscreen.tap(...(await cookingSlice(page)));
+    await expect(page.locator(".lpPublicChartRowActive")).toContainText("Cuisine et hydratation");
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await page.getByRole("button", { name: "Catégories (6)" }).tap();
+    await page.getByRole("table").getByRole("link", { name: "Cuisine et hydratation" }).tap();
+    await expect(cooking(page)).toBeInViewport();
+  });
 });

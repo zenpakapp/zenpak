@@ -156,7 +156,7 @@
                         <tr v-for="cat in column" :key="cat.id || cat.name" role="row" :class="{ lpPublicChartRowActive: chartCategories[hoveredCategoryIdx] === cat }">
                             <td role="cell">
                                 <span class="lpPublicChartSwatch" :style="{ background: cat.color }" />
-                                {{ cat.name }}
+                                <a class="lpPublicChartLink" :href="`#${cat.anchor}`">{{ cat.name || $t('gearroom.unnamed') }}</a>
                             </td>
                             <td v-if="publicFields.price" role="cell" class="lpPublicChartPrice">
                                 {{ currencySymbol }}{{ formatPrice(cat.subtotalPrice) }}
@@ -288,6 +288,7 @@ import { UGC_REL, SPONSORED_REL } from '../utils/linkify';
 
 const weightUtils = require('../utils/weight.js');
 const colorUtils = require('../utils/color.js');
+const breakpoints = require('../utils/breakpoints.js');
 const { slugify, categoryAnchors } = require('../utils/category-anchor.js');
 const { donutDatasetStyle, donutOptions } = require('../services/donut-settings');
 
@@ -599,6 +600,11 @@ export default {
                                 },
                             },
                         },
+                    },
+                    // Phones and touch screens: a tap names the slice, it must not scroll the page away.
+                    onClick: (event, elements) => {
+                        if (!elements.length || window.matchMedia(`(hover: none), (max-width: ${breakpoints.phone}px)`).matches) return;
+                        window.location.hash = categories[elements[0].index].anchor;
                     },
                     onHover: (event, elements) => {
                         this.hoveredCategoryIdx = elements.length > 0 ? elements[0].index : null;

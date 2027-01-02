@@ -436,6 +436,16 @@ $public-chart-table-width: 420px;
     width: 10px;
 }
 
+.lpPublicChartLink {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration: underline;
+    }
+}
+
 .lpPublicListCategories {
     display: grid;
     gap: $space-16;

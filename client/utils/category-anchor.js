@@ -2,7 +2,7 @@
 // when the page is shown, so nothing is stored. CommonJS: the unit test requires it.
 
 // Ids the pages already use: a category of that name must not take one.
-const RESERVED = ['app', 'main', 'public-chart-categories'];
+const RESERVED = ['app', 'main', 'public-chart-categories-1', 'public-chart-categories-2'];
 
 // Lower case, letters and digits of any script, "-" for the rest. Accents are dropped after Latin
 // letters only: elsewhere a mark can make another letter (й) or carry a vowel (हिन्दी).
