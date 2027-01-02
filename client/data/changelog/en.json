@@ -1,5 +1,18 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "Long lists are quicker to get around",
+    "items": [
+      "On a large screen, the summary takes less room, so your items show higher up.",
+      "Click a category in the summary to go straight to it in the list.",
+      "Sort a category by weight, heaviest first, with a click on “Weight”. An “Undo” button brings back the previous order.",
+      "On a public list, copy the link of a category to send someone straight to it.",
+      "When you drag an item, the page scrolls on its own near the edges of the screen.",
+      "Open a product's page from the window where you edit its link.",
+      "Lists embedded in another site show up again."
+    ]
+  },
+  {
     "date": "2026-12-27",
     "title": "Better packing, safer lists",
     "items": [

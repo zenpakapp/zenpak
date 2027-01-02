@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue';
 
 // Date of the newest entry of client/data/changelog. Kept apart so the menu does not load the texts.
-export const LATEST_NEWS = '2026-12-27';
+export const LATEST_NEWS = '2027-01-02';
 
 const STORAGE_KEY = 'zp-news-seen';
 const seen = ref(localStorage.getItem(STORAGE_KEY) || '');
