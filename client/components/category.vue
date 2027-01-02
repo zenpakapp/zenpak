@@ -365,7 +365,9 @@ export default {
     display: inline-flex;
     font: inherit;
     gap: $space-4;
+    letter-spacing: inherit;
     padding: 0 $space-4;
+    text-transform: inherit;
 
     // A visible sign that the header sorts, in both themes: the border colour is too close to the
     // dark header to show a hover, the accent text is not.
