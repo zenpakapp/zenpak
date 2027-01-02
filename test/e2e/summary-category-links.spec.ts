@@ -30,6 +30,8 @@ async function openEditor(page) {
   await page.goto(testRoot);
   await expect(page.locator(".lpTotalCategory")).toHaveCount(COUNT);
   await expect(page.locator(".lpChart")).toHaveAttribute("data-shares", /\d/);
+  // The donut opens over 400ms; until then its slices are not where they will be.
+  await page.waitForTimeout(600);
 }
 
 const category = (page, id) => page.locator(`.lpCategory[data-category-id="${id}"]`);
@@ -93,8 +95,11 @@ test.describe("on a phone", () => {
 
   test("a slice names itself without scrolling, a name scrolls", async ({ page }) => {
     await openEditor(page);
-    await page.touchscreen.tap(...(await slicePoint(page, 0)));
-    await expect(page.locator(".lpChartReadout")).toContainText(/Part \d/);
+    // The donut is drawn at 260px and shown at 120px: each tap must still name its own slice.
+    for (let index = 0; index < COUNT; index += 1) {
+      await page.touchscreen.tap(...(await slicePoint(page, index)));
+      await expect(page.locator(".lpChartReadout")).toContainText(`Part ${index + 1} `);
+    }
     expect(await scrollY(page)).toBe(0);
     await page.locator(".lpCategoriesToggle").tap();
     await page.locator(".lpCategoryLink", { hasText: "Part 6" }).tap();

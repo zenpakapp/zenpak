@@ -1,7 +1,7 @@
 const colorUtils = require('../utils/color.js');
 const weightUtils = require('../utils/weight.js');
 const breakpoints = require('../utils/breakpoints.js');
-const { donutDatasetStyle, donutOptions } = require('./donut-settings');
+const { donutDatasetStyle, donutOptions, scaledPointer } = require('./donut-settings');
 
 let chartModulePromise = null;
 
@@ -74,6 +74,7 @@ export default async function renderListChart({
 
     const newChart = new Chart(canvas, {
         type: 'doughnut',
+        plugins: [scaledPointer],
         data: {
             labels: categories.map((c) => c.name),
             datasets: [buildDataset(categories)],
