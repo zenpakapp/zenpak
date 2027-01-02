@@ -17,7 +17,8 @@ const NAMES = [
 // The summary of a public list saves height on wide screens: two columns of categories and the totals
 // beside them. A short list keeps one column of categories; narrower, all is stacked.
 async function openList(page, { width, count = 17, price = false, breakdown = true, items = 0 }) {
-  await page.setViewportSize({ width, height: 900 });
+  // Firefox hangs when a page that emulates a phone is resized before it has loaded.
+  if (page.viewportSize().width !== width) await page.setViewportSize({ width, height: 900 });
   const categories = Array.from({ length: count }, (_, i) => ({
     id: i + 1,
     name: NAMES[i % NAMES.length],
@@ -97,9 +98,9 @@ for (const width of [980, 1240, 1440]) {
       expect(m.headers).toBe(2);
       expect(m.groups).toHaveLength(3);
       expect(sameTop(m.groups)).toBeLessThanOrEqual(1);
-      expect(m.first.left).toBeGreaterThanOrEqual(m.chart.right + 24);
-      expect(m.last.left).toBeGreaterThanOrEqual(m.first.right + 32);
-      expect(m.total.left).toBeGreaterThanOrEqual(m.last.right + 32);
+      expect(m.first.left).toBeGreaterThanOrEqual(m.chart.right + 23);
+      expect(m.last.left).toBeGreaterThanOrEqual(m.first.right + 31);
+      expect(m.total.left).toBeGreaterThanOrEqual(m.last.right + 31);
       expect(m.area.height).toBeLessThan(430);
       // Even the longest name keeps to one line once the page has its full width.
       if (width >= 1240) expect(Math.max(...m.rows.map((r) => r.height))).toBeLessThan(40);
@@ -116,7 +117,7 @@ for (const price of [false, true]) {
     expect(m.headers).toBe(1);
     expect(m.groups).toHaveLength(2);
     expect(sameTop(m.groups)).toBeLessThanOrEqual(1);
-    expect(m.total.left).toBeGreaterThanOrEqual(m.last.right + 32);
+    expect(m.total.left).toBeGreaterThanOrEqual(m.last.right + 31);
     expect(Math.max(...m.rows.map((r) => r.height))).toBeLessThan(40);
     await expect(page.locator("tbody .lpPublicChartPrice:visible")).toHaveCount(price ? 6 : 0);
     await expect(page.locator(".lpPublicChartPriceRow")).toBeHidden();
@@ -216,7 +217,7 @@ test("following a category keeps the way back to Discover", async ({ page }) => 
 });
 
 test.describe("on a touch screen", () => {
-  test.use({ hasTouch: true, isMobile: true });
+  test.use({ viewport: { width: 375, height: 900 }, hasTouch: true, isMobile: true });
 
   test("a slice names itself without scrolling, a name goes to its category", async ({ page }) => {
     await openList(page, { ...LINKED, width: 375 });

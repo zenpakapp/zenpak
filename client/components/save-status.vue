@@ -51,6 +51,13 @@ export default {
     display: inline-flex;
 }
 
+// Only the retry button needs a finger-sized width: on a phone that room goes to the list title.
+@media (max-width: $bp-tablet) {
+    .lpSaveStatus:not(.lpSaveStatus-error) {
+        min-width: 0;
+    }
+}
+
 .lpSaveStatusRetry {
     align-items: center;
     background: none;

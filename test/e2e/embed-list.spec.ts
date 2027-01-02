@@ -8,7 +8,7 @@ import { registerUser, verifyUserEmail, importCsvFile } from "./auth-utils";
 // of its own, shows the list, its totals and its donut.
 test.use({ locale: "en-US", viewport: { width: 1280, height: 900 } });
 
-test("a list embedded in another site shows its items, totals and donut", async ({ page, context, baseURL }) => {
+test("a list embedded in another site shows its items, totals and donut", async ({ page, context, baseURL, browserName }) => {
   test.setTimeout(90000);
   const now = `${Date.now()}${Math.floor(Math.random() * 10000)}`;
   await registerUser(page, `em${now}`, "testtest", `em+${now}@lighterpack.com`);
@@ -28,6 +28,8 @@ test("a list embedded in another site shows its items, totals and donut", async 
   await saved;
   const id = (await shareUrl.inputValue()).match(/\/p\/([^/?]+)/)![1];
 
+  // Chromium asks before another site may reach a server on this machine; Firefox has no such permission.
+  if (browserName === "chromium") await context.grantPermissions(["local-network-access"]);
   const blog = await context.newPage();
   const errors: string[] = [];
   blog.on("pageerror", (error) => errors.push(error.message));
