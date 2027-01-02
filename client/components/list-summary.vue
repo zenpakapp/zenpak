@@ -491,7 +491,7 @@ export default {
 }
 
 // The open sidebar takes 320px and the editor's padding 40px, so three columns fit from here.
-@media (min-width: 1440px) {
+@media (min-width: $bp-wide-sidebar) {
     #main.lpHasSidebar .lpEditorSummary {
         @include lpTotalsThreeColumns();
     }
