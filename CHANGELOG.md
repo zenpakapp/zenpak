@@ -15,6 +15,7 @@ All notable changes to ZenPak are documented here, by month. The [commit history
 - **Donut on phones** — a tap names the right slice, and that text links to the category
 
 ### Sharing & community
+- **Public list summary** — on wide screens, categories in two columns with the totals beside them, with or without prices; a category name or its donut slice goes to the category
 - **Category anchors** — each category of a public list has its own address, with a button to copy it
 - **Embedded lists** — shown again on other sites, with their own style that no longer leaks into the host page
 - **Old share page** — `/r/:id` removed; `/p/:id` is the public page
