@@ -280,7 +280,6 @@ $public-chart-table-width: 420px;
     }
 
     td {
-        border-bottom: 1px solid $color-border;
         padding: $space-6 $space-8;
         text-align: right;
 
@@ -296,8 +295,13 @@ $public-chart-table-width: 420px;
         font-weight: inherit;
     }
 
-    tr:last-child td {
-        border-bottom: none;
+    tr + tr td {
+        border-top: 1px solid $color-border;
+    }
+
+    // Stacked, the second half of the categories follows the first without a second header.
+    tbody + tbody .lpPublicChartHeader {
+        display: none;
     }
 
     tfoot {
@@ -323,6 +327,46 @@ $public-chart-table-width: 420px;
     tr:hover td,
     tr.lpPublicChartRowActive td {
         background: $color-surface;
+    }
+}
+
+// The total price gets its own row only where the price column has no room.
+.lpPublicChartPriceRow {
+    display: none;
+}
+
+// Wide screens: the totals beside the categories.
+@media (min-width: $bp-desktop-s) {
+    .lpPublicChartTable {
+        align-items: start;
+        column-gap: $space-32;
+        display: grid;
+        grid-auto-flow: column;
+        width: auto;
+
+        tbody,
+        tfoot {
+            border-collapse: collapse;
+            display: table;
+            width: 100%;
+        }
+
+        tfoot {
+            border-top: none;
+        }
+    }
+
+    // A long list also has its categories in two columns. A price column in each would not fit, so the
+    // total price moves to a row and the prices per category stay in the list below.
+    .lpPublicChartTableSplit {
+        .lpPublicChartPrice {
+            display: none;
+        }
+
+        .lpPublicChartPriceRow,
+        tbody + tbody .lpPublicChartHeader {
+            display: table-row;
+        }
     }
 }
 
@@ -377,7 +421,6 @@ $public-chart-table-width: 420px;
     }
 
     .lpPublicChartTableFolded {
-        thead,
         tbody {
             display: none;
         }
