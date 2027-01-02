@@ -1,5 +1,5 @@
 // The anchors of a list's categories (lighterpack#201): /p/<list>#vetements. Made from the names
-// when the page is shown, so nothing is stored. CommonJS: the public page and /r/ share it.
+// when the page is shown, so nothing is stored. CommonJS: the unit test requires it.
 
 // Ids the pages already use: a category of that name must not take one.
 const RESERVED = ['app', 'main', 'public-chart-categories'];

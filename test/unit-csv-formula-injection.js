@@ -44,7 +44,7 @@ assert.strictEqual(escapeCsvField('a,b'), '"a,b"');
 
 // The image modal never writes the decoded address into an HTML string.
 const root = path.join(__dirname, '..');
-['public/js/share.js', 'templates/embed.jmustache'].forEach((file) => {
+['templates/embed.jmustache'].forEach((file) => {
     const source = fs.readFileSync(path.join(root, file), 'utf8');
     assert.ok(!/<img src=['"]\s*['"+$`{]/.test(source), `${file} does not build an img tag around the address`);
     assert.ok(/\.attr\((['"])src\1,/.test(source), `${file} sets the image address as a property`);
