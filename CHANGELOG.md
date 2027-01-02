@@ -8,6 +8,7 @@ All notable changes to ZenPak are documented here, by month. The [commit history
 
 ### Lists & packing
 - **List summary** — on wide screens, categories in two columns with the totals beside them; a category name or its donut slice scrolls to the category
+- **Prices in the summary** — the three columns stay when prices are shown, with the total price on its own row
 - **Sort by weight** — the "Weight" header of a category sorts it heaviest first, with Undo
 - **Drag and drop** — the page scrolls while a row is dragged near an edge
 - **Item link** — the product page opens from the link dialog
