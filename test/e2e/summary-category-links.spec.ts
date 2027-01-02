@@ -10,15 +10,15 @@ import { testRoot } from "./utils";
 // to the category in the list. On a touch screen the slice only names itself.
 const COUNT = 8;
 
-async function openEditor(page) {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  const library: any = createEditorLibrary(COUNT * 6, COUNT * 6);
+async function openEditor(page, { reducedMotion = "reduce", count = COUNT, perCategory = 6 }: any = {}) {
+  await page.emulateMedia({ reducedMotion });
+  const library: any = createEditorLibrary(count * perCategory, count * perCategory);
   const [model] = library.categories;
-  library.categories = Array.from({ length: COUNT }, (_, index) => ({
+  library.categories = Array.from({ length: count }, (_, index) => ({
     ...model,
     id: 1000 + index,
     name: `Part ${index + 1}`,
-    categoryItems: model.categoryItems.slice(index * 6, index * 6 + 6),
+    categoryItems: model.categoryItems.slice(index * perCategory, (index + 1) * perCategory),
   }));
   // Every category weighs the same, so the slices are equal.
   library.items.forEach((item) => {
@@ -28,7 +28,7 @@ async function openEditor(page) {
   library.sequence = 2000;
   await mockSuccessfulEditorInitialization(page, library);
   await page.goto(testRoot);
-  await expect(page.locator(".lpTotalCategory")).toHaveCount(COUNT);
+  await expect(page.locator(".lpTotalCategory")).toHaveCount(count);
   await expect(page.locator(".lpChart")).toHaveAttribute("data-shares", /\d/);
   // The donut opens over 400ms; until then its slices are not where they will be.
   await page.waitForTimeout(600);
@@ -49,9 +49,9 @@ async function expectJustUnderHeader(page, id) {
 }
 
 // The middle of the ring for the slice at this index, clockwise from the top.
-async function slicePoint(page, index) {
+async function slicePoint(page, index, count = COUNT) {
   const box = (await page.locator(".lpChart").boundingBox())!;
-  const angle = ((index + 0.5) / COUNT) * 2 * Math.PI;
+  const angle = ((index + 0.5) / count) * 2 * Math.PI;
   const radius = box.width * 0.4;
   return [
     box.x + box.width / 2 + radius * Math.sin(angle),
@@ -71,6 +71,26 @@ test.describe("with a mouse", () => {
     await expect(category(page, 1005)).toBeFocused();
     expect(page.url()).toBe(url);
   });
+
+  // Long categories off the screen have a guessed height until they are shown once: the very first
+  // click must land right, with the glide that lets them appear on the way.
+  for (const way of ["name", "slice"]) {
+    test(`the first click on a ${way} lands on its category in a long list`, async ({ page }) => {
+      await openEditor(page, { reducedMotion: "no-preference", count: 17, perCategory: 9 });
+      if (way === "name") await page.locator(".lpCategoryLink", { hasText: "Part 14" }).click();
+      else await page.mouse.click(...(await slicePoint(page, 13, 17)));
+      await expect.poll(() => scrollY(page)).toBeGreaterThan(0);
+      let last = -1;
+      await expect
+        .poll(async () => {
+          const before = last;
+          last = await scrollY(page);
+          return last === before;
+        }, { intervals: [300] })
+        .toBe(true);
+      await expectJustUnderHeader(page, 1013);
+    });
+  }
 
   test("the keyboard follows a category name", async ({ page }) => {
     await openEditor(page);

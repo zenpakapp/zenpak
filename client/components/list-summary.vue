@@ -299,10 +299,19 @@ export default {
                 this.hoveredCategoryId = null;
             }
         },
+        // Categories off the screen are not laid out (content-visibility) and count for a guessed height,
+        // so a scroll to one of them would miss. Shown for one frame, the browser remembers their real one.
+        async measureCategories() {
+            const categories = document.querySelectorAll('.lpCategory');
+            categories.forEach((el) => { el.style.contentVisibility = 'visible'; });
+            await new Promise((resolve) => { requestAnimationFrame(() => requestAnimationFrame(resolve)); });
+            categories.forEach((el) => { el.style.contentVisibility = ''; });
+        },
         // The focus follows, so the keyboard goes on from the category and not from the summary.
-        goToCategory(id) {
+        async goToCategory(id) {
             const target = document.querySelector(`.lpCategory[data-category-id="${id}"]`);
             if (!target) return;
+            await this.measureCategories();
             target.tabIndex = -1;
             target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
             target.focus({ preventScroll: true });
