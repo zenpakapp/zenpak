@@ -20,7 +20,8 @@ module.exports = {
             './client/lighterpack.js',
         ],
         share: [
-            './client/css/share.scss',
+            './public/js/share.js',
+            './client/css/embed.scss',
         ],
     },
     output: {

@@ -131,9 +131,8 @@ async function render(path) {
     assert.ok(!html.includes('class="lpItemImage"'), 'the owner display toggle still hides the images');
     assert.ok(original);
 
-    // /r/ anchors a category by its name (lighterpack#201); the embed keeps its own ids.
-    assert.ok((await render('/r/:id')).includes('<li class="lpCategory" id="category">'), '/r/ anchors by name');
-    assert.ok(!html.includes('id="category"'), 'the embed keeps the category id');
+    // The embed goes into another site: a category keeps its id, its name could clash there.
+    assert.ok(html.includes('<li class="lpCategory" id="cat-1">'), 'the embed keeps the category id');
 
     // A category colour is forced to numbers, so it cannot add CSS declarations.
     fields = { price: true, images: true, links: true };

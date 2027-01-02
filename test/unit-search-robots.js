@@ -73,7 +73,7 @@ test('public routes apply the account age and current visibility in the HTTP res
         assert.equal(ownerReads, reads, `${path} needs only one owner lookup`);
     }
 
-    const paths = [`/p/${externalId}`, `/r/${externalId}`, `/e/${externalId}`, `/csv/${externalId}`, `/u/${username}`];
+    const paths = [`/p/${externalId}`, `/e/${externalId}`, `/csv/${externalId}`, `/u/${username}`];
 
     publish({ days: 6 });
     for (const path of paths) await expectRobots(path, 200, 'noindex', 1);
@@ -89,11 +89,11 @@ test('public routes apply the account age and current visibility in the HTTP res
 
     owner.library.lists[0].visibility = 'private';
     await expectRobots(`/p/${externalId}`, 200, 'noindex', 1);
-    await expectRobots(`/r/${externalId}`, 400, 'noindex', 1);
+    await expectRobots(`/e/${externalId}`, 400, 'noindex', 1);
     await expectRobots('/p/unpublished', 200, 'noindex', 0);
     await expectRobots('/u/unknown', 200, 'noindex', 1);
 
     databaseUnavailable = true;
     await expectRobots(`/p/${externalId}`, 200, 'noindex', 1);
-    await expectRobots(`/r/${externalId}`, 500, 'noindex', 1);
+    await expectRobots(`/e/${externalId}`, 500, 'noindex', 1);
 });

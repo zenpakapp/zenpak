@@ -62,7 +62,6 @@ async function runLegacyView(req, res, view) {
 }
 
 const weightUtils = require('../client/utils/weight.js');
-const { categoryAnchors } = require('../client/utils/category-anchor.js');
 const { formatDisplayPrice } = require('../client/utils/currency.js');
 const { renderLibraryTotals, renderUnitSelect } = require('./list-totals-view.js');
 
@@ -79,7 +78,6 @@ function getRuntimeEnvironment() {
 
 const templates = {};
 
-let shareTemplate = '';
 let embedTemplate = '';
 let embedJTemplate = '';
 let privacyTemplate = '';
@@ -112,9 +110,7 @@ const vueRoutes = [ /* TODO - get this from same data source as Vue */
 
 let index = fs.readFileSync(path.join(__dirname, '../_index.html'), 'utf8');
 let assetData;
-let shareStylesHtml = '';
 const shareStylesLinks = [];
-let shareScriptsHtml = '';
 const shareScriptsLinks = [];
 let appScriptsHtml = '';
 let appStylesHtml = '';
@@ -135,18 +131,16 @@ if (getRuntimeEnvironment() === 'production') {
     const shareAssetFiles = assetData.files.share;
     shareAssetFiles.forEach((assetName) => {
         if (assetName.substr(assetName.length - 3) === '.js') {
-            shareScriptsHtml += `<script src='/dist/${assetName}'></script>`;
             shareScriptsLinks.push(assetName);
         } else if (assetName.substr(assetName.length - 4) === '.css') {
-            shareStylesHtml += `<link rel='stylesheet' href='/dist/${assetName}' />`;
             shareStylesLinks.push(assetName);
         }
     });
 } else {
     appStylesHtml = '<link rel=\'stylesheet\' href=\'/dist/app.css\' />';
     appScriptsHtml = '<script src=\'/dist/app.js\'></script>';
-    shareStylesHtml = '<link rel=\'stylesheet\' href=\'/dist/share.css\' />';
-    shareScriptsHtml = '<script src=\'/dist/share.js\'></script>';
+    shareStylesLinks.push('share.css');
+    shareScriptsLinks.push('share.js');
 }
 
 index = index.replace('{{styles}}', appStylesHtml);
@@ -191,51 +185,6 @@ router.get('/privacy', staticPage('privacy', () => privacyTemplate, '<h1>Privacy
 router.get('/terms', staticPage('terms', () => termsTemplate, '<h1>Terms of Service</h1><p>Loading...</p>'));
 router.get('/legal', staticPage('legal', () => legalTemplate, '<h1>Legal Notice</h1><p>Loading...</p>'));
 router.get('/pricing', staticPage('pricing', () => pricingTemplate, '<h1>Plans</h1><p>Loading...</p>'));
-
-router.get('/r/:id', (req, res) => {
-    const id = req.params.id;
-
-    if (!id) {
-        res.status(400).send('No list specified!');
-        return;
-    }
-    runLegacyView(req, res, async () => {
-        const published = await loadPublishedListView(id, res);
-        if (!published) {
-            res.status(400).send('Invalid list specified.');
-            return;
-        }
-        const { library, list } = published;
-
-        const chartData = escape(JSON.stringify(list.renderChart('total', false)));
-        const renderedCategories = renderLibrary(library, {
-            itemTemplate: templates.t_itemShare,
-            categoryTemplate: templates.t_categoryShare,
-            optionalFields: library.optionalFields,
-            unitSelectTemplate: templates.t_unitSelect,
-            currencySymbol: library.currencySymbol,
-            namedAnchors: true,
-        });
-
-        const t = serverLocales[resolveLocale(req)];
-        const renderedTotals = renderLibraryTotals(library, templates.t_totals, templates.t_unitSelect, t);
-
-        let model = {
-            listName: list.name,
-            chartData,
-            renderedCategories,
-            renderedTotals,
-            optionalFields: library.optionalFields,
-            renderedDescription: renderDescription(clipDescription(list.description)),
-            scripts: shareScriptsHtml,
-            styles: shareStylesHtml,
-            t,
-        };
-
-        model = Object.assign(model, templates);
-        res.send(Mustache.render(shareTemplate, model));
-    });
-});
 
 router.get('/e/:id', (req, res) => {
     const id = req.params.id;
@@ -282,7 +231,8 @@ router.get('/e/:id', (req, res) => {
         };
         model = Object.assign(model, templates);
         model.renderedTemplate = escape(Mustache.render(embedTemplate, model));
-        res.send(Mustache.render(embedJTemplate, model));
+        // A page on another site only runs it when it is served as a script (nosniff).
+        res.type('application/javascript').send(Mustache.render(embedJTemplate, model));
     });
 });
 
@@ -405,7 +355,7 @@ router.get('/csv/:id', (req, res) => {
 // page of the site and before the 404, so an alias can never hide a real page.
 const siteTopLevelPaths = new Set([
     ...vueRoutes.map((route) => route.path.split('/')[1]).filter(Boolean),
-    'api', 'dist', 'brand', 'images', 'css', 'js', 'r', 'e', 'csv', 'p', 'u', 'privacy', 'terms', 'legal', 'pricing',
+    'api', 'dist', 'brand', 'images', 'css', 'js', 'e', 'csv', 'p', 'u', 'privacy', 'terms', 'legal', 'pricing',
 ]);
 async function officialListIsServable(externalId) {
     const owner = await getPublishedOwner(externalId);
@@ -434,15 +384,6 @@ function init() {
             const fileShort = file.substr(0, file.length - 9);
             const data = fs.readFileSync(path.join(__dirname, '../templates/', file));
             templates[fileShort] = data.toString();
-        });
-
-        fs.readFile(path.join(__dirname, '../templates/share.mustache'), (err, data) => {
-            if (!err) {
-                shareTemplate = data.toString();
-                shareTemplate = shareTemplate.replace(/\r?\n|\r/g, '');
-            } else {
-                logger.info('ERROR reading share.mustache');
-            }
         });
 
         fs.readFile(path.join(__dirname, '../templates/embed.mustache'), (err, data) => {
@@ -530,7 +471,7 @@ const renderItem = function (item, args) {
     return Mustache.render(args.itemTemplate, out);
 };
 
-const renderCategory = function (category, anchor, args) {
+const renderCategory = function (category, args) {
     let items = '';
     for (const categoryItem of Object.values(category.categoryItems || {})) {
         const item = category.library.getItemById(categoryItem.itemId);
@@ -547,7 +488,7 @@ const renderCategory = function (category, anchor, args) {
     category.subtotalWeightDisplay = weightUtils.MgToWeight(category.subtotalWeight, args.totalUnit);
     category.subtotalPriceDisplay = formatDisplayPrice(category.subtotalPrice || 0, args.currencySymbol);
     const temp = {
-        ...category, anchor, items, subtotalUnit: args.totalUnit, showPrices: args.showPrices,
+        ...category, items, subtotalUnit: args.totalUnit, showPrices: args.showPrices,
     };
 
     return Mustache.render(args.categoryTemplate, temp);
@@ -560,14 +501,11 @@ const renderList = function (list, args) {
     args.showPrices = Boolean(list.library.optionalFields.price && shared.price);
     args.showImages = Boolean(list.library.optionalFields.images && shared.images);
     args.showLinks = Boolean(shared.links);
-    const categories = Object.values(list.categoryIds || {})
+    return Object.values(list.categoryIds || {})
         .map((categoryId) => list.library.getCategoryById(categoryId))
-        .filter(Boolean);
-    // Named anchors on /r/ only: the embed goes into another site, where they could clash.
-    const anchors = args.namedAnchors
-        ? categoryAnchors(categories.map((category) => category.name))
-        : categories.map((category) => category.id);
-    return categories.map((category, i) => renderCategory(category, anchors[i], args)).join('');
+        .filter(Boolean)
+        .map((category) => renderCategory(category, args))
+        .join('');
 };
 
 var renderLibrary = function (library, args) {

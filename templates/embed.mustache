@@ -1,29 +1,24 @@
-<div class="lpList lp {{#optionalFields.images}}lpShowImages{{/optionalFields.images}} {{#optionalFields.worn}}lpShowWorn{{/optionalFields.worn}} {{#optionalFields.consumable}}lpShowConsumable{{/optionalFields.consumable}} {{#optionalFields.price}}lpShowPrices{{/optionalFields.price}}">
+<div class="lpEmbed">
     {{#styles}}
         <link href="{{{baseUrl}}}/dist/{{{.}}}" rel="stylesheet" type="text/css" />
     {{/styles}}
-    <style>.lpModalOverlay, #lpImageDialog { display: none; }
-    .lpList { padding: 0; } </style>
-    <h2 class="lpListName" >{{listName}}</h2>
+    <h2 class="lpListName">{{listName}}</h2>
     <div class="lpListSummary">
         <div class="lpChartContainer">
-            <canvas class="lpChart" height="260" width="260"></canvas>
+            <canvas class="lpChart" height="200" width="200"></canvas>
         </div>
         <div class="lpTotalsContainer">
             {{{renderedTotals}}}
         </div>
     </div>
 
-    <div style="clear:both"></div>
-
     {{#renderedDescription}}
-        <div id="lpListDescription">
-            <h2>{{t.description}}</h2>
+        <div class="lpListDescription">
             {{{renderedDescription}}}
         </div>
     {{/renderedDescription}}
 
     <ul class="lpCategories">{{{renderedCategories}}}</ul>
+    <div class="lpModalOverlay" id="lpModalOverlay" style="display: none"></div>
+    <div class="lpDialog" id="lpImageDialog" style="display: none"></div>
 </div>
-<div class="lpDialog" id="lpImageDialog"></div>
-<div id="lpModalOverlay"></div>
